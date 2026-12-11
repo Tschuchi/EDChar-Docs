@@ -61,7 +61,7 @@ Proven in the pilot (ticket 258, observed in CI): a deliberately added required 
 **Frontend:**
 
 - The app keeps a copy of the spec at a fixed backend commit. The commit is recorded in the generator configuration and in the header of every generated file.
-- A small generator written in Dart, with no additional packages, produces typed models per area. The request helpers stay; there is no generated API client.
+- A small generator written in Dart, with no additional packages, produces typed models per area. The request helpers stay; there is no generated API client. The generator also turns length limits (`maxLength`) from the spec into constants, which the app uses, for example, to limit the session title field (ticket 265).
 - A CI step regenerates the models and turns red if they no longer match the copy of the spec.
 
 The spec is not uploaded to the server, and no new software runs there. In production, two things change per area: the response fields, and the input validation, which now rejects requests the server used to accept (see Consequences).
@@ -78,9 +78,9 @@ Writing the spec meant describing every field and status code exactly. That brou
 
 ## Status
 
-<!-- Ticket 306: fill in the app version after the GoLive that brings tickets 258–267 live -->
+Live since v2.4.2 (GoLive of 2026-12-11/12, version and backend commit observed on the live API): the areas `gm/sessions/` (pilot, 5 endpoints) and `gm/characters/` (4 endpoints) are described in the spec and checked in CI. The app reads them through generated models. Responses in both areas contain only the camelCase names; the old field names have been removed (tickets 260 and 268, derived from the spec of the live commit).
 
-Live: the areas `gm/sessions/` (pilot) and `gm/characters/` are described in the spec and checked in CI; the app reads them through generated models. In `gm/sessions/`, the old field names have been removed. In `gm/characters/`, the old names are still delivered alongside the new ones (removal: ticket 268).
+In requests, the API still accepts the older spellings `character_key` and `characterKey` of the character key, marked as `deprecated` in the spec. Their removal is planned in ticket 307, after all areas have been migrated.
 
 All other areas still use the hand-written API contract. Their migration is planned in tickets 270–305.
 
@@ -93,4 +93,4 @@ All other areas still use the hand-written API contract. Their migration is plan
 
 ## Sources
 
-Tickets 256 and 257 (analyses, decision of 2026-12-02), 258–260 (pilot), 262, 263 (decision of 2026-12-07), 265, 266, 267, 268 (order and shortened procedure, decisions of 2026-12-11), 270–305 (remaining areas).
+Tickets 256 and 257 (analyses, decision of 2026-12-02), 258–260 (pilot), 262, 263 (decision of 2026-12-07), 265, 266, 267, 268 (order and shortened procedure, decisions of 2026-12-11), 270–305 (remaining areas), 307 (old key names in requests).
