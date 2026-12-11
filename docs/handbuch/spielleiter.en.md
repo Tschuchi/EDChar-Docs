@@ -54,7 +54,7 @@ The list **Participants** shows each character with **Joined:** and status.
 
 ## Sessions
 
-- **New session** creates a session with **Title**, **Real date**, **Elapsed in-game days** and **Attending players**.
+- **New session** creates a session with **Title**, **Real date**, **Elapsed in-game days** and **Attending players**. The title can have at most 100 characters; a counter below the field shows how many are used. Only characters of the campaign can be chosen as attending players. Characters that have left the campaign stay listed for earlier sessions.
 - The list **Sessions** shows each session with in-game days and attendees. Edit a session with the pencil (tooltip **Edit**) or delete it.
 - **Add in-game days** adds in-game days to a session afterwards.
 
@@ -83,6 +83,8 @@ Modifiers change the attributes of characters, for example as the effect of a cu
 1. Under **Award modifier**, choose a **Character** or **All characters**.
 2. Choose an **Attribute** or **All attributes (DEX/STR/TOU/PER/WILL/CHA)**.
 3. Enter a **Value (e.g. +2 or -1)** and a **Description (required)**, then click **Award**.
+
+Characters that have left the campaign or are only invited do not appear in the selection, and **All characters** does not include them either.
 
 Active modifiers are listed under **Active modifiers** and can be deleted there. Players see the modifier on their character with the note *from GM* and the campaign name.
 

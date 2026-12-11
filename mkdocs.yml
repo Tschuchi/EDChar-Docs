@@ -136,6 +136,7 @@ nav:
       - 0013 Character documents as Markdown: adr/0013-character-documents-as-markdown-files.md
       - 0014 Own Markdown editor: adr/0014-own-markdown-editor.md
       - 0015 Securing the web root: adr/0015-securing-the-web-root.md
+      - 0016 OpenAPI contract: adr/0016-openapi-contract.md
   - Handbook:
       - handbuch/index.md
       - Players: handbuch/spieler.md
