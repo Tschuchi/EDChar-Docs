@@ -38,7 +38,7 @@ From the backend analysis (ticket 256). The effort figures are the analysis's es
 
 **Pilot first (tickets 258–265):** `gm/sessions/` (five endpoints) was the first area. It fixed the conventions that all later areas follow: structure of the spec, schema check in the tests, configuration of the model generator.
 
-**Then area by area:** The remaining endpoints are split into eleven sections, each with one backend ticket and one frontend ticket (tickets 270–305). Game master and player side of the same topic go into one ticket. The order was proposed by the backend instance (ticket 266) and approved by Thore on 2026-12-11.
+**Then area by area:** The remaining endpoints are grouped into 11 areas. Larger areas are split further, which gives 18 sections, each with one backend ticket and one frontend ticket (tickets 270–305). Game master and player side of the same topic go into one ticket. The order was proposed by the backend instance (ticket 266) and approved by Thore on 2026-12-11.
 
 **Old field names are phased out in three steps per area:**
 
@@ -64,7 +64,7 @@ Proven in the pilot (ticket 258, observed in CI): a deliberately added required 
 - A small generator written in Dart, with no additional packages, produces typed models per area. The request helpers stay; there is no generated API client.
 - A CI step regenerates the models and turns red if they no longer match the copy of the spec.
 
-The spec is not uploaded to the server. Nothing changes in production apart from the response fields.
+The spec is not uploaded to the server, and no new software runs there. In production, two things change per area: the response fields, and the input validation, which now rejects requests the server used to accept (see Consequences).
 
 ## What the spec uncovered
 
