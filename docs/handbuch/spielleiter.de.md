@@ -54,7 +54,7 @@ Die Liste **Teilnehmer** zeigt jeden Charakter mit **Beigetreten:** und Status.
 
 ## Sitzungen
 
-- **Neue Sitzung** legt eine Sitzung mit **Titel**, **Reales Datum**, **Vergangene InGame-Tage** und **Anwesende Spieler** an.
+- **Neue Sitzung** legt eine Sitzung mit **Titel**, **Reales Datum**, **Vergangene InGame-Tage** und **Anwesende Spieler** an. Der Titel darf höchstens 100 Zeichen lang sein; ein Zähler unter dem Feld zeigt, wie viele belegt sind. Als anwesende Spieler lassen sich nur Charaktere der Kampagne wählen. Charaktere, die die Kampagne verlassen haben, bleiben bei früheren Sitzungen eingetragen.
 - Die Liste **Sitzungen** zeigt jede Sitzung mit InGame-Tagen und Teilnehmern. Bearbeiten mit dem Stift (Tooltip **Bearbeiten**) oder löschen.
 - **InGame-Tage nachtragen** ergänzt die InGame-Tage einer Sitzung nachträglich.
 
@@ -83,6 +83,8 @@ Modifikatoren verändern Attribute von Charakteren, zum Beispiel als Wirkung ein
 1. Wähle unter **Modifier vergeben** einen **Charakter** oder **Alle Charaktere**.
 2. Wähle ein **Attribut** oder **Alle Attribute (DEX/STR/TOU/PER/WILL/CHA)**.
 3. Gib unter **Wert (z.B. +2 oder -1)** den Wert und unter **Beschreibung (Pflicht)** eine Beschreibung ein und klicke auf **Vergeben**.
+
+Charaktere, die die Kampagne verlassen haben oder nur eingeladen sind, stehen nicht in der Auswahl, und **Alle Charaktere** berücksichtigt sie ebenfalls nicht.
 
 Aktive Modifikatoren stehen unter **Aktive Modifier** und lassen sich dort löschen. Die Spieler sehen den Modifikator an ihrem Charakter mit dem Zusatz *von GM* und dem Kampagnennamen.
 
