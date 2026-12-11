@@ -32,7 +32,7 @@ From the backend analysis (ticket 256). The effort figures are the analysis's es
 - **GraphQL:** an estimated 120–200 hours until the old API could be retired. The risks named: permissions would have to be checked on every type instead of once per endpoint, and a gap there leaks data. N+1 queries. File uploads and downloads would remain REST anyway, so two API styles would run side by side. The main benefit against the field name problem, a typed schema with code generation, comes from OpenAPI at a fraction of the effort.
 - **gRPC:** ruled out in advance. It needs a permanently running process or a C extension and HTTP/2 on the server, and Flutter Web would need gRPC-Web with a proxy. Neither is available on shared hosting.
 
-The analysis recommended `macros/` as the pilot area. The decision chose `gm/sessions/` instead. The board does not record why.
+**Choice of the pilot area:** The backend analysis recommended `macros/` as the pilot, because it is small and low-risk. The frontend analysis (ticket 257) suggested `gm/sessions/`. Since all areas would be migrated anyway, Thore had no preference between the two. The choice fell on `gm/sessions/` because that is where most of the frontend's fallback chains were. The pilot was meant to show whether the approach solves the actual problem, mismatched field names, and not only whether the technology works (decision of 2026-12-02).
 
 ## How the migration works
 
