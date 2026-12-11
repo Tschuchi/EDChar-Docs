@@ -33,3 +33,4 @@ Where the board does not record alternatives or reasons, the ADR says so instead
 | [0013](0013-character-documents-as-markdown-files.md) | Character documents as Markdown files instead of database records |
 | [0014](0014-own-markdown-editor.md) | Own Markdown editor instead of an editor library |
 | [0015](0015-securing-the-web-root.md) | Securing the web root |
+| [0016](0016-openapi-contract.md) | An OpenAPI spec as the single source of truth for the API |
