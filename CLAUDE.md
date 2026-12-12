@@ -58,19 +58,23 @@ Im eigenen Coordination-Klon `git pull`, dann zuerst `INDEX.md` lesen und die Ze
 ## Ticket-Lifecycle
 Offen → In Arbeit → Abnahme (Thore). Doku-Tickets haben Testansatz "Analyse" und gehen nach Fertigstellung direkt auf "Abnahme (Thore)" mit Nächster: Thore. "Release" setzt nur Thore, archiviert wird nur durch den Board-Keeper.
 
-## Doku-Vorbereitung vor dem GoLive (Vorgabe Thore, 2026-12-12)
-Pro GoLive-Zyklus gibt es ein Ticket "Docs – Doku für den nächsten GoLive", das der Board-Keeper direkt nach dem vorherigen GoLive anlegt.
-- Solange die App noch nicht live ist: Bei jedem scan prüfen, welche Tickets neu auf "Release" stehen, und die öffentliche Doku dafür vorbereiten, anhand ihrer Doku-Notizen in Ticket 27 (wie beim Nachziehen). Gearbeitet wird auf einem eigenen Branch (z. B. `golive-next`), nie direkt auf `develop` oder `main`. Fällt ein Ticket von "Release" zurück, seine Änderungen wieder herausnehmen.
+## Doku im GoLive-Zyklus (Vorgabe Thore, 2026-12-12)
+Pro GoLive-Zyklus gibt es ein Ticket "Docs – Doku für den nächsten GoLive", das der Board-Keeper direkt nach dem vorherigen GoLive anlegt. Ein separates Ticket nach dem GoLive gibt es nicht.
+
+Vorbereitung, solange die App noch nicht live ist:
+- Bei jedem scan prüfen, welche Tickets neu auf "Release" stehen, und die öffentliche Doku dafür vorbereiten: die Doku-Notizen dieser Tickets in Ticket 27 in Handbuch, Architektur und Faktenblatt umsetzen.
+- Gearbeitet wird auf einem eigenen Branch (z. B. `golive-next`), nie direkt auf `develop` oder `main`. Fällt ein Ticket von "Release" zurück, seine Änderungen wieder herausnehmen.
 - Version und Zahlen im Faktenblatt bleiben bis zum GoLive Platzhalter.
-- Nach dem GoLive der App (Board-Keeper setzt Nächster: Docs): Live-Stand prüfen, nur Tickets übernehmen, die tatsächlich live gegangen sind, Version und Faktenblatt eintragen, Branch nach `develop` mergen, dann "Abnahme (Thore)". Veröffentlicht wird wie immer erst mit "GoLive".
 - Im Ticket eine Liste führen: je Release-Ticket "vorbereitet" mit den betroffenen Seiten oder "keine Änderung nötig".
 
-## Doku nach GoLive der App
-Nach jedem GoLive der App legt der Board-Keeper ein Ticket "Doku nachziehen für vX.Y.Z" an. Darin:
-- Die Doku-Notizen der ausgelieferten Tickets in Handbuch, Architektur und Faktenblatt umsetzen.
-- Das Faktenblatt (Tickets, Endpunkte, Codezeilen, GoLives) immer aktualisieren, auch wenn die ausgelieferten Tickets keine Doku-Notiz haben.
+Abschluss nach dem GoLive der App (Board-Keeper setzt Nächster: Docs):
+- Live-Stand prüfen und nur Tickets übernehmen, die tatsächlich live gegangen sind.
+- Version eintragen und das Faktenblatt (Tickets, Endpunkte, Codezeilen, GoLives) immer aktualisieren, auch wenn die ausgelieferten Tickets keine Doku-Notiz haben.
+- Branch nach `develop` mergen, dann "Abnahme (Thore)". Veröffentlicht wird wie immer erst mit "GoLive".
+
+Dabei gilt durchgehend:
+- Quelle für alles, was veröffentlicht wird, ist der Live-Stand der App. Aussagen als "beobachtet" oder "aus dem Code abgeleitet" kennzeichnen.
 - Ändert sich die Oberfläche einer Handbuchseite: über den Board-Keeper bei Testing neue Screenshots für genau diese Bilder anfordern (Skript `ui/docs_screenshots.py`).
-- Quelle ist der Live-Stand der App. Aussagen als "beobachtet" oder "aus dem Code abgeleitet" kennzeichnen.
 
 ## Commits und Branches
 - Jeder Commit nennt im Betreff die Ticketnummer(n), z. B. "Ticket 252: …". Commits, die eine Vorgabe von Thore ohne Ticket umsetzen, beginnen mit "Vorgabe Thore:".
