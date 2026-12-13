@@ -82,7 +82,7 @@ Dabei gilt durchgehend:
 
 ## Kurzbefehl "GoLive"
 Nur auf ausdrückliche Anweisung von Thore. Als einzelne Befehle, nicht verkettet:
-1. Vor allem anderen: alle Commits auf `develop` seit dem letzten Stand von `main` auflisten (`git log main..develop`). Jeder Commit muss zu einem Ticket mit Status "Release" in `INDEX.md` gehören oder mit "Vorgabe Thore:" beginnen. Trifft das auf einen Commit nicht zu: GoLive abbrechen, nichts mergen und Thore die betroffenen Commits mit Ticket und Status melden (Nächster: Thore).
+1. Vor allem anderen: alle Commits auf `develop` seit dem letzten Stand von `main` auflisten (`git log main..develop`). Jeder Commit muss zu einem Ticket mit Status "Release" in `INDEX.md` gehören oder mit "Vorgabe Thore:" beginnen. Ebenfalls zulässig sind die Commits des laufenden Doku-Tickets ("Docs – Doku für den nächsten GoLive", nach Umbenennung "Docs – Doku für vX.Y.Z"), sofern die App-Version, die es beschreibt, laut Live-Prüfung bereits live ist; dafür kein Abbruch und kein Sondervermerk (Vorgabe Thore, 2026-12-13). Trifft das auf einen Commit nicht zu: GoLive abbrechen, nichts mergen und Thore die betroffenen Commits mit Ticket und Status melden (Nächster: Thore).
 2. Bereinigungsprüfung auf `develop` (siehe oben), ohne Treffer
 3. `git checkout main`
 4. `git pull --ff-only origin main`
