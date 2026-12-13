@@ -22,7 +22,7 @@ Eine offene Kampagne hat diese Reiter: **Übersicht**, **Teilnehmer**, **Sitzung
 
 ## Übersicht
 
-- **Kampagneninformationen:** **Reales Startdatum**, **Vergangene Zeit**, **InGame Startdatum**, **Vergangene Zeit InGame** und **Aktuelles InGame-Datum**. **Kampagne bearbeiten** ändert **Kampagnenname**, das reale Startdatum und **Max. Spieler**.
+- **Kampagneninformationen:** **Reales Startdatum**, **Vergangene Zeit**, **InGame Startdatum**, **Vergangene Zeit InGame** und **Aktuelles InGame-Datum**. **Kampagne bearbeiten** ändert **Kampagnenname**, das reale Startdatum und **Max. Spieler**. Der Dialog zeigt die aktuellen Werte.
 - **Startdatum ändern** setzt das InGame-Startdatum (**Jahr**, **Monat**, **Tag**). **Tage hinzufügen** stellt das InGame-Datum vor.
 - **Letzte Sitzung:** Titel und Datum der letzten Sitzung.
 - Zähler für **Teilnehmer**, **Einladungen** und **Neue Nachrichten**.
@@ -111,6 +111,6 @@ Der KI-Assistent erzeugt NPCs, Dialoge und Orte. Er nutzt deinen eigenen Anthrop
 1. Gib in deinem Konto im Bereich **KI** deinen Anthropic API Key ein und klicke auf **Speichern**. Den Key findest du unter console.anthropic.com. Ist ein Key hinterlegt, zeigt der Bereich **✅ API Key hinterlegt**. **Löschen** entfernt ihn.
 2. Öffne in der Kampagne den Reiter **KI**. Die Seite **AI-Assistent** erscheint.
 3. Wähle **NPC**, **Dialog** oder **Ort**.
-4. Gib bei Bedarf **Zusätzliche Hinweise (optional)** ein, zum Beispiel *ein Schmied in Throal, misstrauisch*. Die Hinweise dürfen höchstens 2000 Zeichen lang sein; ein Zähler zeigt, wie viele belegt sind.
+4. Gib bei Bedarf **Zusätzliche Hinweise (optional)** ein, zum Beispiel *ein Schmied in Throal, misstrauisch*. Die Hinweise dürfen höchstens 2000 Zeichen lang sein; ein Zähler zeigt, wie viele belegt sind. Sie bleiben erhalten, wenn du zwischen NPC, Dialog und Ort wechselst.
 5. Klicke auf **Generieren**. Darunter erscheint das **Ergebnis**. **Kopieren** kopiert es in die Zwischenablage.
 

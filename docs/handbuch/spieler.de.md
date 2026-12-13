@@ -127,7 +127,7 @@ Der Reiter hat eine Box je Kategorie: **Deine Waffen**, **Deine Rüstung**, **De
 
 Der Reiter **Deine Legende** führt deine Legendenpunkte.
 
-- **Legende hinzufügen** öffnet **Legendeneintrag hinzufügen**: wähle mit **Datum auswählen** ein Datum, gib die **Punkte** und den Anlass ein, wähle **Verdiente Punkte** oder **Ausgegebene Punkte** und klicke auf **Eintrag speichern**.
+- **Legende hinzufügen** öffnet **Legendeneintrag hinzufügen**: wähle mit **Datum auswählen** ein Datum, gib die **Punkte** (nur Ziffern) und den Anlass (höchstens 200 Zeichen, mit Zähler) ein, wähle **Verdiente Punkte** oder **Ausgegebene Punkte** und klicke auf **Eintrag speichern**.
 - Oben stehen **Verdiente Legendenpunkte** und **Ausgegebene Legendenpunkte** sowie *Du hast … LP zum Ausgeben.*
 - **Ausgeg. LP berechnen** berechnet die Legendenpunkte, die für Attributerhöhungen, Talentränge, Fertigkeitsränge und den Beginn einer 2. Disziplin ausgegeben wurden. Legendenpunkte für Karma oder Fäden sind nicht enthalten.
 - Ein Klick auf einen Eintrag zeigt ihn an, dort kannst du ihn bearbeiten.

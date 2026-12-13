@@ -46,7 +46,7 @@ flowchart TB
 - **Lint:** every PHP file is checked for syntax errors and for a byte order mark, which would corrupt the JSON responses. A further step checks that the OpenAPI spec is valid and its bundled file up to date, and runs a self-test of the schema check.
 - **PDF smoke test:** the PDF generator runs once with a fixed test character.
 - **Deploy to build:** also on a push to `main`, so the exact state that goes live is tested first.
-- **API test suite:** resets the test data on build, then runs 913 checks (**observed** by the backend instance, 2026-12-11). For the areas in the OpenAPI spec, every response and every request of the suite is also checked against the spec. Credentials and test IDs come from GitHub secrets.
+- **API test suite:** resets the test data on build, then runs 2,985 checks (**observed** by the backend instance in the run for the GoLive of v2.5.0, 2026-12-13). Every response and every request of the suite is also checked against the spec. Credentials and test IDs come from GitHub secrets.
 - **Live lock:** the deploy to live only runs on `main` and only if the suite is green. There is no bypass (see [ADR 0008](../adr/0008-api-tests-after-every-deploy.md)).
 - **No overlap:** all runs share one queue for the build server.
 - **Retries:** upload and SSH steps are repeated up to five times if the connection to the server fails, with growing pauses of 30, 60, 120 and 180 seconds (ticket 310).

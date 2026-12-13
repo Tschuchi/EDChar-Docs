@@ -22,7 +22,7 @@ An open campaign has these tabs: **Overview**, **Participants**, **Sessions**, *
 
 ## Overview
 
-- **Campaign information:** **Real start date**, **Elapsed time**, **In-game start date**, **Elapsed time (in-game)** and **Current in-game date**. **Edit campaign** changes the **Campaign name**, the real start date and **Max. players**.
+- **Campaign information:** **Real start date**, **Elapsed time**, **In-game start date**, **Elapsed time (in-game)** and **Current in-game date**. **Edit campaign** changes the **Campaign name**, the real start date and **Max. players**. The dialog shows the current values.
 - **Change start date** sets the in-game start date (**Year**, **Month**, **Day**). **Add days** moves the in-game date forward.
 - **Last session:** title and date of the most recent session.
 - Counters for **Participants**, **Invitations** and **New messages**.
@@ -111,6 +111,6 @@ The AI assistant generates NPCs, dialogs and locations. It uses your own Anthrop
 1. In your account, section **AI**, enter your Anthropic API key and click **Save**. You find the key at console.anthropic.com. The section shows **✅ API key on file** once a key is stored. **Delete** removes it.
 2. In the campaign, open the tab **AI**. The page **AI Assistant** appears.
 3. Choose **NPC**, **Dialog** or **Location**.
-4. Optionally enter **Additional hints (optional)**, for example *a blacksmith in Throal, suspicious*. The hints can have at most 2000 characters; a counter shows how many are used.
+4. Optionally enter **Additional hints (optional)**, for example *a blacksmith in Throal, suspicious*. The hints can have at most 2000 characters; a counter shows how many are used. They stay when you switch between NPC, Dialog and Location.
 5. Click **Generate**. The **Result** appears below. **Copy** copies it to the clipboard.
 

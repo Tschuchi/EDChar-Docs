@@ -4,24 +4,26 @@ The backend offers a JSON API under `/api/`. The web app is its only client. Thi
 
 ## Areas
 
-Counted from the API contract on 2026-11-20: each heading of the form `METHOD /path` counts as one endpoint. Some paths accept both GET and POST, so the number of distinct paths is lower (183 in total).
+Counted from the OpenAPI spec of the live version v2.5.0 (backend commit `b1e7029`, 2026-12-13): each operation, i.e. each method of a path, counts as one endpoint. Some paths accept both GET and POST, so the number of distinct paths is lower (187 in total).
 
 | Area | Covers | Endpoints |
 |---|---|---:|
-| Accounts and sign-in | Registration, sign-in and sign-out, account data, changing e-mail and password, e-mail confirmation, password reset, game master role, accepting campaign invitations | 13 |
-| Characters | Creating, loading, saving and deleting characters, circle advancement, comments on values, character documents, export and import, PDF export, character picture | 24 |
-| Talents, skills, knacks, spells | Ranks per discipline, knacks, custom skills and spells, spell matrices, foreign spells through versatility, special talents | 55 |
-| Other character parts | Legend points, karma, dice macros, animal companions | 18 |
+| Accounts and sign-in | Registration, sign-in and sign-out, account data, changing e-mail and password, e-mail confirmation, password reset, game master role, accepting campaign invitations | 14 |
+| Characters | Creating, loading, saving and deleting characters, circle advancement, comments on values, character documents, export and import, PDF export, character picture | 32 |
+| Talents, skills, knacks, spells | Ranks per discipline, knacks, custom skills and spells, spell matrices, foreign spells through versatility, special talents | 47 |
+| Other character parts | Legend points, karma, dice macros, animal companions | 17 |
 | Equipment | Weapons, armor, other items | 18 |
-| Reference data | Disciplines, races, passions | 9 |
+| Reference data | Disciplines, races, passions | 5 |
 | Campaigns, game master view | Campaigns, participants, invitations, sessions, legend point awards, modifiers, chat, broadcasts, documents, notes, AI assistant and its settings | 46 |
 | Campaigns, player view | A character's campaigns and fellow travelers, chat with the game master, announcements, documents, modifiers, legend point awards, leaving a campaign | 16 |
 | Meta | Build ID and changelog | 2 |
-| **Total** | | **201** |
+| **Total** | | **197** |
+
+Until v2.4.2 the numbers were counted from the hand-written API contract (201 endpoints on 2026-11-20). Because the source changed, the two counts are not directly comparable.
 
 Reference data for talents, skills, spells and knacks is delivered by the endpoints of the respective character area.
 
-While the remaining areas were written into the spec, four endpoints that the app never called were removed: three for skills and custom knacks (ticket 294) and one for deleting legend entries (ticket 302).
+While the remaining areas were written into the spec, five endpoints that the app never called were removed: one for changing modifiers (ticket 272), three for skills and custom knacks (ticket 294) and one for deleting legend entries (ticket 302).
 
 ## Conventions
 
@@ -31,8 +33,8 @@ While the remaining areas were written into the spec, four endpoints that the ap
 | **Methods** | GET to read, POST to create, change or delete. Endpoints that change data enforce the method from the contract and answer 405 otherwise. |
 | **Status codes** | 400 for missing or invalid parameters, 401 without a valid session, 403 for someone else's resource, 404 for unknown resources and for campaigns of other game masters, 405 for a wrong method, 500 for server errors. |
 | **Session** | A PHP session cookie, set at sign-in. All endpoints except sign-in, registration, e-mail confirmation, password reset and the changelog require it. |
-| **Character key** | `charKey` is the standard name for a character's key. The API also accepts the older spellings `character_key` and `characterKey` (see [ADR 0011](../adr/0011-charkey-at-the-interface.md)). |
-| **Field names** | Responses use camelCase. During the migration, most areas still send the older snake_case names as well; the spec marks them as `deprecated`, and they are removed area by area in separate tickets (see [ADR 0016](../adr/0016-openapi-contract.md)). |
+| **Character key** | `charKey` is the only name for a character's key. Since v2.5.0, requests with the older spellings `character_key` or `characterKey` are rejected with 400 (ticket 307, see [ADR 0011](../adr/0011-charkey-at-the-interface.md)). |
+| **Field names** | Requests and responses use camelCase. The older snake_case names were removed with v2.5.0. Two exceptions remain for now: the talent details still send `talent_id` next to `talentID` (marked as `deprecated`, removal in ticket 337), and the passion details still send `passion_id` (ticket 339). See [ADR 0016](../adr/0016-openapi-contract.md). |
 | **Contract** | An OpenAPI spec describes every endpoint and is the single source of truth. In CI, the API test suite checks every response, and its own requests, against the spec. The app generates its models from it (see [ADR 0016](../adr/0016-openapi-contract.md)). |
 | **Input validation** | Requests are checked as the spec describes them. Missing fields, wrong types and texts longer than the database stores are rejected with 400. |
 | **Text** | Texts are returned exactly as stored, without HTML escaping. Escaping is up to the display; the app shows text as text (ticket 314). |

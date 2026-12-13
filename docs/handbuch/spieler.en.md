@@ -127,7 +127,7 @@ The tab has one box per category: **Your Weapons**, **Your Armor**, **Your Loot*
 
 The tab **Your Legend** lists your legend points.
 
-- **Add Legend** opens **Add Legend Entry**: choose a date with **Select Date**, enter the **Points** and what they were for, choose **Earned Points** or **Spent Points** and click **Save Entry**.
+- **Add Legend** opens **Add Legend Entry**: choose a date with **Select Date**, enter the **Points** (digits only) and what they were for (at most 200 characters, with a counter), choose **Earned Points** or **Spent Points** and click **Save Entry**.
 - The top shows **Earned Legendpoints** and **Spent Legendpoints** and *You have … LP to spend.*
 - **Calulate Spent LP** calculates the legend points spent on attribute increases, talent ranks, skill ranks and starting a second discipline. Legend points spent on karma or threads are not included.
 - Click an entry to see or edit it.
