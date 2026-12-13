@@ -22,7 +22,7 @@ An open campaign has these tabs: **Overview**, **Participants**, **Sessions**, *
 
 ## Overview
 
-- **Campaign information:** **Real start date**, **Elapsed time**, **In-game start date**, **Elapsed time (in-game)** and **Current in-game date**. **Edit campaign** changes the **Campaign name**, the real start date and **Max. players**.
+- **Campaign information:** **Real start date**, **Elapsed time**, **In-game start date**, **Elapsed time (in-game)** and **Current in-game date**. **Edit campaign** changes the **Campaign name**, the real start date and **Max. players**. The dialog shows the current values.
 - **Change start date** sets the in-game start date (**Year**, **Month**, **Day**). **Add days** moves the in-game date forward.
 - **Last session:** title and date of the most recent session.
 - Counters for **Participants**, **Invitations** and **New messages**.
@@ -34,7 +34,7 @@ An open campaign has these tabs: **Overview**, **Participants**, **Sessions**, *
 ### Inviting players
 
 1. Click **Invite player**.
-2. Enter the player's **Email address** and click **Invite**. The app confirms **Invitation sent**.
+2. Enter the player's **Email address** (at most 100 characters) and click **Invite**. The app confirms **Invitation sent**.
 3. The player receives an email with a link and accepts the invitation with one of their characters.
 
 Open invitations appear under **Open invitations** with **Sent:** and **Expires:**. Expired invitations are marked **Expired**; extend them with **Extend deadline**. **Revoke invitation** withdraws an invitation.
@@ -63,16 +63,16 @@ The list **Participants** shows each character with **Joined:** and status.
 ## Legend Points
 
 1. Under **Award LP**, choose a **Character** or **All characters**.
-2. Enter the **LP amount** and a **Description**, then click **Award**.
+2. Enter the **LP amount** and a **Description**, then click **Award**. The description can have at most 200 characters; a counter below the field shows how many are used.
 
-Awarded legend points appear under **Awarded LP** and can be deleted there. Players claim them in their tab **Campaign**. Characters that have left the campaign do not receive legend points.
+Awarded legend points appear under **Awarded LP** with the date of the award and can be deleted there. Players claim them in their tab **Campaign**. Characters that have left the campaign do not receive legend points.
 
 [![Tab Legend Points with the form Award LP and the list of awards.](../assets/screenshots/en/gm-legend-points.webp){ loading=lazy }](../assets/screenshots/en/gm-legend-points.webp)
 
 ## Mailbox
 
 - **Messages:** choose a character with **Select character** to read and answer their chat. In the section **Broadcast**, write an announcement to all players (*Write an announcement to all players...*) and send it with **Send to all players**. Players see it under **Announcements**.
-- **Documents:** **Upload document** shares a file. Choose the **Recipient** (one character or **All**), enter a **Title / description**, choose the file with **Select file** and click **Upload**. Players see the documents under **Documents from GM**. Uploaded documents can be deleted again.
+- **Documents:** **Upload document** shares a file. Choose the **Recipient** (one character or **All**), enter a **Title / description** (at most 100 characters, with a counter), choose the file with **Select file** and click **Upload**. Players see the documents under **Documents from GM**. Uploaded documents can be deleted again.
 
 [![Tab Mailbox with chat, broadcast and the dialog Upload document.](../assets/screenshots/en/gm-mailbox.webp){ loading=lazy }](../assets/screenshots/en/gm-mailbox.webp)
 
@@ -82,7 +82,7 @@ Modifiers change the attributes of characters, for example as the effect of a cu
 
 1. Under **Award modifier**, choose a **Character** or **All characters**.
 2. Choose an **Attribute** or **All attributes (DEX/STR/TOU/PER/WILL/CHA)**.
-3. Enter a **Value (e.g. +2 or -1)** and a **Description (required)**, then click **Award**.
+3. Enter a **Value (e.g. +2 or -1)** and a **Description (required)** of at most 200 characters, then click **Award**.
 
 Characters that have left the campaign or are only invited do not appear in the selection, and **All characters** does not include them either.
 
@@ -94,7 +94,7 @@ Active modifiers are listed under **Active modifiers** and can be deleted there.
 
 The tab **Notes** collects notes in three sections: **NPCs**, **Locations** and **Free notes**.
 
-- **New** in a section creates a note with **Title**, **Status** (for NPCs), **In-game date**, **Content** and tags (**Add tag**).
+- **New** in a section creates a note with **Title**, **Status** (for NPCs), **In-game date**, **Content** and tags (**Add tag**). The title can have at most 255 characters, the in-game date at most 100; counters below the fields show how many are used.
 - Edit or delete a note with the icons next to it.
 - **Filter tags** shows only notes with certain tags. **Reset** clears the filter.
 
@@ -111,6 +111,6 @@ The AI assistant generates NPCs, dialogs and locations. It uses your own Anthrop
 1. In your account, section **AI**, enter your Anthropic API key and click **Save**. You find the key at console.anthropic.com. The section shows **✅ API key on file** once a key is stored. **Delete** removes it.
 2. In the campaign, open the tab **AI**. The page **AI Assistant** appears.
 3. Choose **NPC**, **Dialog** or **Location**.
-4. Optionally enter **Additional hints (optional)**, for example *a blacksmith in Throal, suspicious*.
+4. Optionally enter **Additional hints (optional)**, for example *a blacksmith in Throal, suspicious*. The hints can have at most 2000 characters; a counter shows how many are used. They stay when you switch between NPC, Dialog and Location.
 5. Click **Generate**. The **Result** appears below. **Copy** copies it to the clipboard.
 

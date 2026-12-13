@@ -7,7 +7,7 @@ Code passes several checks before it reaches the live server. Some run automatic
 | Layer | Who | What | When |
 |---|---|---|---|
 | Static analysis and unit tests (frontend) | Frontend pipeline | `flutter analyze`, a check that the generated API models match the OpenAPI spec, and 284 unit and widget tests, on the CI runner | every push |
-| API test suite (backend) | Backend pipeline | 913 checks against the build server: authentication, ownership, response formats, happy paths; for the areas in the OpenAPI spec, every response and request is checked against the spec | after every deploy to build |
+| API test suite (backend) | Backend pipeline | 2,985 checks against the build server (observed, 2026-12-13): authentication, ownership, response formats, happy paths; every response and request is checked against the OpenAPI spec | after every deploy to build |
 | Live lock (backend) | Backend pipeline | A push to `main` is first deployed to build and tested; the live deploy only starts if the suite is green | every GoLive |
 | Ticket check | Testing instance | UI tests with Playwright, API calls, review of CI runs and tests, depending on the ticket's test approach | every ticket with status "Test (Testing)" |
 | GoLive check | Testing instance | Everything noted in the release collection as "check before GoLive" | before every GoLive |
