@@ -14,10 +14,10 @@ Labels used on this page:
 | First commit | 2026-04-23 | Frontend and backend repositories, `git log --reverse` (counted) |
 | Ticket board started | 2026-06-27 | First commit of the coordination repository (counted) |
 | Testing instance started | 2026-07-19 | First commit of the testing repository (counted) |
-| Commits | Frontend 493, Backend 523, Board 1,598, Testing 94 | `git rev-list --count` on the main working branch of each repository: frontend and backend `develop`, board and testing `main` (counted) |
-| Tickets | 338 | Ticket files on the board and in the archive, plus the ticket headings in the older archive. Numbers run from 1 to 340, numbers 23 and 24 were never used (counted) |
-| Tickets archived | 261 | 259 done, 1 deferred, 1 dropped (counted) |
-| Tickets on the board | 77 | Including 2 permanent tickets (release history and release collection) and the 62 tickets delivered with v2.5.0, which are archived after the GoLive (counted) |
+| Commits | Frontend 493, Backend 523, Board 1,602, Testing 94 | `git rev-list --count` on the main working branch of each repository: frontend and backend `develop`, board and testing `main` (counted) |
+| Tickets | 339 | Ticket files on the board and in the archive, plus the ticket headings in the older archive. Numbers run from 1 to 341, numbers 23 and 24 were never used (counted) |
+| Tickets archived | 323 | 321 done, 1 deferred, 1 dropped, including the 62 tickets of v2.5.0 (counted) |
+| Tickets on the board | 16 | Including 2 permanent tickets (release history and release collection) (counted, board commit `025eed9` after archiving v2.5.0) |
 | Releases (GoLives) | 35 | Version headings with an exact date and the mark "Release" in the backend changelog, first v2.1.21.0 on 2026-07-02, latest v2.5.0 on 2026-12-13 (counted) |
 | Version entries | 238 | All version headings with an exact date in the backend changelog, including intermediate build versions. Since v2.4.0 there is one version per GoLive (counted) |
 | UI languages | 2 | English and German, one ARB file each in the frontend (counted) |
