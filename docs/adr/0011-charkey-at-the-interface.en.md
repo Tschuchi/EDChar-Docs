@@ -1,6 +1,6 @@
 # ADR 0011: `charKey` as the standard name at the interface, database columns unchanged
 
-**Status:** Accepted (2026-11-02, 2026-11-06)
+**Status:** Accepted (2026-11-02, 2026-11-06). Transition completed with v2.5.0: requests accept only `charKey` (ticket 307), see [ADR 0016](0016-openapi-contract.md)
 
 ## Context
 
@@ -22,6 +22,7 @@ From the analysis in ticket 196:
 
 - New code uses `charKey`. Old spellings keep working.
 - Endpoints that return whole rows still return `character_key`. This is documented in the API contract.
+- **Later (v2.5.0, 2026-12-13):** With the OpenAPI spec (ADR 0016), responses use only `charKey`. The older spellings `character_key` and `characterKey` in requests are rejected with 400 (ticket 307). The database columns keep their names.
 - The frontend CLAUDE.md requires confirming every field name against the API contract (naming boundary between camelCase in Dart and snake_case in PHP).
 
 ## Sources

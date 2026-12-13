@@ -65,7 +65,7 @@ The tab shows these boxes:
 - **1st Discipline & Circle:** name, **Discipline:**, **Race:** and **Circle:**. Use **+** and **−** next to the circle to change it. When a new circle grants an attribute point, the dialog **Distribute 1 Attribute Point** opens. The pencil (tooltip **Edit Character Name**) changes the name.
 - **Attributes:** the six attributes with racial modifier and step. The pencil (tooltip **Edit Attributes**) opens the attribute values.
 - **Character Description:** sex, height, age, hair, eyes, appearance. Edit with the pencil (tooltip **Edit Character Description**).
-- **2nd Discipline and Circle:** start a second discipline with **Start 2nd Discipline?**.
+- **2nd Discipline and Circle:** start a second discipline with **Start 2nd Discipline?**. The app stores the circle your first discipline has at that moment; the legend point costs of the second discipline depend on it.
 - **Base Defense Values & Armor**, **Death & Unconscious Rating**, **Wound Threshold & Recovery**, **Initiative**, **Movement & Carry/Lift Capacity**.
 - **Permanent Wounds & Strain:** edit with the pencil (tooltip **Edit permanent Wounds and Strain**).
 - **Karma Points:** current and maximum karma, **Karma Ritual**.
@@ -127,7 +127,7 @@ The tab has one box per category: **Your Weapons**, **Your Armor**, **Your Loot*
 
 The tab **Your Legend** lists your legend points.
 
-- **Add Legend** opens **Add Legend Entry**: choose a date with **Select Date**, enter the **Points** and what they were for, choose **Earned Points** or **Spent Points** and click **Save Entry**.
+- **Add Legend** opens **Add Legend Entry**: choose a date with **Select Date**, enter the **Points** (digits only) and what they were for (at most 200 characters, with a counter), choose **Earned Points** or **Spent Points** and click **Save Entry**.
 - The top shows **Earned Legendpoints** and **Spent Legendpoints** and *You have … LP to spend.*
 - **Calulate Spent LP** calculates the legend points spent on attribute increases, talent ranks, skill ranks and starting a second discipline. Legend points spent on karma or threads are not included.
 - Click an entry to see or edit it.
@@ -164,7 +164,7 @@ Your game master invites you by email.
 Once your character belongs to a campaign, the tab **Campaign** appears. A number on the tab shows new messages and documents, and the app plays a sound when something new arrives.
 
 - **Campaign:** name, **Real start date**, **My status** (**Active** or **Inactive**) and the other characters under **Fellow travelers:**.
-- **Legend Points:** legend points awarded by the game master. Click **Claim** to take them over. Claimed awards show **Already claimed**.
+- **Legend Points:** legend points awarded by the game master. Click **Claim** to take them over. The award then appears as an entry in the tab **Legend**, with the game master's full description. Claimed awards show **Already claimed**.
 - **Announcements:** messages from the game master to all players.
 - **Chat with GM:** your private chat with the game master. Type under *Write a message...* and click **Send**.
 - **Documents from GM:** handouts and documents the game master has shared with you.

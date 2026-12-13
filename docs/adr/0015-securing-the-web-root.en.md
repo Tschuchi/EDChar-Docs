@@ -20,6 +20,8 @@ Later the pipeline was found to also upload the folder with the Claude Code sett
 - **Remove unused code:** the folder with old code was deleted after confirming that nothing referred to it (ticket 140).
 - **Exclude developer files from the upload:** Claude Code settings, CLAUDE.md and workflow files are no longer deployed (ticket 216). The frontend pipeline was checked and uploads only the build output (ticket 217).
 
+**Later additions (2026-12):** the same block for dotfiles and dotfolders now also applies in the web root of the app, with `/.well-known/` as the only exception (ticket 319). The API no longer writes a debug log, and the folder for temporary files is blocked over HTTP (ticket 318).
+
 ## Rejected alternatives
 
 No alternatives are recorded on the board.
@@ -32,4 +34,4 @@ No alternatives are recorded on the board.
 
 ## Sources
 
-Tickets 137 (analysis), 139 (blocking dotfiles), 140 (configuration outside the web root, further blocks), 215, 216 (decisions of 2026-11-05), 217; Thore Schuchardt's account of 2026-11-20 on replacing the credentials.
+Tickets 137 (analysis), 139 (blocking dotfiles), 140 (configuration outside the web root, further blocks), 215, 216 (decisions of 2026-11-05), 217, 318, 319; Thore Schuchardt's account of 2026-11-20 on replacing the credentials.

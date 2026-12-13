@@ -61,7 +61,7 @@ The app and the API are served from the same domain. The app lives at the root, 
 
 ## The API contract
 
-Frontend and backend agree on field names, responses and error codes in an API contract maintained in the backend repository. Dart uses camelCase, PHP uses snake_case; names are not converted automatically and are checked against the contract (see [ADR 0011](../adr/0011-charkey-at-the-interface.md)). All responses use one format: `success` plus `data` or `error`. The contract itself is internal and not published here.
+Frontend and backend agree on field names, responses and error codes in an OpenAPI spec maintained in the backend repository. It describes every endpoint. The backend checks its responses against it in CI, and the app generates its models from it, so a field name exists in one place (see [ADR 0016](../adr/0016-openapi-contract.md)). Responses use camelCase. All responses use one format: `success` plus `data` or `error`. The spec itself is internal and not published here. Before the spec, a hand-written API contract served this purpose (see [ADR 0011](../adr/0011-charkey-at-the-interface.md)).
 
 ## More on
 
