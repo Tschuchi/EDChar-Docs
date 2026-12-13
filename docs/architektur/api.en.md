@@ -1,6 +1,6 @@
 # API overview
 
-The backend offers a JSON API under `/api/`. The web app is its only client. This page gives an overview of its areas and conventions. The reference for individual endpoints is the API contract in the backend repository, which is internal.
+The backend offers a JSON API under `/api/`. The web app is its only client. This page gives an overview of its areas and conventions. The reference for individual endpoints is the OpenAPI spec in the backend repository, which is internal.
 
 ## Areas
 
@@ -21,6 +21,8 @@ Counted from the API contract on 2026-11-20: each heading of the form `METHOD /p
 
 Reference data for talents, skills, spells and knacks is delivered by the endpoints of the respective character area.
 
+While the remaining areas were written into the spec, four endpoints that the app never called were removed: three for skills and custom knacks (ticket 294) and one for deleting legend entries (ticket 302).
+
 ## Conventions
 
 | Topic | Convention |
@@ -30,8 +32,10 @@ Reference data for talents, skills, spells and knacks is delivered by the endpoi
 | **Status codes** | 400 for missing or invalid parameters, 401 without a valid session, 403 for someone else's resource, 404 for unknown resources and for campaigns of other game masters, 405 for a wrong method, 500 for server errors. |
 | **Session** | A PHP session cookie, set at sign-in. All endpoints except sign-in, registration, e-mail confirmation, password reset and the changelog require it. |
 | **Character key** | `charKey` is the standard name for a character's key. The API also accepts the older spellings `character_key` and `characterKey` (see [ADR 0011](../adr/0011-charkey-at-the-interface.md)). |
-| **Field names** | The API uses snake_case for most fields, the app camelCase. Names are not converted automatically and are checked against the contract. Areas already migrated to the OpenAPI spec use camelCase in responses (see below). |
-| **Contract** | The API is being migrated area by area to an OpenAPI spec as the single source of truth. Migrated areas: `gm/sessions/` and `gm/characters/`. In CI, the API test suite checks the responses of these areas, and its own requests, against the spec, and the app generates its models from it (see [ADR 0016](../adr/0016-openapi-contract.md)). |
+| **Field names** | Responses use camelCase. During the migration, most areas still send the older snake_case names as well; the spec marks them as `deprecated`, and they are removed area by area in separate tickets (see [ADR 0016](../adr/0016-openapi-contract.md)). |
+| **Contract** | An OpenAPI spec describes every endpoint and is the single source of truth. In CI, the API test suite checks every response, and its own requests, against the spec. The app generates its models from it (see [ADR 0016](../adr/0016-openapi-contract.md)). |
+| **Input validation** | Requests are checked as the spec describes them. Missing fields, wrong types and texts longer than the database stores are rejected with 400. |
+| **Text** | Texts are returned exactly as stored, without HTML escaping. Escaping is up to the display; the app shows text as text (ticket 314). |
 | **Language** | The app sends its language in the `Accept-Language` header; the API translates its messages accordingly (see [Multiple languages](i18n.md)). |
 | **Access checks** | Shared checks for character ownership, animal companion ownership, game master role and campaign membership (see [Authentication and ownership](security.md)). |
 | **Origins** | Requests are accepted only from the two app domains. |

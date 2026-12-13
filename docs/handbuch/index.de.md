@@ -56,6 +56,10 @@ Klicke oben rechts auf das Symbol für das Benutzerkonto. Die Seite **Benutzerko
 
 [![Die Seite Benutzerkonto, Bereich Daten, mit der Sprachauswahl.](../assets/screenshots/de/account-data.webp){ loading=lazy }](../assets/screenshots/de/account-data.webp)
 
+## Textfelder
+
+Viele Textfelder nehmen nur so viele Zeichen an, wie die App speichern kann, zum Beispiel 255 bei E-Mail-Adressen, 100 bei Charakternamen und 50 bei Namen von Gegenständen. Ein Zähler unter einem solchen Feld zeigt, wie viele Zeichen belegt sind.
+
 ## Updates
 
 Beim Öffnen der App und nach der Anmeldung prüft die App, ob eine neuere Version vorliegt, und lädt sich dann selbst neu. Klappt das nicht, zeigt sie *Neue Version verfügbar, bitte Strg+F5 drücken.* Drücke dann Strg+F5, um die neue Version zu laden.

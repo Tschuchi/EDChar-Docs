@@ -65,7 +65,7 @@ Der Reiter zeigt diese Boxen:
 - **1. Disziplin & Kreis:** Name, **Disziplin:**, **Volk:** und **Kreis:**. Mit **+** und **−** neben dem Kreis änderst du ihn. Bringt ein neuer Kreis einen Attributpunkt, öffnet sich der Dialog **Verteile 1 Attributpunkt**. Der Stift (Tooltip **Charakternamen bearbeiten**) ändert den Namen.
 - **Attribute:** die sechs Attribute mit Volks-Modifikator und Stufe. Der Stift (Tooltip **Attribute bearbeiten**) öffnet die Attributwerte.
 - **Charakterbeschreibung:** Geschlecht, Größe, Alter, Haare, Augen, Erscheinungsbild. Bearbeiten mit dem Stift (Tooltip **Charakterbeschreibung bearbeiten**).
-- **2. Disziplin und Kreis:** eine zweite Disziplin beginnst du mit **2. Disziplin beginnen?**.
+- **2. Disziplin und Kreis:** eine zweite Disziplin beginnst du mit **2. Disziplin beginnen?**. Die App speichert dabei den Kreis, den deine erste Disziplin in diesem Moment hat; davon hängen die Legendenpunkt-Kosten der zweiten Disziplin ab.
 - **Basis-Abwehrwerte & Rüstung**, **Todes- & Bewusstlosigkeitswert**, **Wundschwelle & Erholung**, **Initiative**, **Bewegung & Trage-/Hebekraft**.
 - **Dauerhafte Wunden & Belastung:** bearbeiten mit dem Stift (Tooltip **Dauerhafte Wunden und Belastung bearbeiten**).
 - **Karmapunkte:** aktuelles und maximales Karma, **Karma-Ritual**.
@@ -164,7 +164,7 @@ Deine Spielleitung lädt dich per E-Mail ein.
 Sobald dein Charakter zu einer Kampagne gehört, erscheint der Reiter **Kampagne**. Eine Zahl am Reiter zeigt neue Nachrichten und Dokumente, und die App spielt einen Ton, wenn etwas Neues ankommt.
 
 - **Kampagne:** Name, **Reales Startdatum**, **Mein Status** (**Aktiv** oder **Inaktiv**) und unter **Mitreisende:** die anderen Charaktere.
-- **Legendenpunkte:** von der Spielleitung vergebene Legendenpunkte. Mit **Übernehmen** übernimmst du sie. Übernommene Vergaben zeigen **Bereits übernommen**.
+- **Legendenpunkte:** von der Spielleitung vergebene Legendenpunkte. Mit **Übernehmen** übernimmst du sie. Die Vergabe erscheint dann als Eintrag im Reiter **Legende**, mit der vollständigen Beschreibung der Spielleitung. Übernommene Vergaben zeigen **Bereits übernommen**.
 - **Ankündigungen:** Nachrichten der Spielleitung an alle Spieler.
 - **Chat mit Spielleitung:** dein privater Chat mit der Spielleitung. Schreibe unter *Nachricht schreiben...* und klicke auf **Senden**.
 - **Dokumente vom GM:** Handouts und Dokumente, die die Spielleitung mit dir teilt.

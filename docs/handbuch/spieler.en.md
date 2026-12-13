@@ -65,7 +65,7 @@ The tab shows these boxes:
 - **1st Discipline & Circle:** name, **Discipline:**, **Race:** and **Circle:**. Use **+** and **−** next to the circle to change it. When a new circle grants an attribute point, the dialog **Distribute 1 Attribute Point** opens. The pencil (tooltip **Edit Character Name**) changes the name.
 - **Attributes:** the six attributes with racial modifier and step. The pencil (tooltip **Edit Attributes**) opens the attribute values.
 - **Character Description:** sex, height, age, hair, eyes, appearance. Edit with the pencil (tooltip **Edit Character Description**).
-- **2nd Discipline and Circle:** start a second discipline with **Start 2nd Discipline?**.
+- **2nd Discipline and Circle:** start a second discipline with **Start 2nd Discipline?**. The app stores the circle your first discipline has at that moment; the legend point costs of the second discipline depend on it.
 - **Base Defense Values & Armor**, **Death & Unconscious Rating**, **Wound Threshold & Recovery**, **Initiative**, **Movement & Carry/Lift Capacity**.
 - **Permanent Wounds & Strain:** edit with the pencil (tooltip **Edit permanent Wounds and Strain**).
 - **Karma Points:** current and maximum karma, **Karma Ritual**.
@@ -164,7 +164,7 @@ Your game master invites you by email.
 Once your character belongs to a campaign, the tab **Campaign** appears. A number on the tab shows new messages and documents, and the app plays a sound when something new arrives.
 
 - **Campaign:** name, **Real start date**, **My status** (**Active** or **Inactive**) and the other characters under **Fellow travelers:**.
-- **Legend Points:** legend points awarded by the game master. Click **Claim** to take them over. Claimed awards show **Already claimed**.
+- **Legend Points:** legend points awarded by the game master. Click **Claim** to take them over. The award then appears as an entry in the tab **Legend**, with the game master's full description. Claimed awards show **Already claimed**.
 - **Announcements:** messages from the game master to all players.
 - **Chat with GM:** your private chat with the game master. Type under *Write a message...* and click **Send**.
 - **Documents from GM:** handouts and documents the game master has shared with you.

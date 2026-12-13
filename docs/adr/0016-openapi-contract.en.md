@@ -1,6 +1,6 @@
 # ADR 0016: An OpenAPI spec as the single source of truth for the API
 
-**Status:** Accepted (2026-12-02), migration in progress
+**Status:** Accepted (2026-12-02). All endpoints are in the spec; the removal of old field names is in progress
 
 ## Context
 
@@ -74,23 +74,26 @@ Writing the spec meant describing every field and status code exactly. That brou
 - **The spec was stricter than the server (ticket 263):** The spec limited the session title to 100 characters and required a date. The server silently cut a 101-character title and accepted `"kein-datum"` as a date (observed). After the decision "the spec is binding", the server answers both with 400. The app limits the title field to 100 characters (ticket 265).
 - **A wrong 404 (ticket 266):** Setting a character's campaign status to the value it already had returned 404 "Character not found in campaign". The cause, derived from the code: the endpoint read "no row changed" as "not in the campaign", but the database reports no changed rows when the value stays the same. The new spec described the case correctly, and the test against it showed the difference.
 - **Fallback chains (tickets 259 and 267):** The game master views read the character list with chains such as `c['character_key'] ?? c['charID'] ?? c['id']`. With generated models, these chains are gone in the migrated areas.
-- **Unused endpoints (ticket 258):** Comparing the spec work with the app's calls showed that 5 of 192 endpoint files are not called by the app (derived from the code). They were documented, not deleted.
+- **Unused endpoints (ticket 258):** Comparing the spec work with the app's calls showed that 5 of 192 endpoint files are not called by the app (derived from the code). They were documented, not deleted at first. Four of them were removed while their areas went into the spec (tickets 294 and 302).
+- **A text that did not fit (ticket 311):** When a player claims legend points, the game master's reason becomes the name of a legend entry. The spec allowed 200 characters for the reason, the legend entry stored only 50 (derived from the code). The legend entry now stores 200 characters as well.
+- **A field the server ignored (ticket 316):** When a second discipline is started, the app sends the circle of the first discipline, which the legend point costs of the second discipline depend on. The server did not store it (derived from the code). On live, one character was affected; Thore corrected it by hand.
+- **Escaped text in JSON (ticket 314):** The invitation preview returned the campaign name HTML-escaped, so `A & B` appeared as `A &amp; B` in the app. JSON responses now return text as stored; escaping is up to the display.
 
 ## Status
 
-Live since v2.4.2 (GoLive of 2026-12-11/12, version and backend commit observed on the live API): the areas `gm/sessions/` (pilot, 5 endpoints) and `gm/characters/` (4 endpoints) are described in the spec and checked in CI. The app reads them through generated models. Responses in both areas contain only the camelCase names; the old field names have been removed (tickets 260 and 268, derived from the spec of the live commit).
+Live since v2.5.0 (GoLive of [date], version and backend commit observed on the live API): every endpoint is described in the spec and checked in CI (tickets 270–304). The app reads [all areas] through generated models.
+
+The pilot areas `gm/sessions/` and `gm/characters/` (live since v2.4.2) contain only the camelCase names in responses (tickets 260 and 268). In all other areas, responses still contain the old field names as well, marked as `deprecated` in the spec. They are removed area by area in separate tickets (from ticket 321 on).
 
 In requests, the API still accepts the older spellings `character_key` and `characterKey` of the character key, marked as `deprecated` in the spec. Their removal is planned in ticket 307, after all areas have been migrated.
-
-All other areas still use the hand-written API contract. Their migration is planned in tickets 270–305.
 
 ## Consequences
 
 - A field name exists in one place. A deviation on either side turns a CI run red before a test on the build server sees it.
 - Every area costs one backend and one frontend ticket, plus one ticket for removing old names where there are any. The backend analysis estimated 50–70 hours of backend work for the complete spec.
 - Input validation becomes part of every area, so the migration changes behaviour: requests the server used to accept quietly are now rejected with 400. Before tightening a check, the backend instance looks at what the app actually sends; differences go to Thore as a question.
-- Until the migration is complete, there are two references: the spec for migrated areas and the API contract for the rest. The API contract points to the spec for each migrated area.
+- During the migration there were two references: the spec for migrated areas and the hand-written API contract for the rest. Since all areas are in the spec, the spec is the reference.
 
 ## Sources
 
-Tickets 256 and 257 (analyses, decision of 2026-12-02), 258–260 (pilot), 262, 263 (decision of 2026-12-07), 265, 266, 267, 268 (order and shortened procedure, decisions of 2026-12-11), 270–305 (remaining areas), 307 (old key names in requests).
+Tickets 256 and 257 (analyses, decision of 2026-12-02), 258–260 (pilot), 262, 263 (decision of 2026-12-07), 265, 266, 267, 268 (order and shortened procedure, decisions of 2026-12-11), 270–305 (remaining areas), 307 (old key names in requests), 311, 314, 316 (findings), 321 onward (removal of old field names).

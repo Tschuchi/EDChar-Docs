@@ -11,6 +11,8 @@ Both environments run on the same web hosting, each with its own folder, its own
 
 The app finds its API through a build parameter (`BASE_URL`). Without it, the app uses the live API.
 
+Both environments answer only over HTTPS; calls over http are redirected (see [Authentication and ownership](security.md#https)).
+
 ## Pipelines
 
 Both repositories use GitHub Actions. Every push to `develop` or `main` starts a run. Deployment copies the files to the server.
@@ -28,6 +30,7 @@ flowchart LR
 - The build writes a build ID into the app and into a file `build.json` next to it (see [Versions and build ID](versioning.md)).
 - Only the build output is uploaded, no source or developer files.
 - Runs per branch wait for each other, so an older run never overwrites a newer state.
+- The upload is repeated up to five times if the connection to the server fails, with growing pauses of 30, 60, 120 and 180 seconds (ticket 310).
 
 ### Backend
 
@@ -46,6 +49,7 @@ flowchart TB
 - **API test suite:** resets the test data on build, then runs 913 checks (**observed** by the backend instance, 2026-12-11). For the areas in the OpenAPI spec, every response and every request of the suite is also checked against the spec. Credentials and test IDs come from GitHub secrets.
 - **Live lock:** the deploy to live only runs on `main` and only if the suite is green. There is no bypass (see [ADR 0008](../adr/0008-api-tests-after-every-deploy.md)).
 - **No overlap:** all runs share one queue for the build server.
+- **Retries:** upload and SSH steps are repeated up to five times if the connection to the server fails, with growing pauses of 30, 60, 120 and 180 seconds (ticket 310).
 - **Not uploaded:** tests, documentation, the API contract, the OpenAPI spec, CLAUDE.md, workflow files and the test data reset script (live only).
 
 ## Going live

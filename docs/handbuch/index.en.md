@@ -56,6 +56,10 @@ Click the user account icon at the top right. The page **User account** has thes
 
 [![The page User account, section Data, with the language selection.](../assets/screenshots/en/account-data.webp){ loading=lazy }](../assets/screenshots/en/account-data.webp)
 
+## Text fields
+
+Many text fields accept only as many characters as the app can store, for example 255 for email addresses, 100 for character names and 50 for item names. A counter below such a field shows how many characters are used.
+
 ## Updates
 
 When you open the app or sign in, it checks whether a newer version is available and reloads itself if so. If that does not work, the app shows *New version available, please press Ctrl+F5.* Press Ctrl+F5 to load the new version.

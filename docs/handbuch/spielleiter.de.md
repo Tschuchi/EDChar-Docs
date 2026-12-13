@@ -34,7 +34,7 @@ Eine offene Kampagne hat diese Reiter: **Übersicht**, **Teilnehmer**, **Sitzung
 ### Spieler einladen
 
 1. Klicke auf **Spieler einladen**.
-2. Gib die **E-Mail-Adresse** des Spielers ein und klicke auf **Einladen**. Die App bestätigt **Einladung gesendet**.
+2. Gib die **E-Mail-Adresse** des Spielers ein (höchstens 100 Zeichen) und klicke auf **Einladen**. Die App bestätigt **Einladung gesendet**.
 3. Der Spieler bekommt eine E-Mail mit einem Link und nimmt die Einladung mit einem seiner Charaktere an.
 
 Offene Einladungen stehen unter **Offene Einladungen** mit **Gesendet:** und **Läuft ab:**. Abgelaufene Einladungen sind mit **Abgelaufen** markiert, mit **Frist verlängern** verlängerst du sie. **Einladung widerrufen** zieht eine Einladung zurück.
@@ -63,16 +63,16 @@ Die Liste **Teilnehmer** zeigt jeden Charakter mit **Beigetreten:** und Status.
 ## Legendenpunkte
 
 1. Wähle unter **LP vergeben** einen **Charakter** oder **Alle Charaktere**.
-2. Gib **Anzahl LP** und **Beschreibung** ein und klicke auf **Vergeben**.
+2. Gib **Anzahl LP** und **Beschreibung** ein und klicke auf **Vergeben**. Die Beschreibung darf höchstens 200 Zeichen lang sein; ein Zähler unter dem Feld zeigt, wie viele belegt sind.
 
-Vergebene Legendenpunkte stehen unter **Vergebene LP** und lassen sich dort löschen. Die Spieler übernehmen sie in ihrem Reiter **Kampagne**. Charaktere, die die Kampagne verlassen haben, bekommen keine Legendenpunkte.
+Vergebene Legendenpunkte stehen mit dem Datum der Vergabe unter **Vergebene LP** und lassen sich dort löschen. Die Spieler übernehmen sie in ihrem Reiter **Kampagne**. Charaktere, die die Kampagne verlassen haben, bekommen keine Legendenpunkte.
 
 [![Reiter Legendenpunkte mit dem Formular LP vergeben und der Liste der Vergaben.](../assets/screenshots/de/gm-legend-points.webp){ loading=lazy }](../assets/screenshots/de/gm-legend-points.webp)
 
 ## Postfach
 
 - **Nachrichten:** wähle mit **Charakter auswählen** einen Charakter, um seinen Chat zu lesen und zu beantworten. Im Bereich **Broadcast** schreibst du eine Ankündigung an alle Spieler (*Ankündigung an alle Spieler schreiben...*) und schickst sie mit **An alle Spieler senden** ab. Die Spieler sehen sie unter **Ankündigungen**.
-- **Dokumente:** **Dokument hochladen** teilt eine Datei. Wähle den **Empfänger** (einen Charakter oder **Alle**), gib **Titel / Beschreibung** ein, wähle mit **Datei auswählen** die Datei und klicke auf **Hochladen**. Die Spieler sehen die Dokumente unter **Dokumente vom GM**. Hochgeladene Dokumente lassen sich wieder löschen.
+- **Dokumente:** **Dokument hochladen** teilt eine Datei. Wähle den **Empfänger** (einen Charakter oder **Alle**), gib **Titel / Beschreibung** ein (höchstens 100 Zeichen, mit Zähler), wähle mit **Datei auswählen** die Datei und klicke auf **Hochladen**. Die Spieler sehen die Dokumente unter **Dokumente vom GM**. Hochgeladene Dokumente lassen sich wieder löschen.
 
 [![Reiter Postfach mit Chat, Broadcast und dem Dialog Dokument hochladen.](../assets/screenshots/de/gm-mailbox.webp){ loading=lazy }](../assets/screenshots/de/gm-mailbox.webp)
 
@@ -82,7 +82,7 @@ Modifikatoren verändern Attribute von Charakteren, zum Beispiel als Wirkung ein
 
 1. Wähle unter **Modifier vergeben** einen **Charakter** oder **Alle Charaktere**.
 2. Wähle ein **Attribut** oder **Alle Attribute (DEX/STR/TOU/PER/WILL/CHA)**.
-3. Gib unter **Wert (z.B. +2 oder -1)** den Wert und unter **Beschreibung (Pflicht)** eine Beschreibung ein und klicke auf **Vergeben**.
+3. Gib unter **Wert (z.B. +2 oder -1)** den Wert und unter **Beschreibung (Pflicht)** eine Beschreibung mit höchstens 200 Zeichen ein und klicke auf **Vergeben**.
 
 Charaktere, die die Kampagne verlassen haben oder nur eingeladen sind, stehen nicht in der Auswahl, und **Alle Charaktere** berücksichtigt sie ebenfalls nicht.
 
@@ -94,7 +94,7 @@ Aktive Modifikatoren stehen unter **Aktive Modifier** und lassen sich dort lösc
 
 Der Reiter **Notizen** sammelt Notizen in drei Bereichen: **NPCs**, **Locations** und **Freie Notizen**.
 
-- **Neu** in einem Bereich legt eine Notiz mit **Titel**, **Status** (bei NPCs), **InGame-Datum**, **Inhalt** und Tags (**Tag hinzufügen**) an.
+- **Neu** in einem Bereich legt eine Notiz mit **Titel**, **Status** (bei NPCs), **InGame-Datum**, **Inhalt** und Tags (**Tag hinzufügen**) an. Der Titel darf höchstens 255 Zeichen lang sein, das InGame-Datum höchstens 100; Zähler unter den Feldern zeigen, wie viele belegt sind.
 - Bearbeiten und Löschen geht über die Symbole daneben.
 - **Tags filtern** zeigt nur Notizen mit bestimmten Tags. **Zurücksetzen** hebt den Filter auf.
 
@@ -111,6 +111,6 @@ Der KI-Assistent erzeugt NPCs, Dialoge und Orte. Er nutzt deinen eigenen Anthrop
 1. Gib in deinem Konto im Bereich **KI** deinen Anthropic API Key ein und klicke auf **Speichern**. Den Key findest du unter console.anthropic.com. Ist ein Key hinterlegt, zeigt der Bereich **✅ API Key hinterlegt**. **Löschen** entfernt ihn.
 2. Öffne in der Kampagne den Reiter **KI**. Die Seite **AI-Assistent** erscheint.
 3. Wähle **NPC**, **Dialog** oder **Ort**.
-4. Gib bei Bedarf **Zusätzliche Hinweise (optional)** ein, zum Beispiel *ein Schmied in Throal, misstrauisch*.
+4. Gib bei Bedarf **Zusätzliche Hinweise (optional)** ein, zum Beispiel *ein Schmied in Throal, misstrauisch*. Die Hinweise dürfen höchstens 2000 Zeichen lang sein; ein Zähler zeigt, wie viele belegt sind.
 5. Klicke auf **Generieren**. Darunter erscheint das **Ergebnis**. **Kopieren** kopiert es in die Zwischenablage.
 
