@@ -21,5 +21,6 @@ EDChar was built by Thore Schuchardt working with several Claude Code instances.
 | [One ticket, end to end](end-to-end.md) | Ticket 229 from its origin to live, with every handover | ready |
 | [Facts and figures](facts.md) | Counts with method, source and cut-off date, including effectiveness metrics | ready |
 | [Incidents](incidents.md) | Incidents that led to a rule: what happened, ticket, resulting rule | ready |
+| [Case study: OpenAPI migration](spec-migration.md) | How the instances moved the whole API to an OpenAPI spec in eleven days: workflow per section, rules added on the way, what went wrong | draft |
 | Lessons learned | Personal conclusions | planned (written by Thore Schuchardt) |
 | [Limits and transferability to teams](limits.md) | What does not carry over from a one-person setup | structure only |
