@@ -93,6 +93,7 @@ plugins:
             Multiple languages: Mehrsprachigkeit
             Versions and build ID: Versionen und Build-Kennung
             Incidents: Vorfälle
+            "Case study: OpenAPI migration": "Fallstudie: Umstellung auf OpenAPI"
             Facts and figures: Zahlen und Fakten
             Limits and transferability to teams: Grenzen und Übertragbarkeit auf Teams
 
@@ -110,6 +111,7 @@ nav:
       - One ticket, end to end: showcase/end-to-end.md
       - Facts and figures: showcase/facts.md
       - Incidents: showcase/incidents.md
+      - "Case study: OpenAPI migration": showcase/spec-migration.md
       - Limits and transferability to teams: showcase/limits.md
   - Architecture:
       - architektur/index.md
