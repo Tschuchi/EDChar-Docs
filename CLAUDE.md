@@ -15,6 +15,7 @@ Zielgruppen:
   - Status und Nächster ändern: nur die eigene Zeile in `INDEX.md`.
   - Befunde und Ergebnisse: neuer Eintrag oben im Verlauf von `tickets/NNNN.md`, Format `**Docs-Update (YYYY-MM-DD):** …`.
   - Vor jeder Änderung `git pull`. Zeile in `INDEX.md` und Ticketdatei im selben Commit committen und sofort pushen. Schlägt der Push fehl: `git pull --rebase`, erneut pushen.
+  - Daueraufgabe `GOLIVE_DOKU.md` pflegen wie ein eigenes Ticket: Einträge oben im Verlauf (`**Docs-Update (YYYY-MM-DD):** …`). Nächster wird im Kopf der Datei und in der Zeile "GoLive Doku" der Tabelle "Daueraufgaben" in `INDEX.md` im selben Commit gleich gesetzt.
 - Unmittelbar bevor du den Status eines Tickets änderst: `git pull`, die Ticketdatei erneut lesen und prüfen, ob sich Aufgabe oder Abnahmekriterium seit Beginn der Bearbeitung geändert haben. Falls ja, die Änderungen zuerst umsetzen.
 
 ## Darf NICHT
@@ -39,7 +40,7 @@ Vor jedem Commit diese Prüfung im Repo-Root ausführen:
 Bei einem Treffer wird nicht committet, sondern bereinigt oder Thore gefragt. Treffer, die eindeutig harmlos sind (z. B. eine bewusst öffentliche Kontaktadresse, die Thore freigegeben hat), im Commit kurz vermerken, ohne einen Wert zu nennen. Fehlt die Datei mit den Suchmustern, wird nichts committet und Thore informiert.
 
 ## Belege und Ableitungen
-Wie in allen Instanzen: Jeden Befund als "beobachtet" oder "aus dem Code abgeleitet" kennzeichnen. Zahlen im Showcase (Tickets, Endpunkte, Zeiträume) werden aus Repo, Board oder Archiv ermittelt und mit Stichtag angegeben, nicht geschätzt. Als Quellen für Showcase und ADRs zählen `INDEX.md` mit `tickets/`, `TICKETS_ARCHIV.md` (Archiv bis 2026-11-19) und `archiv/` (Archiv ab 2026-11-19 und rotierte Verläufe).
+Wie in allen Instanzen: Jeden Befund als "beobachtet" oder "aus dem Code abgeleitet" kennzeichnen. Zahlen im Showcase (Tickets, Endpunkte, Zeiträume) werden aus Repo, Board oder Archiv ermittelt und mit Stichtag angegeben, nicht geschätzt. Als Quellen für Showcase und ADRs zählen `INDEX.md` mit `tickets/`, die Daueraufgaben (`RELEASE.md`, `GOLIVE_DOKU.md`, `NOTIZEN.md`), `TICKETS_ARCHIV.md` (Archiv bis 2026-11-19) und `archiv/` (Archiv ab 2026-11-19 und rotierte Verläufe, bis v2.5.1 auch die der abgelösten Dauertickets in `archiv/verlauf/T27-…` und `T76-…`).
 
 ## Struktur
 - `docs/index.md`: Startseite
@@ -53,36 +54,36 @@ Wie in allen Instanzen: Jeden Befund als "beobachtet" oder "aus dem Code abgelei
 Windows mit PowerShell. Keine Heredocs, mehrzeilige Commit-Messages über mehrere `-m`. `cd` in andere Ordner und nachfolgende git-Befehle als getrennte Tool-Aufrufe ausführen, nicht verkettet.
 
 ## Kurzbefehl "scan"
-Im eigenen Coordination-Klon `git pull`, dann zuerst `INDEX.md` lesen und die Zeilen mit Nächster: Docs nach Priorität auflisten. Nur die Ticketdateien dieser Tickets öffnen und ohne Rückfrage mit der höchsten Priorität beginnen. Weiterarbeiten, bis kein bearbeitbares Ticket mehr für Docs da ist. Braucht ein Ticket eine Entscheidung oder Material von Thore: Frage ins Ticket, Nächster: Thore, weiter mit dem nächsten. Am Ende kurz zusammenfassen: erledigte Tickets, offene Fragen an Thore (mit Ticketnummer), Blockaden.
+Im eigenen Coordination-Klon `git pull`, dann zuerst `INDEX.md` lesen und in beiden Tabellen (Daueraufgaben und Tickets) die Zeilen mit Nächster: Docs nach Priorität auflisten. Eine Daueraufgabe mit Nächster: Docs ist dran wie ein Ticket. Nur die Dateien dieser Tickets und Daueraufgaben öffnen und ohne Rückfrage mit der höchsten Priorität beginnen. Weiterarbeiten, bis kein bearbeitbares Ticket mehr für Docs da ist. Braucht ein Ticket eine Entscheidung oder Material von Thore: Frage ins Ticket, Nächster: Thore, weiter mit dem nächsten. Am Ende kurz zusammenfassen: erledigte Tickets, offene Fragen an Thore (mit Ticketnummer), Blockaden.
 
 ## Ticket-Lifecycle
 Offen → In Arbeit → Abnahme (Thore). Doku-Tickets haben Testansatz "Analyse" und gehen nach Fertigstellung direkt auf "Abnahme (Thore)" mit Nächster: Thore. "Release" setzt nur Thore, archiviert wird nur durch den Board-Keeper.
 
-## Doku im GoLive-Zyklus (Vorgabe Thore, 2026-12-12)
-Pro GoLive-Zyklus gibt es ein Ticket "Docs – Doku für den nächsten GoLive", das der Board-Keeper direkt nach dem vorherigen GoLive anlegt. Ein separates Ticket nach dem GoLive gibt es nicht.
+## Doku im GoLive-Zyklus (Vorgabe Thore, 2026-12-12; Daueraufgabe ab 2026-12-17)
+Die Doku für den nächsten GoLive der App ist die Daueraufgabe `GOLIVE_DOKU.md` im Coordination-Repo (Ablauf dort und in PROTOKOLL.md, Abschnitt "Daueraufgaben"). Ein Doku-Ticket pro Zyklus gibt es nicht mehr. Die Release-Tickets der App stehen in `RELEASE.md`, ihre Doku-Notizen in `NOTIZEN.md`. Übergang: Ticket 341 ("Docs – Doku für v2.5.1") wird noch im alten Ablauf als Ticket abgeschlossen.
 
 Vorbereitung, solange die App noch nicht live ist:
-- Bei jedem scan prüfen, welche Tickets neu auf "Release" stehen, und die öffentliche Doku dafür vorbereiten: die Doku-Notizen dieser Tickets in Ticket 27 in Handbuch, Architektur und Faktenblatt umsetzen.
-- Gearbeitet wird auf einem eigenen Branch (z. B. `golive-next`), nie direkt auf `develop` oder `main`. Fällt ein Ticket von "Release" zurück, seine Änderungen wieder herausnehmen.
+- Bei jedem scan prüfen, welche Tickets neu auf "Release" stehen, und die öffentliche Doku dafür vorbereiten: die Doku-Notizen dieser Tickets aus `NOTIZEN.md` in Handbuch, Architektur und Faktenblatt umsetzen.
+- Gearbeitet wird auf dem Branch `golive-next`, nie direkt auf `develop` oder `main`. Fällt ein Ticket von "Release" zurück, seine Änderungen wieder herausnehmen.
 - Version und Zahlen im Faktenblatt bleiben bis zum GoLive Platzhalter.
-- Im Ticket eine Liste führen: je Release-Ticket "vorbereitet" mit den betroffenen Seiten oder "keine Änderung nötig".
+- Im Verlauf von `GOLIVE_DOKU.md` eine Liste führen: je Release-Ticket "vorbereitet" mit den betroffenen Seiten oder "keine Änderung nötig".
 
-Abschluss nach dem GoLive der App (Board-Keeper setzt Nächster: Docs):
+Abschluss nach dem GoLive der App (Board-Keeper trägt in `GOLIVE_DOKU.md` GoLive-Nummer und ausgelieferte Tickets ein und setzt Nächster: Docs):
 - Live-Stand prüfen und nur Tickets übernehmen, die tatsächlich live gegangen sind.
 - Version eintragen und das Faktenblatt (Tickets, Endpunkte, Codezeilen, GoLives) immer aktualisieren, auch wenn die ausgelieferten Tickets keine Doku-Notiz haben.
-- Branch nach `develop` mergen, dann "Abnahme (Thore)". Veröffentlicht wird wie immer erst mit "GoLive".
+- `golive-next` nach `develop` mergen, Ergebnis im Verlauf von `GOLIVE_DOKU.md` eintragen, Nächster: Thore (Freigabe für "GoLive"). Veröffentlicht wird wie immer erst mit "GoLive"; danach Nächster: –.
 
 Dabei gilt durchgehend:
 - Quelle für alles, was veröffentlicht wird, ist der Live-Stand der App. Aussagen als "beobachtet" oder "aus dem Code abgeleitet" kennzeichnen.
 - Ändert sich die Oberfläche einer Handbuchseite: über den Board-Keeper bei Testing neue Screenshots für genau diese Bilder anfordern (Skript `ui/docs_screenshots.py`).
 
 ## Commits und Branches
-- Jeder Commit nennt im Betreff die Ticketnummer(n), z. B. "Ticket 252: …". Commits, die eine Vorgabe von Thore ohne Ticket umsetzen, beginnen mit "Vorgabe Thore:".
+- Jeder Commit nennt im Betreff die Ticketnummer(n), z. B. "Ticket 252: …". Commits, die eine Vorgabe von Thore ohne Ticket umsetzen, beginnen mit "Vorgabe Thore:". Commits zur Daueraufgabe `GOLIVE_DOKU.md` (auf `golive-next` und beim Merge nach `develop`) beginnen mit "GoLive Doku:".
 - Größere Arbeiten, die voraussichtlich nicht im selben GoLive freigegeben werden, auf einem eigenen Branch (`ticket-NNN`) machen und erst nach Thores Freigabe nach `develop` mergen, damit sie andere freigegebene Tickets nicht blockieren.
 
 ## Kurzbefehl "GoLive"
 Nur auf ausdrückliche Anweisung von Thore. Als einzelne Befehle, nicht verkettet:
-1. Vor allem anderen: alle Commits auf `develop` seit dem letzten Stand von `main` auflisten (`git log main..develop`). Jeder Commit muss zu einem Ticket mit Status "Release" in `INDEX.md` gehören oder mit "Vorgabe Thore:" beginnen. Ebenfalls zulässig sind die Commits des laufenden Doku-Tickets ("Docs – Doku für den nächsten GoLive", nach Umbenennung "Docs – Doku für vX.Y.Z"), sofern die App-Version, die es beschreibt, laut Live-Prüfung bereits live ist; dafür kein Abbruch und kein Sondervermerk (Vorgabe Thore, 2026-12-13). Trifft das auf einen Commit nicht zu: GoLive abbrechen, nichts mergen und Thore die betroffenen Commits mit Ticket und Status melden (Nächster: Thore).
+1. Vor allem anderen: alle Commits auf `develop` seit dem letzten Stand von `main` auflisten (`git log main..develop`). Jeder Commit muss zu einem Ticket mit Status "Release" in `INDEX.md` gehören oder mit "Vorgabe Thore:" beginnen. Ebenfalls zulässig sind Commits zur Daueraufgabe `GOLIVE_DOKU.md` mit dem Betreff "GoLive Doku:" (Vorgabe Thore, 2026-12-17; ersetzt die Ausnahme für das Doku-Ticket von 2026-12-13); für sie kein Abbruch und kein Sondervermerk. Übergang: Die Commits von Ticket 341 ("Docs – Doku für v2.5.1") sind zulässig, weil v2.5.1 live ist. Trifft das auf einen Commit nicht zu: GoLive abbrechen, nichts mergen und Thore die betroffenen Commits mit Ticket und Status melden (Nächster: Thore).
 2. Bereinigungsprüfung auf `develop` (siehe oben), ohne Treffer
 3. `git checkout main`
 4. `git pull --ff-only origin main`
