@@ -80,6 +80,6 @@ Side findings became tickets of their own. Examples: session attendees from othe
 ## Result
 
 - Since v2.5.0, every endpoint is in the spec and checked in CI; the app reads all areas through generated models (observed on live, 2026-12-13).
-- The old field names are removed, except two that still have their own tickets: `talent_id` in the talent details (337) and `passion_id` in the passion details (339).
+- The old field names are removed, except `talent_id` in the talent details, which has its own ticket (337). `passion_id` in the passion details was still left after v2.5.0 and was replaced by `passionID` with v2.5.1 on 2026-12-16 (339).
 - Requests with the old spellings of the character key are rejected (307).
 - The API test suite grew from 649 to 2,985 checks per run.

@@ -17,7 +17,7 @@ Numbers: status 2026-12-12 (API checks per run: 2026-12-11), see [Facts and figu
 
 ## Who writes which tests
 
-Frontend and Backend write the unit and API tests in their own repositories. Testing does not write app code. It checks the tickets independently and reviews whether tests were weakened. Its own Playwright scripts live in the testing repository (52 scripts as of 2026-12-12).
+Frontend and Backend write the unit and API tests in their own repositories. Testing does not write app code. It checks the tickets independently and reviews whether tests were weakened. Its own Playwright scripts live in the testing repository (89 scripts as of 2026-12-18).
 
 ## How Testing checks a ticket
 
