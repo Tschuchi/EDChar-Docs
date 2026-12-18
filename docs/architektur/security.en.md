@@ -50,6 +50,7 @@ In the web root of the app, files and folders whose name starts with a dot, such
 - Each game master's Anthropic API key is stored encrypted with AES-256-CBC. It is decrypted only for the call to the Anthropic API. The API never returns the key; the app can only ask whether a key is stored.
 - Pipeline credentials are GitHub secrets.
 - Exception texts from the PDF export go to the server log; the client gets a generic message (ticket 140).
+- PHP warnings and notices are never written into an API response, whatever the server setting says. They only go to the server log (ticket 344, derived from the code).
 - The API no longer writes a debug log. It used to record the start of the new password hash on every password reset. The folder for temporary files is blocked over HTTP (403) (ticket 318).
 
 How the web root is protected is described in [ADR 0015](../adr/0015-securing-the-web-root.md).

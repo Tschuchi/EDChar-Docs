@@ -7,7 +7,7 @@ Code passes several checks before it reaches the live server. Some run automatic
 | Layer | Who | What | When |
 |---|---|---|---|
 | Static analysis and unit tests (frontend) | Frontend pipeline | `flutter analyze`, a check that the generated API models match the OpenAPI spec, and 284 unit and widget tests, on the CI runner | every push |
-| API test suite (backend) | Backend pipeline | 2,985 checks against the build server (observed, 2026-12-13): authentication, ownership, response formats, happy paths; every response and request is checked against the OpenAPI spec | after every deploy to build |
+| API test suite (backend) | Backend pipeline | 2,985 checks against the build server (observed, 2026-12-18): authentication, ownership, response formats, happy paths; every response and request is checked against the OpenAPI spec | after every deploy to build |
 | Live lock (backend) | Backend pipeline | A push to `main` is first deployed to build and tested; the live deploy only starts if the suite is green | every GoLive |
 | Ticket check | Testing instance | UI tests with Playwright, API calls, review of CI runs and tests, depending on the ticket's test approach | every ticket with status "Test (Testing)" |
 | GoLive check | Testing instance | Everything noted in the release collection as "check before GoLive" | before every GoLive |
@@ -17,7 +17,7 @@ Numbers: status 2026-12-12 (API checks per run: 2026-12-11), see [Facts and figu
 
 ## Who writes which tests
 
-Frontend and Backend write the unit and API tests in their own repositories. Testing does not write app code. It checks the tickets independently and reviews whether tests were weakened. Its own Playwright scripts live in the testing repository (89 scripts as of 2026-12-18).
+Frontend and Backend write the unit and API tests in their own repositories. Testing does not write app code. It checks the tickets independently and reviews whether tests were weakened. Its own Playwright scripts live in the testing repository (93 scripts as of 2026-12-19).
 
 ## How Testing checks a ticket
 

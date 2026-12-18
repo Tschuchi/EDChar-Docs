@@ -1,6 +1,6 @@
 # Facts and figures
 
-**Cut-off date: 2026-12-18, after the GoLive of v2.5.1 (2026-12-16)**, unless a section states otherwise. The numbers were counted from the repositories, the ticket board (`INDEX.md` with one file per ticket), the ticket archive since 2026-11-19 (`archiv/`) and the older ticket archive (`TICKETS_ARCHIV.md`). Each number states its source and method. The section [Effectiveness](#effectiveness) still has the cut-off date 2026-11-19.
+**Cut-off date: 2026-12-19, after the GoLive of v2.5.2 (2026-12-18)**, unless a section states otherwise. The numbers were counted from the repositories, the ticket board (`INDEX.md` with one file per ticket), the ticket archive since 2026-11-19 (`archiv/`) and the older ticket archive (`TICKETS_ARCHIV.md`). Each number states its source and method. The section [Effectiveness](#effectiveness) still has the cut-off date 2026-11-19.
 
 Labels used on this page:
 
@@ -14,36 +14,37 @@ Labels used on this page:
 | First commit | 2026-04-23 | Frontend and backend repositories, `git log --reverse` (counted) |
 | Ticket board started | 2026-06-27 | First commit of the coordination repository (counted) |
 | Testing instance started | 2026-07-19 | First commit of the testing repository (counted) |
-| Commits | Frontend 497, Backend 527, Board 1,631, Testing 99 | `git rev-list --count` on the main working branch of each repository: frontend and backend `develop`, board and testing `main` (counted) |
-| Tickets | 341 | Ticket files on the board and in the archive, plus the ticket headings in the older archive. Numbers run from 1 to 343, numbers 23 and 24 were never used (counted) |
-| Tickets archived | 332 | 326 done, 1 deferred, 1 dropped, 4 replaced by recurring tasks without a ticket number on 2026-12-16 (tickets 27, 76, 255 and 343) (counted) |
-| Tickets on the board | 9 | Since 2026-12-16 the former permanent tickets (release history and release collection) are no longer tickets but recurring tasks with their own files, so they are not included (counted, board commit `d0ef65e`) |
-| Releases (GoLives) | 36 | Version headings with an exact date and the mark "Release" in the backend changelog, first v2.1.21.0 on 2026-07-02, latest v2.5.1 on 2026-12-16 (counted) |
-| Version entries | 239 | All version headings with an exact date in the backend changelog, including intermediate build versions. Since v2.4.0 there is one version per GoLive (counted) |
+| Commits | Frontend 499, Backend 533, Board 1,663, Testing 103 | `git rev-list --count` on the main working branch of each repository: frontend and backend `develop`, board and testing `main` (counted) |
+| Tickets | 349 | Ticket files on the board and in the archive, plus the ticket headings in the older archive. Numbers run from 1 to 351, numbers 23 and 24 were never used (counted) |
+| Tickets archived | 336 | 330 done, 1 deferred, 1 dropped, 4 replaced by recurring tasks without a ticket number on 2026-12-16 (tickets 27, 76, 255 and 343) (counted) |
+| Tickets on the board | 13 | Since 2026-12-16 the former permanent tickets (release history and release collection) are no longer tickets but recurring tasks with their own files, so they are not included (counted, board commit `a3dfd4e`) |
+| Releases (GoLives) | 37 | Version headings with an exact date and the mark "Release" in the backend changelog, first v2.1.21.0 on 2026-07-02, latest v2.5.2 on 2026-12-18 (counted) |
+| Version entries | 240 | All version headings with an exact date in the backend changelog, including intermediate build versions. Since v2.4.0 there is one version per GoLive (counted) |
 | UI languages | 2 | English and German, one ARB file each in the frontend (counted) |
 
 ## Lines of code
 
-**Cut-off date: 2026-12-18.** Counted with [pygount](https://github.com/roskakori/pygount) 3.2.0 (observed). Snapshots of the remote branches: frontend `main` at commit `94e5292` and backend `main` at `25db400` (the live version v2.5.1), testing repository `main` at `5d3ed5b`, board repository `main` at `d0ef65e`. Until 2026-12-12 frontend and backend were counted on `develop`; since v2.5.0 `main` is used because it is the live version. The first count was made on 2026-11-20. For this update, all files were counted again with the same method; the method was first checked by reproducing an earlier figure exactly.
+**Cut-off date: 2026-12-19.** Counted with [pygount](https://github.com/roskakori/pygount) 3.2.0 (observed). Snapshots of the remote branches: frontend `main` at commit `0002de4` and backend `main` at `0b40076` (the live version v2.5.2), testing repository `main` at `f954555`, board repository `main` at `a3dfd4e`. Until 2026-12-12 frontend and backend were counted on `develop`; since v2.5.0 `main` is used because it is the live version. The first count was made on 2026-11-20. For this update, all files were counted again with the same method; the method was first checked by reproducing an earlier figure exactly.
 
 "Code" is the main figure. Like cloc, it includes lines that contain only strings. Comments and blank lines are listed separately.
 
 | Area | Files | Code | Comments | Blank |
 |---|---:|---:|---:|---:|
 | Frontend app (Dart in `lib/`, plus the two self-written files in `web/`) | 189 | 33,754 | 2,834 | 11,945 |
-| Backend API (PHP) | 198 | 7,414 | 821 | 2,688 |
+| Backend API (PHP) | 198 | 7,415 | 823 | 2,689 |
 | Backend PDF export (Python) | 1 | 441 | 31 | 56 |
-| **Application code** | **388** | **41,609** | **3,686** | **14,689** |
+| **Application code** | **388** | **41,610** | **3,688** | **14,690** |
 | Tests: frontend (Dart, `test/`) | 39 | 3,889 | 125 | 1,346 |
 | Tests: backend API suite including the OpenAPI schema check (Python, `tests/`) | 2 | 2,772 | 229 | 212 |
-| Tests: testing repository (Playwright, Python) | 113 | 22,647 | 1,271 | 3,799 |
-| **Tests** | **154** | **29,308** | **1,625** | **5,357** |
+| Tests: backend check that error texts never reach a response (PHP, `tests/`) | 1 | 14 | 3 | 5 |
+| Tests: testing repository (Playwright, Python) | 117 | 22,956 | 1,305 | 3,849 |
+| **Tests** | **159** | **29,631** | **1,662** | **5,412** |
 | Tools: backend scripts (backup, clean-up, test data reset, renaming old pictures) | 5 | 445 | 34 | 140 |
-| Tools: CI/CD workflows, their helper scripts and the shared upload action | 6 | 550 | 80 | 75 |
+| Tools: CI/CD workflows, their helper scripts and the shared upload action | 6 | 575 | 83 | 76 |
 | Tools: ticket board server | 2 | 656 | 82 | 70 |
 | Tools: generator for the API models from the OpenAPI spec (Dart) | 1 | 524 | 65 | 138 |
-| **Tools** | **14** | **2,175** | **261** | **423** |
-| **Total** | **556** | **73,092** | **5,572** | **20,469** |
+| **Tools** | **14** | **2,200** | **264** | **424** |
+| **Total** | **561** | **73,441** | **5,614** | **20,526** |
 
 **Translations** are listed separately, not as code: two ARB files with 1,054 keys each. The English file has 3,254 lines (including a description for each key), the German file 1,059 lines (counted).
 
@@ -53,7 +54,7 @@ Labels used on this page:
 
 | Figure | Value | Source and method |
 |---|---|---|
-| Documented endpoints | 197 | Operations in the OpenAPI spec of the live version v2.5.1 (backend `25db400`), each method of a path counted once (counted, 2026-12-18). Since v2.5.0 the spec describes every endpoint; until v2.4.2 the count came from the hand-written API contract (201) |
+| Documented endpoints | 197 | Operations in the OpenAPI spec of the live version v2.5.2 (backend `0b40076`), each method of a path counted once (counted, 2026-12-19). Since v2.5.0 the spec describes every endpoint; until v2.4.2 the count came from the hand-written API contract (201) |
 | Distinct endpoint paths | 187 | Paths in the same spec. Some paths accept more than one method (counted) |
 | Endpoints in the OpenAPI spec | 197 of 197 | All endpoints, live since v2.5.0. See [ADR 0016](../adr/0016-openapi-contract.md) (counted) |
 | Endpoints removed | 5 | Endpoints the app never called, removed in tickets 272, 294 and 302 (counted, `git diff` between the live versions v2.4.2 and v2.5.0) |
@@ -65,8 +66,8 @@ Labels used on this page:
 |---|---|---|
 | Frontend unit and widget tests | 419 test cases in 39 files | `test(` and `testWidgets(` calls in `*_test.dart` (counted, static) |
 | API test suite | 1 script plus a module for the OpenAPI schema check, about 720 check calls in the main script | `expect`/`check` calls in the suite (counted, static; loops produce more checks at runtime) |
-| API checks per run | 2,985 | Result of the CI run for ticket 339 (part of v2.5.1) against the build server, recorded on the board on 2026-12-13 (observed by the backend instance) |
-| UI test scripts (Playwright) | 89 | `test_*.py` files in the folder `ui/` of the testing repository, without subfolders (counted) |
+| API checks per run | 2,985 | Result of the CI run for the GoLive of v2.5.2 against the build server, recorded on the board on 2026-12-18 (observed by the backend instance) |
+| UI test scripts (Playwright) | 93 | `test_*.py` files in the folder `ui/` of the testing repository, without subfolders (counted) |
 
 ## Effectiveness
 
@@ -81,7 +82,7 @@ These figures describe how work moved through the ticket workflow. **Cut-off dat
 | Reopened tickets | 0 reopened after done, 2 reactivated after being deferred | Markers "reactivated" or "reopened" (tickets 64, 84) (derived from the archive, approximate) | Follow-up work is usually filed as a new ticket, so the number of reopened tickets understates rework. |
 | Lead time, open to live | median 1 day, mean 5.2 days, middle half 1–6 days, maximum 66 days (217 of 222 tickets) | Start: first commit in which the ticket heading appears in `TICKETS.md`. End: field "Erledigt am" (done on) in the archive (derived from the archive, approximate) | The end date is the go-live date, not the date of the "Release" status. Five tickets have no usable date. |
 | Share of analysis tickets | 17 of 222 (8 %) | "Analysis" in the title or in the field "Testansatz" (test approach) (derived from the archive, approximate) | The field "Testansatz" exists only since 2026-10-29. Earlier analysis tickets count only if the title says so. |
-| GoLives | 36 | See "Releases" above, cut-off date 2026-12-18 (counted) | |
+| GoLives | 37 | See "Releases" above, cut-off date 2026-12-19 (counted) | |
 
 ## History and tools
 
