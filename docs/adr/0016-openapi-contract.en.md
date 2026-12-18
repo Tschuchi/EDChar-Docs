@@ -1,6 +1,6 @@
 # ADR 0016: An OpenAPI spec as the single source of truth for the API
 
-**Status:** Accepted (2026-12-02). Migration completed with v2.5.0 (2026-12-13), one old field name remains since v2.5.1 (ticket 337)
+**Status:** Accepted (2026-12-02). Migration completed with v2.5.0 (2026-12-13), the last old field names were removed with v2.5.1 and v2.5.2 (tickets 339, 337)
 
 ## Context
 
@@ -86,12 +86,16 @@ Live since v2.5.0 (GoLive of 2026-12-13; version 2.5.0, backend commit `b1e7029`
 - **Spec complete:** every endpoint is described in the spec and checked in CI (tickets 270–304): 197 operations on 187 paths (counted in the spec of the live commit).
 - **App:** the app reads all areas through generated models (tickets 271–305).
 - **Old field names removed:** responses and requests use only the camelCase names (tickets 321–335 and 338; areas without old names skipped this step). Requests with the older spellings `character_key` or `characterKey` are rejected with 400 (ticket 307).
-- **One exception remains:** the talent details still send `talent_id` next to `talentID`, the only field the spec still marks as `deprecated` (counted). Its removal follows in ticket 337.
+- **Two exceptions at that time:** `passion_id` in the passion details and `talent_id` in the talent details. Both are gone since, see below.
 
 Changed with v2.5.1 (GoLive of 2026-12-16; version 2.5.1, backend commit `25db400` and app commit `94e5292` observed on live; the details are derived from the code of these commits):
 
 - **Passion details:** they send the name as `passionID` instead of `passion_id` (ticket 339).
-- **Talent details:** the app reads only `talentID` and no longer needs `talent_id` (ticket 336). This clears the way for ticket 337.
+- **Talent details:** the app reads only `talentID` and no longer needs `talent_id` (ticket 336). This cleared the way for ticket 337.
+
+Changed with v2.5.2 (GoLive of 2026-12-18; version 2.5.2, backend commit `0b40076` and app commit `0002de4` observed on live):
+
+- **Talent details:** they send the name only as `talentID`; `talent_id` is gone (ticket 337; observed on build by the Testing instance for all 314 talents). The spec no longer contains a field marked as `deprecated` (counted).
 
 ## Consequences
 

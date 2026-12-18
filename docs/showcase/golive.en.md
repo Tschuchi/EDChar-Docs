@@ -41,7 +41,7 @@ The app checks on start and after sign-in whether a newer version is on the serv
 
 ## Figures
 
-36 GoLives between 2026-07-02 (v2.1.21.0) and 2026-12-16 (v2.5.1), counted from the backend changelog. See [Facts and figures](facts.md).
+37 GoLives between 2026-07-02 (v2.1.21.0) and 2026-12-18 (v2.5.2), counted from the backend changelog. See [Facts and figures](facts.md).
 
 ## The documentation is separate
 
