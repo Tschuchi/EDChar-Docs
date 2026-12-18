@@ -4,7 +4,7 @@ The backend offers a JSON API under `/api/`. The web app is its only client. Thi
 
 ## Areas
 
-Counted from the OpenAPI spec of the live version v2.5.0 (backend commit `b1e7029`, 2026-12-13): each operation, i.e. each method of a path, counts as one endpoint. Some paths accept both GET and POST, so the number of distinct paths is lower (187 in total).
+Counted from the OpenAPI spec of the live version v2.5.1 (backend commit `25db400`, 2026-12-16): each operation, i.e. each method of a path, counts as one endpoint. Some paths accept both GET and POST, so the number of distinct paths is lower (187 in total).
 
 | Area | Covers | Endpoints |
 |---|---|---:|
@@ -34,7 +34,7 @@ While the remaining areas were written into the spec, five endpoints that the ap
 | **Status codes** | 400 for missing or invalid parameters, 401 without a valid session, 403 for someone else's resource, 404 for unknown resources and for campaigns of other game masters, 405 for a wrong method, 500 for server errors. |
 | **Session** | A PHP session cookie, set at sign-in. All endpoints except sign-in, registration, e-mail confirmation, password reset and the changelog require it. |
 | **Character key** | `charKey` is the only name for a character's key. Since v2.5.0, requests with the older spellings `character_key` or `characterKey` are rejected with 400 (ticket 307, see [ADR 0011](../adr/0011-charkey-at-the-interface.md)). |
-| **Field names** | Requests and responses use camelCase. The older snake_case names were removed with v2.5.0. Two exceptions remain for now: the talent details still send `talent_id` next to `talentID` (marked as `deprecated`, removal in ticket 337), and the passion details still send `passion_id` (ticket 339). See [ADR 0016](../adr/0016-openapi-contract.md). |
+| **Field names** | Requests and responses use camelCase. The older snake_case names were removed with v2.5.0. Since v2.5.1 the passion details send the name as `passionID` instead of `passion_id` (ticket 339). One exception remains for now: the talent details still send `talent_id` next to `talentID` (marked as `deprecated`, removal in ticket 337); the app no longer reads it (ticket 336). See [ADR 0016](../adr/0016-openapi-contract.md). |
 | **Contract** | An OpenAPI spec describes every endpoint and is the single source of truth. In CI, the API test suite checks every response, and its own requests, against the spec. The app generates its models from it (see [ADR 0016](../adr/0016-openapi-contract.md)). |
 | **Input validation** | Requests are checked as the spec describes them. Missing fields, wrong types and texts longer than the database stores are rejected with 400. |
 | **Text** | Texts are returned exactly as stored, without HTML escaping. Escaping is up to the display; the app shows text as text (ticket 314). |
