@@ -10,12 +10,12 @@ Procedure (see CLAUDE.md, section "Zählung im Faktenblatt"):
 Usage:
     python tools/count_facts.py --out <empty folder> \
         --fe <EDCharGen-Docs> --be <EDCharGen-Backend-Docs> \
-        --board <EDChar-Coordination-Docs> --testing <EDChar-Testing> \
+        --board <EDChar-Coordination-Docs> --testing <EDChar-Testing-Docs> \
         [--previous <earlier result.json>]
 
-The testing repository is not fetched (no own clone); its origin/main is used as it
-is and reported as such. Exit codes: 0 ok, 2 live commit not in origin/main,
-3 wrong clone, 1 other error.
+All four repositories are the Docs instance's own clones and are fetched first.
+Board and testing are counted at origin/main. Exit codes: 0 ok, 2 live commit not in
+origin/main, 3 wrong clone, 1 other error.
 """
 
 import argparse
@@ -191,14 +191,13 @@ def main():
     snap["be"] = prepare(a.be, live["be"], True, "backend")
     snap["fe"] = prepare(a.fe, live["fe"], True, "frontend")
     snap["bo"] = prepare(a.board, None, True, "board")
-    snap["te"] = prepare(a.testing, None, False, "testing")
+    snap["te"] = prepare(a.testing, None, True, "testing")
     for key, repo in (("be", a.be), ("fe", a.fe), ("bo", a.board), ("te", a.testing)):
         export(repo, snap[key][0], os.path.join(a.out, key))
 
     result = {
         "live": live,
         "snapshots": {k: {"commit": v[0], "origin_main": v[1]} for k, v in snap.items()},
-        "testing_fetched": False,
         "pygount": pygount.__version__,
         "commits": {
             "frontend_develop": int(git(a.fe, "rev-list", "--count", "origin/develop")),
