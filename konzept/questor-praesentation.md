@@ -41,7 +41,7 @@ Arbeitstitel: **"From rulebook to release: how one feature went through EDChar's
 | 5 | Vom Regeltext zur Anforderung | Quellen nur als Buch und Seite genannt; 14 Entscheidungen von Thore vor der ersten Zeile Code (2026-12-09/10) | `QUESTOR.md`, Commit `5992ef7` (2026-12-10) [beobachtet] |
 | 6 | Gherkin als Vertrag | 11 Funktionen, 37 Szenarien; ein Beispielszenario (z. B. "Mehrere Schwellen unterschritten") in englischer Übersetzung | `QUESTOR.md` (gezählt [beobachtet]) |
 | 7 | Was ausdrücklich nicht gebaut wird | 5 Punkte "nicht im Scope"; warum Scope-Grenzen für Agenten wichtig sind | `QUESTOR.md`, Abschnitt "Explizit nicht im Scope" |
-| 8 | Zwei Analysen | Frontend- und Backend-Analyse am selben Tag (2026-12-18); Frontend zuerst, obwohl das Ticket Backend zuerst vorsah, Korrektur durch den Board-Keeper | Ticket 264 (`archiv/tickets/0264.md`), Analysedokumente Frontend `47a8494`, Backend `1f217d3` [von Instanz gemeldet] |
+| 8 | Zwei Analysen | Frontend- und Backend-Analyse am selben Tag (2026-12-18); Frontend zuerst, obwohl das Ticket Backend zuerst vorsah, Korrektur durch den Board-Keeper | Ticket 264 (`archiv/tickets/0264.md`), Analysedokumente Frontend `47a8494`, Backend `1f217d3` [beobachtet: beide Dateien vorhanden] |
 | 9 | Was die Analysen herausfanden | Alles umsetzbar; Regellogik ins Backend, weil Spieler und SL denselben Zustand ändern; "in Ungnade" als Kennzeichen, sonst 200 LP doppelt; 4 neue Tabellen, 11 neue und 4 geänderte Endpunkte | Ticket 264, Backend- und Frontend-Update [von Instanz gemeldet, abgeleitet] |
 | 10 | Gegenprüfung | Backend prüfte die Empfehlungen des Frontends eigenständig und wich in einem Punkt ab (Schwellen und Kosten liefert der Server); Wegwerf-Modell gegen die Zahlenbeispiele aus `QUESTOR.md` | Ticket 264, Backend-Update [von Instanz gemeldet] |
 | 11 | Entscheidungen bleiben beim Menschen | 13 offene Punkte (Frontend 10, Backend 3); 11 wie empfohlen entschieden (einer davon mit Ergänzung: SL-Einträge nimmt nur die SL zurück), 2 abweichend (Buchungen in Ungnade, Umfang des Textimports) | Ticket 264, Board-Keeper-Updates 2026-12-18 [beobachtet, gezählt] |
@@ -69,7 +69,7 @@ Ziel: Am Ende muss nichts rekonstruiert werden. Das meiste steht ohnehin im Boar
 
 **Bereits gesichert (Stand 2026-12-21, beobachtet):** Anforderungen `5992ef7` (2026-12-10); Ticket 264 angelegt 2026-12-10, Frontend-Analyse und Entscheidungen 2026-12-18, Backend-Analyse und Entscheidungen 2026-12-18, archiviert 2026-12-18 (`6a2b8d4`, mit Anlage von 345–351); Freeze für v2.5.2 und Sperre "Freigabe Thore" 2026-12-18, aufgehoben 2026-12-19. Alle sieben Umsetzungstickets stehen auf "Offen", Backend-Tickets mit Nächster: Backend.
 
-**Lücke:** Die Backend-Analyse `docs/analysen/ANALYSE_T264_QUESTOR_BACKEND.md` liegt in der lokalen Kopie des Backends nicht vor (dort kein Git-Repo); Docs liest sie vor dem Folien-Ticket über GitHub. Bis dahin stützen sich Folien 9 und 10 auf die Zusammenfassung im Ticket.
+**Backend-Analyse (korrigiert 2026-12-21):** Die Fassung vom 2026-12-21 behauptete, die Backend-Analyse sei lokal nicht lesbar, weil der Backend-Ordner kein Git-Repo sei. Das war falsch: Docs hatte nur den übergeordneten Ordner geprüft. Das Repo liegt eine Ebene tiefer, und `docs/analysen/ANALYSE_T264_QUESTOR_BACKEND.md` ist auf `develop` vorhanden (Commit `1f217d3`, 2026-12-18; beobachtet, auch im eigenen Klon des Backends). Die Folien 9 und 10 stützen sich damit direkt auf beide Analysedokumente, nicht nur auf die Zusammenfassung im Ticket.
 
 ## 4. Offene Fragen an Thore
 
