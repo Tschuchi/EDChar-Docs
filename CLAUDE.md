@@ -11,6 +11,7 @@ Zielgruppen:
 ## Darf
 - In diesem Repo lesen und schreiben, auf `develop` committen und pushen.
 - EDCharGen, EDChar_Backend, EDChar-Testing und den eigenen Coordination-Klon (`C:\dev\EDChar\EDChar-Coordination-Docs`, inklusive TICKETS_ARCHIV.md und `archiv/`) **nur lesen**. Ausnahme ist das Ticket-Board, siehe nächster Punkt.
+- Eigene Klone von Frontend und Backend für die Zählung im Faktenblatt (Vorgabe Thore, 2026-12-21): `C:\dev\EDChar\EDCharGen-Docs` und `C:\dev\EDChar\EDCharGen-Backend-Docs`. Darin nur `git fetch` und `git archive` ausführen, sonst nur lesen; nichts committen, pushen, auschecken oder zurücksetzen. In den Klonen der anderen Instanzen (`EDCharGen`, `EDChar_Backend\api`, `EDChar-Testing`) nie fetchen. Das Backend-Repo der Backend-Instanz liegt in `C:\dev\EDChar\EDChar_Backend\api`, nicht im übergeordneten Ordner.
 - Im Ticket-Board des eigenen Coordination-Klons die eigenen Tickets pflegen (Regeln in PROTOKOLL.md):
   - Status und Nächster ändern: nur die eigene Zeile in `INDEX.md`.
   - Befunde und Ergebnisse: neuer Eintrag oben im Verlauf von `tickets/NNNN.md`, Format `**Docs-Update (YYYY-MM-DD):** …`.
@@ -41,6 +42,16 @@ Bei einem Treffer wird nicht committet, sondern bereinigt oder Thore gefragt. Tr
 
 ## Belege und Ableitungen
 Wie in allen Instanzen: Jeden Befund als "beobachtet" oder "aus dem Code abgeleitet" kennzeichnen. Zahlen im Showcase (Tickets, Endpunkte, Zeiträume) werden aus Repo, Board oder Archiv ermittelt und mit Stichtag angegeben, nicht geschätzt. Als Quellen für Showcase und ADRs zählen `INDEX.md` mit `tickets/`, die Daueraufgaben (`RELEASE.md`, `GOLIVE_DOKU.md`, `NOTIZEN.md`), `TICKETS_ARCHIV.md` (Archiv bis 2026-11-19) und `archiv/` (Archiv ab 2026-11-19 und rotierte Verläufe, bis v2.5.1 auch die der abgelösten Dauertickets in `archiv/verlauf/T27-…` und `T76-…`).
+
+## Zählung im Faktenblatt (Vorgabe Thore, 2026-12-21)
+Zahlen zu Codezeilen, Endpunkten, Übersetzungen und Commits werden nur aus dem Live-Stand gezählt, nie aus einer Arbeitskopie. Werkzeug: `tools/count_facts.py`. Ablauf:
+1. **Live-Hash per curl holen:** Backend über `api/meta/get_build.php` (Feld `commit`), Frontend über `build.json` (Hash am Ende von `build`), beide auf der Live-Domain der App.
+2. **Eigene Klone fetchen:** `git fetch origin` nur in `EDCharGen-Docs`, `EDCharGen-Backend-Docs` und im eigenen Coordination-Klon. Testing hat keinen eigenen Klon; dessen `origin/main` wird ohne Fetch verwendet und im Ergebnis mit Stand genannt.
+3. **Hash in `origin/main` prüfen:** Ist ein Live-Hash nicht in `origin/main` enthalten, abbrechen und Thore fragen (im Verlauf von `GOLIVE_DOKU.md`, Nächster: Thore). Keinen anderen Stand zählen.
+4. **`git archive` des Live-Hashes** in ein leeres Verzeichnis im Scratchpad. Keine lokalen Änderungen, keine ungetrackten Dateien.
+5. **Skript ausführen:** `python tools/count_facts.py --out <leer> --fe <EDCharGen-Docs> --be <EDCharGen-Backend-Docs> --board <Coordination-Docs> --testing <EDChar-Testing> [--previous <früheres result.json>]`. Das Skript führt die Schritte 1 bis 4 selbst aus und bricht bei Schritt 3 ab (Exit-Code 2). Die Auswahlregeln entsprechen dem Abschnitt "Not counted" im Faktenblatt; ändern sich die Regeln, Skript und Faktenblatt im selben Commit ändern.
+6. **Plausibilität prüfen:** Jede Abweichung zur letzten Zählung (früheres `result.json`, sonst die Zahlen im Faktenblatt) gegen die ausgelieferten Tickets halten (Doku-Notizen in `GOLIVE_DOKU.md`). Unerklärte Abweichungen klären, bevor sie ins Faktenblatt gehen.
+Im Faktenblatt stehen wie bisher Stichtag, gezählte Commits und pygount-Version. Das `result.json` bleibt im Scratchpad und kann verloren gehen; maßgeblicher Vergleichswert ist deshalb das veröffentlichte Faktenblatt.
 
 ## Struktur
 - `docs/index.md`: Startseite
