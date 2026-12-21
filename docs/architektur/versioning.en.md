@@ -6,7 +6,7 @@ EDChar distinguishes between a readable version number and a build ID (see [ADR 
 |---|---|---|
 | Example | v2.4.0 | date, time and short commit hash |
 | Changes | once per GoLive | on every deploy |
-| Set by | the Board-Keeper, in ticket 27 | the pipeline |
+| Set by | the Board-Keeper, in `RELEASE.md` on the board (until 2026-12-16 in ticket 27) | the pipeline |
 | Stored in | `pubspec.yaml` (app) and the changelog (API) | the app build and a file `build.json` next to it; a build file for the API |
 
 ## How it works
@@ -37,4 +37,4 @@ sequenceDiagram
 
 ## Changelog
 
-The backend keeps one changelog for app and API. New changes go into a section "Unreleased (Build)". At the GoLive, Backend renames it to the new version number. The app shows the changelog in the user account.
+The backend keeps one changelog for app and API. New changes go into a section "Unreleased (Build)". Frontend writes its changelog texts to `NOTIZEN.md` on the board, and Backend transfers them into that section. At the GoLive, Backend renames it to the new version number (see [GoLive](../showcase/golive.md)). The app shows the changelog in the user account.
