@@ -6,6 +6,8 @@ This page follows one real ticket from its origin to the live server: ticket 229
 
 All times are taken from the commits on the board (counted). Commit hashes refer to the code repositories.
 
+The example shows the procedure of November 2026. Version number, changelog notes and the release collection were then kept in the permanent tickets 27 and 76. Since 2026-12-16 recurring tasks without a ticket number do this job (see [Recurring tasks](workflow.md#recurring-tasks) and [GoLive](golive.md)).
+
 ## Background
 
 Until November 2026 every build had its own readable version number. Frontend and Backend assigned numbers independently, which led to four collisions. A rule from 2026-11-05 required reserving each number on the board before use. Thore Schuchardt also wanted to see at a glance whether build and live run the latest code. See [Incidents](incidents.md#version-collisions).

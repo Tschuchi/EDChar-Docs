@@ -1,6 +1,6 @@
 # ADR 0003: Own Markdown board in Git instead of GitHub Issues or Jira
 
-**Status:** Accepted; restructured on 2026-11-19
+**Status:** Accepted; restructured on 2026-11-19, recurring tasks since 2026-12-16
 
 ## Context
 
@@ -28,6 +28,7 @@ The core argument: how autonomously the agents act does not depend on where the 
 
 - **Known weaknesses:** On 2026-11-19 the single file had 226 KB with 20 active tickets, 139 KB of that in ticket 27 alone, because the history of the permanent tickets was never cleaned up. All instances wrote to the same file, which led to write conflicts. Since 2026-11-06 a separate board clone per instance has softened this.
 - **Restructuring (decided and implemented on 2026-11-19):** An index file is now the only source for status fields, with one line per ticket. Each ticket has its own file for content and history. The history of the permanent tickets is moved to an archive at every GoLive. The old single-file archive stays unchanged as the source up to 2026-11-19.
+- **Recurring tasks (since 2026-12-16):** The permanent tickets 27 and 76 are replaced by recurring tasks without a ticket number, each in its own file, with a separate table in the index file. Their histories are also moved to the archive at every GoLive (see [Recurring tasks](../showcase/workflow.md#recurring-tasks)).
 
 ## Sources
 

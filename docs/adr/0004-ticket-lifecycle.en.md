@@ -1,6 +1,6 @@
 # ADR 0004: Ticket lifecycle with a "Next" field and a testing gate
 
-**Status:** Accepted, extended in several steps (2026-06-27 to 2026-11-01)
+**Status:** Accepted, extended in several steps (2026-06-27 to 2026-12-16)
 
 ## Context
 
@@ -24,6 +24,7 @@ The lifecycle grew from incidents and new roles:
 | 2026-10-29 | Each ticket gets a field "test approach" (UI, API, unit, analysis). |
 | 2026-10-30 | Status names made explicit: "Test (Testing)" and "Acceptance (Thore)". |
 | 2026-11-01 | Status "Permanent task" for tickets that are never archived (tickets 27, 76). |
+| 2026-12-16 | Permanent tickets replaced by recurring tasks without a ticket number and without status (see [Recurring tasks](../showcase/workflow.md#recurring-tasks)). Tickets 27, 76 and 255 are archived as "replaced by recurring tasks". |
 
 Analysis tickets skip testing and go straight to acceptance by Thore Schuchardt. "Release" is set only after Thore Schuchardt has confirmed the result on the build server.
 

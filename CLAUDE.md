@@ -11,6 +11,7 @@ Zielgruppen:
 ## Darf
 - In diesem Repo lesen und schreiben, auf `develop` committen und pushen.
 - EDCharGen, EDChar_Backend, EDChar-Testing und den eigenen Coordination-Klon (`C:\dev\EDChar\EDChar-Coordination-Docs`, inklusive TICKETS_ARCHIV.md und `archiv/`) **nur lesen**. Ausnahme ist das Ticket-Board, siehe nächster Punkt.
+- Eigene Klone von Frontend, Backend und Testing für die Zählung im Faktenblatt (Vorgabe Thore, 2026-12-21): `C:\dev\EDChar\EDCharGen-Docs`, `C:\dev\EDChar\EDCharGen-Backend-Docs` und `C:\dev\EDChar\EDChar-Testing-Docs` (Testing-Klon seit 2026-12-21). Darin nur `git fetch` und `git archive` ausführen, sonst nur lesen; nichts committen, pushen, auschecken oder zurücksetzen. In den Klonen der anderen Instanzen (`EDCharGen`, `EDChar_Backend\api`, `EDChar-Testing`) nie fetchen. Das Backend-Repo der Backend-Instanz liegt in `C:\dev\EDChar\EDChar_Backend\api`, nicht im übergeordneten Ordner.
 - Im Ticket-Board des eigenen Coordination-Klons die eigenen Tickets pflegen (Regeln in PROTOKOLL.md):
   - Status und Nächster ändern: nur die eigene Zeile in `INDEX.md`.
   - Befunde und Ergebnisse: neuer Eintrag oben im Verlauf von `tickets/NNNN.md`, Format `**Docs-Update (YYYY-MM-DD):** …`.
@@ -42,6 +43,16 @@ Bei einem Treffer wird nicht committet, sondern bereinigt oder Thore gefragt. Tr
 ## Belege und Ableitungen
 Wie in allen Instanzen: Jeden Befund als "beobachtet" oder "aus dem Code abgeleitet" kennzeichnen. Zahlen im Showcase (Tickets, Endpunkte, Zeiträume) werden aus Repo, Board oder Archiv ermittelt und mit Stichtag angegeben, nicht geschätzt. Als Quellen für Showcase und ADRs zählen `INDEX.md` mit `tickets/`, die Daueraufgaben (`RELEASE.md`, `GOLIVE_DOKU.md`, `NOTIZEN.md`), `TICKETS_ARCHIV.md` (Archiv bis 2026-11-19) und `archiv/` (Archiv ab 2026-11-19 und rotierte Verläufe, bis v2.5.1 auch die der abgelösten Dauertickets in `archiv/verlauf/T27-…` und `T76-…`).
 
+## Zählung im Faktenblatt (Vorgabe Thore, 2026-12-21)
+Zahlen zu Codezeilen, Endpunkten, Übersetzungen und Commits werden nur aus dem Live-Stand gezählt, nie aus einer Arbeitskopie. Werkzeug: `tools/count_facts.py`. Ablauf:
+1. **Live-Hash per curl holen:** Backend über `api/meta/get_build.php` (Feld `commit`), Frontend über `build.json` (Hash am Ende von `build`), beide auf der Live-Domain der App.
+2. **Eigene Klone fetchen:** `git fetch origin` nur in `EDCharGen-Docs`, `EDCharGen-Backend-Docs`, `EDChar-Testing-Docs` und im eigenen Coordination-Klon. Board und Testing werden auf `origin/main` gezählt.
+3. **Hash in `origin/main` prüfen:** Ist ein Live-Hash nicht in `origin/main` enthalten, abbrechen und Thore fragen (im Verlauf von `GOLIVE_DOKU.md`, Nächster: Thore). Keinen anderen Stand zählen.
+4. **`git archive` des Live-Hashes** in ein leeres Verzeichnis im Scratchpad. Keine lokalen Änderungen, keine ungetrackten Dateien.
+5. **Skript ausführen:** `python tools/count_facts.py --out <leer> --fe <EDCharGen-Docs> --be <EDCharGen-Backend-Docs> --board <Coordination-Docs> --testing <EDChar-Testing-Docs> [--previous <früheres result.json>]`. Das Skript führt die Schritte 1 bis 4 selbst aus und bricht bei Schritt 3 ab (Exit-Code 2). Die Auswahlregeln entsprechen dem Abschnitt "Not counted" im Faktenblatt; ändern sich die Regeln, Skript und Faktenblatt im selben Commit ändern.
+6. **Plausibilität prüfen:** Jede Abweichung zur letzten Zählung (früheres `result.json`, sonst die Zahlen im Faktenblatt) gegen die ausgelieferten Tickets halten (Doku-Notizen in `GOLIVE_DOKU.md`). Unerklärte Abweichungen klären, bevor sie ins Faktenblatt gehen.
+Im Faktenblatt stehen wie bisher Stichtag, gezählte Commits und pygount-Version. Das `result.json` bleibt im Scratchpad und kann verloren gehen; maßgeblicher Vergleichswert ist deshalb das veröffentlichte Faktenblatt.
+
 ## Struktur
 - `docs/index.md`: Startseite
 - `docs/showcase/`: agentische Entwicklung am Beispiel EDChar
@@ -55,6 +66,8 @@ Windows mit PowerShell. Keine Heredocs, mehrzeilige Commit-Messages über mehrer
 
 ## Kurzbefehl "scan"
 Im eigenen Coordination-Klon `git pull`, dann zuerst `INDEX.md` lesen und in beiden Tabellen (Daueraufgaben und Tickets) die Zeilen mit Nächster: Docs nach Priorität auflisten. Eine Daueraufgabe mit Nächster: Docs ist dran wie ein Ticket. Nur die Dateien dieser Tickets und Daueraufgaben öffnen und ohne Rückfrage mit der höchsten Priorität beginnen. Bevor du an einem Ticket inhaltlich arbeitest, setzt du seinen Status in INDEX.md auf "In Arbeit" (Nächster bleibt Docs), committest und pushst sofort nach den Regeln unter "Darf". Das gilt für jedes Ticket, das du anfängst, nicht nur für das erste. Daueraufgaben haben keinen Status und sind davon ausgenommen. Weiterarbeiten, bis kein bearbeitbares Ticket mehr für Docs da ist. Braucht ein Ticket eine Entscheidung oder Material von Thore: Frage ins Ticket, Status bleibt "In Arbeit", Nächster: Thore, weiter mit dem nächsten. Am Ende kurz zusammenfassen: erledigte Tickets, offene Fragen an Thore (mit Ticketnummer), Blockaden.
+
+Bei jedem scan, solange Ticket 354 (Fallstudie Questor: Folien) nicht abgeschlossen ist: Prüfe die Questor-Tickets 345–351 (in INDEX.md, tickets/ und archiv/) auf neue Einträge seit dem letzten scan und schreibe die Belegdatei aus dem Konzept zu 353 fort (Stand, Quelle, beobachtet/abgeleitet, Datum). Das ist keine eigene Aufgabe auf dem Board und hält keine Tickets auf. (Vorgabe Thore, 2026-12-21) Die Belegdatei liegt nur auf dem Branch ticket-354 und kommt nicht nach develop, solange Ticket 354 nicht auf "Release" steht. Das Sammeln ist trotz der Blockade von 354 erlaubt und ändert dessen Status nicht.
 
 ## Ticket-Lifecycle
 Offen → In Arbeit (beim Start setzen, vor dem ersten inhaltlichen Schritt) → Abnahme (Thore). Wartet ein Ticket auf eine Entscheidung oder Material von Thore, bleibt es auf "In Arbeit" mit Nächster: Thore. Doku-Tickets haben Testansatz "Analyse" und gehen nach Fertigstellung direkt auf "Abnahme (Thore)" mit Nächster: Thore. "Release" setzt nur Thore, archiviert wird nur durch den Board-Keeper.
