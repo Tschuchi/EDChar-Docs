@@ -2,6 +2,8 @@
 
 > Arbeitsdokument der Docs-Instanz, Branch `ticket-353`. Liegt außerhalb von `docs/` und wird deshalb nicht auf der Website gebaut. Stichtag aller Zahlen: 2026-12-21. Kennzeichnung: [beobachtet] = im Board, Archiv oder Repo gesehen; [abgeleitet] = aus Code oder Dokumenten abgeleitet; [von Instanz gemeldet] = Angabe einer Instanz im Board, von Docs nicht selbst geprüft.
 
+**Änderungen auf Branch `ticket-354` (nicht in `ticket-353`):** 2026-12-23 neue Folie 13 "Migration: erwartetes Ergebnis plus Stopp-Punkt" (Vorschlag Thore), bisherige Folien 13–18 werden 14–19; Folie 11 um den Abgleich des Mockups ergänzt. Belege in `konzept/questor-belege.md`.
+
 ## 1. Technik
 
 ### Vorschlag: reveal.js als statische Dateien im Docs-Repo
@@ -30,7 +32,7 @@ Noch zu prüfen im ersten Folien-Ticket [offen]: ob das Plugin `mkdocs-static-i1
 
 ## 2. Storyline
 
-Arbeitstitel: **"From rulebook to release: how one feature went through EDChar's agent workflow"**. Rund 18 Folien, Dauer hängt von Frage 1 an Thore ab. Sprache Englisch. Regeln nur in eigenen Worten, keine Regeltexte aus den Earthdawn-Büchern.
+Arbeitstitel: **"From rulebook to release: how one feature went through EDChar's agent workflow"**. Rund 19 Folien, Dauer hängt von Frage 1 an Thore ab. Sprache Englisch. Regeln nur in eigenen Worten, keine Regeltexte aus den Earthdawn-Büchern.
 
 | # | Folie | Inhalt | Belege |
 |---:|---|---|---|
@@ -44,16 +46,17 @@ Arbeitstitel: **"From rulebook to release: how one feature went through EDChar's
 | 8 | Zwei Analysen | Frontend- und Backend-Analyse am selben Tag (2026-12-18); Frontend zuerst, obwohl das Ticket Backend zuerst vorsah, Korrektur durch den Board-Keeper | Ticket 264 (`archiv/tickets/0264.md`), Analysedokumente Frontend `47a8494`, Backend `1f217d3` [beobachtet: beide Dateien vorhanden] |
 | 9 | Was die Analysen herausfanden | Alles umsetzbar; Regellogik ins Backend, weil Spieler und SL denselben Zustand ändern; "in Ungnade" als Kennzeichen, sonst 200 LP doppelt; 4 neue Tabellen, 11 neue und 4 geänderte Endpunkte | Ticket 264, Backend- und Frontend-Update [von Instanz gemeldet, abgeleitet] |
 | 10 | Gegenprüfung | Backend prüfte die Empfehlungen des Frontends eigenständig und wich in einem Punkt ab (Schwellen und Kosten liefert der Server); Wegwerf-Modell gegen die Zahlenbeispiele aus `QUESTOR.md` | Ticket 264, Backend-Update [von Instanz gemeldet] |
-| 11 | Entscheidungen bleiben beim Menschen | 13 offene Punkte (Frontend 10, Backend 3); 11 wie empfohlen entschieden (einer davon mit Ergänzung: SL-Einträge nimmt nur die SL zurück), 2 abweichend (Buchungen in Ungnade, Umfang des Textimports) | Ticket 264, Board-Keeper-Updates 2026-12-18 [beobachtet, gezählt] |
+| 11 | Entscheidungen bleiben beim Menschen | 13 offene Punkte (Frontend 10, Backend 3); 11 wie empfohlen entschieden (einer davon mit Ergänzung: SL-Einträge nimmt nur die SL zurück), 2 abweichend (Buchungen in Ungnade, Umfang des Textimports). Das Mockup entstand vor diesen Entscheidungen; beim Abgleich am 2026-12-23 fehlten darin sechs Punkte, die als Aufgaben in die Tickets kamen | Ticket 264, Board-Keeper-Updates 2026-12-18 [beobachtet, gezählt] |
 | 12 | Vom Szenario zum Ticket | Zuordnungstabelle: jedes der 37 Szenarien einem Backend- und/oder Frontend-Ticket zugeordnet, keins ohne Ticket; Abhängigkeiten 345/346 → 348–350, 347 → 351; A–C gehen gemeinsam live | Ticket 264, Zuordnungstabelle; `INDEX.md` [beobachtet] |
-| 13 | Umsetzung | Zeitleiste der Tickets 345–351 mit Status-Übergängen und Übergaben über "Nächster" | Board-Commits (Zeitpunkte gezählt), Tickets 345–351 [entsteht] |
-| 14 | Test | Testergebnisse je Ticket; Abdeckung der 37 Szenarien durch Tests; Rückläufer mit Grund | Testing-Ergebnisse in den Tickets, EDChar-Testing [entsteht] |
-| 15 | Was schiefging | Vorfälle, Rückfragen, Abweichungen während der Umsetzung (falls es welche gibt) | Verläufe der Tickets [entsteht] |
-| 16 | GoLive | GoLive-Nummer, Ablauf über `RELEASE.md`, Live-Prüfung; Screenshot des Questor-Tabs | `RELEASE.md`, Archiv, Screenshot von Testing [entsteht] |
-| 17 | Zahlen | Kalenderdauer von Anforderung bis Live, Zahl der Board-Commits, Übergaben, Rückfragen an Thore, Testläufe | gezählt aus Board und Archiv, mit Stichtag [entsteht] |
-| 18 | Was der Fall zeigt | Sachliche Befunde aus den Folien 5–17; Thores Einschätzung nur als markiertes Zitat aus seinem Material (Frage 4) | – |
+| 13 | Migration: erwartetes Ergebnis plus Stopp-Punkt | Thore führt die Migration auf Build von Hand aus, mit Backup vorher. Das Dokument nennt die erwarteten Ergebnisse und die Regel "bei Abweichung stoppen". Ein `UPDATE` meldet 0 statt 3 Zeilen, ohne Fehlermeldung, aufgefallen nur durch den Vergleich mit der erwarteten Zahl. Ursache: Namen ungeprüft angenommen. Entscheidung Thore: Die Namen bleiben; Korrektur des Dokuments für Live. Noch kein Questor-Code, Live nicht betroffen | Belegdatei (2026-12-23), Ticket 345, Migrationsdokument (Fassungen `c21486e` und `172f67f`), Material Thore [beobachtet, Thore, abgeleitet] |
+| 14 | Umsetzung | Zeitleiste der Tickets 345–351 mit Status-Übergängen und Übergaben über "Nächster" | Board-Commits (Zeitpunkte gezählt), Tickets 345–351 [entsteht] |
+| 15 | Test | Testergebnisse je Ticket; Abdeckung der 37 Szenarien durch Tests; Rückläufer mit Grund | Testing-Ergebnisse in den Tickets, EDChar-Testing [entsteht] |
+| 16 | Was schiefging | Vorfälle, Rückfragen, Abweichungen während der Umsetzung (falls es welche gibt) | Verläufe der Tickets [entsteht] |
+| 17 | GoLive | GoLive-Nummer, Ablauf über `RELEASE.md`, Live-Prüfung; Screenshot des Questor-Tabs | `RELEASE.md`, Archiv, Screenshot von Testing [entsteht] |
+| 18 | Zahlen | Kalenderdauer von Anforderung bis Live, Zahl der Board-Commits, Übergaben, Rückfragen an Thore, Testläufe | gezählt aus Board und Archiv, mit Stichtag [entsteht] |
+| 19 | Was der Fall zeigt | Sachliche Befunde aus den Folien 5–18; Thores Einschätzung nur als markiertes Zitat aus seinem Material (Frage 4) | – |
 
-Keine "Thank you"-Folie; Folie 18 ist der Schluss. Sprechernotizen im Indikativ, je Folie die Kernaussage und die Quelle.
+Keine "Thank you"-Folie; Folie 19 ist der Schluss. Sprechernotizen im Indikativ, je Folie die Kernaussage und die Quelle.
 
 ## 3. Vorgehen: Material während der Umsetzung sammeln
 

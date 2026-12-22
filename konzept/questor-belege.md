@@ -2,13 +2,15 @@
 
 > Arbeitsdatei der Docs-Instanz, nur auf Branch `ticket-354`. Kommt nicht nach `develop`, solange Ticket 354 nicht auf "Release" steht. Wird bei jedem scan fortgeschrieben (CLAUDE.md, Kurzbefehl "scan"), solange Ticket 354 nicht abgeschlossen ist. Quelle ist das Ticket-Board (Coordination-Repo), sofern nicht anders angegeben. Kennzeichnung: [beobachtet] = im Board, Archiv oder Repo gesehen; [abgeleitet] = aus Code oder Dokumenten abgeleitet; [von Instanz gemeldet] = Angabe einer Instanz im Board, von Docs nicht selbst geprüft.
 
-**Zuletzt geprüft:** 2026-12-21, Board-Commit `b00155c`. Letzter Board-Commit, der Tickets 345–351 betrifft: `76f7def` (2026-12-19 00:04).
+**Zuletzt geprüft:** 2026-12-23, Board-Commit `8b0d1ca`. Letzter Board-Commit, der Tickets 345–351 betrifft: `8b0d1ca` (2026-12-23 00:55).
 
-## Stand der Tickets 345–351 (2026-12-21)
+Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23), nicht im Board vermerkt.
+
+## Stand der Tickets 345–351 (2026-12-23)
 
 | Ticket | Titel (kurz) | Status | Nächster | Blockiert bis |
 |---:|---|---|---|---|
-| 345 | Backend – Questor 1: Stammdaten, Textimport | Offen | Backend | – |
+| 345 | Backend – Questor 1: Stammdaten, Textimport | In Arbeit | Backend | – |
 | 346 | Backend – Questor 2: Regeln und Spieler-Endpunkte | Offen | Backend | – |
 | 347 | Backend – Questor 3: SL-Endpunkte und Quick-View | Offen | Backend | – |
 | 348 | Frontend – Questor A: Grundlage und Schalter | Offen | Frontend | 345, 346 |
@@ -39,6 +41,14 @@ Quelle: `INDEX.md` [beobachtet].
 | 2026-12-18 22:44 | 345 | Thore lässt `a71b537` für den nächsten GoLive zu; Migration weiter nicht ausführen | Commit `14a41a5` | beobachtet |
 | 2026-12-18 22:56 | 345–351 | Freeze für GoLive v2.5.2: Nächster → Thore | Commit `cddfd93` | beobachtet |
 | 2026-12-19 00:04 | 345–351 | GoLive v2.5.2 abgeschlossen: Freeze und Sperre aufgehoben, Status Blockiert → Offen, Nächster zurück auf Backend bzw. Frontend | Commit `76f7def` | beobachtet |
+| 2026-12-23 | 348–351 | Abgleich des Mockups mit den Entscheidungen (Thore mit der Chat-Instanz). Das Mockup stammt vom 2026-12-18, aus der Frontend-Analyse, und entstand vor Thores Entscheidungen zu den offenen Punkten. Deshalb fehlten darin: Rücknahme von DP-Einträgen, DP-Verlust durch die SL, Bestätigungen, Rang 0, Wundabzug, Acts in Ungnade | Material Thore; Frontend-Update in Ticket 264 (Mockup mit der Analyse am 2026-12-18) | Thore (Abgleich, Ursache); beobachtet (Datum des Mockups) |
+| 2026-12-23 00:29 | 345–351 | "Vorgaben Thore (2026-12-23)" in allen sieben Tickets: Mockup als Grundlage für Aufbau und Inhalt abgenommen, Aussehen wie im Rest der App, Entscheidungen aus 264 gelten vor dem Mockup; Info-Popups überall, wo es Texte gibt; die im Mockup fehlenden Punkte als Aufgaben in 349 (Bestätigungen, Rang 0, Wundabzug), 350 (Rücknahme, Rang 0, Ungnade) und 351 (DP-Verlust und Rücknahme durch die SL, Rang 0, Ungnade); in 345 zusätzlich der Infotext zum Questor-Talent | Commit `3670770` | beobachtet |
+| 2026-12-23 00:32 | 345 | Backend: Status → In Arbeit, Nächster → Thore. Abgleich mit den Vorgaben: Für den Infotext zum Questor-Talent fehlte ein Speicherort, die Migration bekommt vor der Ausführung eine Tabelle dafür; außerdem Backup direkt vorher und Rückweg über das Backup. Migration für Build an Thore übergeben | Commit `09147e5`; Migrationsdokument Backend-Repo `c21486e` | beobachtet; Abgleich von Instanz gemeldet |
+| 2026-12-23 | 345 | Migration auf Build von Thore von Hand ausgeführt, Backup vorher. Das Dokument nennt erwartete Ergebnisse beim Backup, in Schritt 1 (Prüfung), am `UPDATE` in Schritt 2 ("muss 3 geänderte Zeilen melden") und in Schritt 4 (Kontrolle); Schritt 3 wird über Schritt 4 geprüft. Stopp-Regel: anhalten, sobald ein Ergebnis abweicht | Migrationsdokument `c21486e`; Board `09147e5` (Stopp-Regel) | abgeleitet aus dem Dokument; beobachtet (Thore, Ausführung) |
+| 2026-12-23 | 345 | Das `UPDATE` für die drei Mad Passions meldete 0 statt der erwarteten 3 Zeilen, ohne Fehlermeldung. Aufgefallen nur durch den Vergleich mit der erwarteten Zahl. Ursache: Das Dokument nahm die Kurznamen der Mad Passions an, ohne sie an den Daten zu prüfen; in der Datenbank steht der Zusatz "(Mad Passion)" im Namen. Schritt 1 erwartete die Kurznamen ebenfalls unter den 12 Passionen | Commit `9f9ee24`; Material Thore; Migrationsdokument `c21486e` | beobachtet (Thore) im Board; Thore (ohne Fehlermeldung, nur durch den Vergleich aufgefallen); abgeleitet aus dem Dokument (Schritt 1) |
+| 2026-12-23 00:49 | 345, 349 | Entscheidung Thore: Die Namen bleiben samt Zusatz, weil die App sie anzeigt; für die Logik gilt ein eigenes Kennzeichen. Backend prüft die Entscheidung am Code, nichts spricht dagegen. Hinweis an 349: kein zusätzliches Schild "Mad Passion" | Commits `9f9ee24`, `92cf922`; Material Thore (Begründung) | beobachtet; aus dem Code abgeleitet (Prüfung durch Backend, von Instanz gemeldet); Thore (Begründung) |
+| 2026-12-23 00:55 | 345 | Migration auf Build fertig: drei Mad Passions markiert, Spaltenzahlen und Fremdschlüssel wie erwartet, Passionen in "Base Values" wie bisher. Dokument für Live korrigiert: Schritt 1 prüft die genauen Namen (genau 3 Zeilen, sonst stoppen), Abfragen einzeln. Live-Migration erst vor dem Questor-GoLive vorgemerkt. Nächster → Backend, Umsetzung beginnt | Commit `8b0d1ca`; Migrationsdokument `172f67f` | beobachtet (Thore); abgeleitet aus dem Dokument |
+| 2026-12-23 | 345 | Zum Zeitpunkt der Migration gab es keinen Questor-Code, Live war nicht betroffen | Material Thore; Board `09147e5` ("Code wird vorher nicht gepusht") | Thore; beobachtet (Regel im Board) |
 
 ## Noch zu sichern
 
@@ -46,3 +56,5 @@ Quelle: `INDEX.md` [beobachtet].
 - Doku- und Changelog-Notizen zu 345–351 in `NOTIZEN.md`.
 - Nach dem GoLive: Screenshots über den Board-Keeper bei Testing anfordern (Questor-Tab, Powers, SL-Quick-View).
 - Für Ticket 354 bei Thore: Erwartung und Fazit des Experiments, eigener Zeitaufwand.
+- Für die Folie zur Migration bei Thore: Ist beim Prüfschritt 1 aufgefallen, dass die Namen den Zusatz tragen? Laut Material fiel die Abweichung erst am `UPDATE` auf.
+- Live-Migration vor dem Questor-GoLive (Punkt 15 in `OFFEN_THORE.md`): Ergebnis gegen die korrigierte Fassung des Dokuments.
