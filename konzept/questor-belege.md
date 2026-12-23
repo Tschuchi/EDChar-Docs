@@ -2,25 +2,25 @@
 
 > Arbeitsdatei der Docs-Instanz, nur auf Branch `ticket-354`. Kommt nicht nach `develop`, solange Ticket 354 nicht auf "Release" steht. Wird bei jedem scan fortgeschrieben (CLAUDE.md, Kurzbefehl "scan"), solange Ticket 354 nicht abgeschlossen ist. Quelle ist das Ticket-Board (Coordination-Repo), sofern nicht anders angegeben. Kennzeichnung: [beobachtet] = im Board, Archiv oder Repo gesehen; [abgeleitet] = aus Code oder Dokumenten abgeleitet; [von Instanz gemeldet] = Angabe einer Instanz im Board, von Docs nicht selbst geprüft.
 
-**Zuletzt geprüft:** 2026-12-23, Board-Commit `1f04297`. Letzter Board-Commit, der Tickets 345–351, 355 oder 356 betrifft: `1f04297` (2026-12-23 16:39). Ticket 356 gehört seit 2026-12-23 ebenfalls zum Questor-Paket und wird hier mitgeführt (ob es in die scan-Regel der CLAUDE.md kommt, entscheidet Thore). Ticket 355 gehört seit 2026-12-23 zum Questor-Paket und wird hier mitgeführt.
+**Zuletzt geprüft:** 2026-12-23, Board-Commit `e9dfc0f`. Letzter Board-Commit, der Tickets 345–351, 355 oder 356 betrifft: `e9dfc0f` (2026-12-23 19:23). Ticket 356 gehört seit 2026-12-23 ebenfalls zum Questor-Paket und wird hier mitgeführt (ob es in die scan-Regel der CLAUDE.md kommt, entscheidet Thore). Ticket 355 gehört seit 2026-12-23 zum Questor-Paket und wird hier mitgeführt.
 
 Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quelle Thore und Chat-Instanz), nicht im Board vermerkt.
 
-## Stand der Tickets 345–351, 355 und 356 (2026-12-23, 16:39)
+## Stand der Tickets 345–351, 355 und 356 (2026-12-23, 19:23)
 
 | Ticket | Titel (kurz) | Status | Nächster | Blockiert bis |
 |---:|---|---|---|---|
 | 345 | Backend – Questor 1: Stammdaten, Textimport | Release | – | – |
 | 346 | Backend – Questor 2: Regeln und Spieler-Endpunkte | Release | – | – |
 | 347 | Backend – Questor 3: SL-Endpunkte und Quick-View | Release | – | – |
-| 348 | Frontend – Questor A: Grundlage und Schalter | In Arbeit (Nacharbeit) | Frontend | – |
-| 349 | Frontend – Questor B: Passion, Rang, Powers, LP | Abnahme (Thore) | Thore | – |
-| 350 | Frontend – Questor C: Devotion Points, Ungnade | Abnahme (Thore) | Thore | – |
-| 351 | Frontend – Questor D: Sicht der SL | Offen | Frontend | 356 |
-| 355 | Questor – Unverbindlich umsehen: Sperre erst ab Rang 1 (Beide) | Abnahme (Thore) | Thore | – |
-| 356 | Backend – Questor: DP-Historie für die SL lesbar | In Arbeit | Backend | – |
+| 348 | Frontend – Questor A: Grundlage und Schalter | Release | – | – |
+| 349 | Frontend – Questor B: Passion, Rang, Powers, LP | Release | – | – |
+| 350 | Frontend – Questor C: Devotion Points, Ungnade | Release | – | – |
+| 351 | Frontend – Questor D: Sicht der SL | Test (Testing) | Testing | – |
+| 355 | Questor – Unverbindlich umsehen: Sperre erst ab Rang 1 (Beide) | Release | – | – |
+| 356 | Backend – Questor: DP-Historie für die SL lesbar | Release | – | – |
 
-348 steht in Nacharbeit 4 (In Arbeit, Nächster Frontend).
+Vom Questor-Paket fehlt nur noch 351 (Test (Testing), noch kein Ergebnis im Board).
 
 Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 komplett mit v2.6.0 live, nie einzeln (Vorgabe Thore, 2026-12-23) [beobachtet].
 
@@ -79,6 +79,9 @@ Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 
 | 2026-12-23 16:37 | 351 | Nebenbei: Thore beobachtete im GM-Dashboard nicht bündige Eingabefelder (Tabs "Legenden Points" und "Modifiers"); Korrektur in 351 aufgenommen, das neue DP-Formular soll von Anfang an bündig sein | Commit `0da282a` | beobachtet |
 | 2026-12-23 16:38 | 356, 351 | Zweite geänderte Anforderung: Ursprünglich sah die SL nur Passion, Rang, DP-Summe und Ungnade (Entscheidung 13). Neu: Die SL liest die DP-Historie des laufenden Questor-Wegs ihrer aktiven Kampagnenmitglieder, nur lesend, keine beendeten Wege. Begründung im Board: Die SL entscheidet laut Regelwerk, wie viele DP eine Tat wert ist. Eigenes Backend-Ticket 356, Anzeige in 351; 351 dafür durch 356 blockiert. Hinweis für Spieler beim Notizfeld, dass die SL Eintrag und Notiz sehen kann, steht in 351 statt in 350, weil 350 schon geprüft war. Den Vorschlag machte die Chat-Instanz beim Durchgehen der SL-Ansicht, Thore stimmte zu | Commits `1e622cb`, `4825476`; Material Thore | beobachtet (alte und neue Regel, Begründung, Ticket 356, Hinweis in 351); Thore (Vorschlag der Chat-Instanz) |
 | 2026-12-23 16:39 | 351 | Blockade durch 348 auf Vorgabe Thore aufgehoben, obwohl 348 nicht auf Release steht (ausdrücklich als Ausnahme von PROTOKOLL.md Punkt 14 vermerkt); 351 bleibt durch 356 blockiert. 356 In Arbeit | Commits `4825476`, `1f04297` | beobachtet |
+| 2026-12-23 16:43–18:53 | 348–350, 355, 356 | 348: Nacharbeit 4 umgesetzt (16:43); Thore prüfte sie selbst auf Build, keine weitere Testing-Runde (Vorgabe Thore), Release (17:59). 349, 350 und 355 Release (18:00), Bedingung jeweils: letztes Testing-Ergebnis ✅, danach keine Änderung. 356: Testing ✅ mit 30 von 30 Prüfungen (18:04), Release (18:53), Blockade von 351 aufgehoben. Vom Questor-Paket fehlt danach nur noch 351 | Commits `a75a136`, `a44f5b4`, `59e6abc`, `b365b14`, `01746c6`; `RELEASE.md` | beobachtet |
+| 2026-12-23 18:53–19:23 | 351 | Ergänzung um Hinweise bei inaktiven Mitgliedern, Nicht-Questoren und Rang 0 (Vorgabe Thore, 18:53). Umsetzung in einem Durchgang (Frontend `831041b`), Test (Testing) seit 19:22. Die Vorgaben aus den Runden zu 348–350 standen vor der Umsetzung schon im Ticket: Buttons wie in der App und "more Info" statt "i" (12:40), Aussehen von "more Info" (15:08), bündige Felder (16:37). Ein Testing-Ergebnis steht im Board noch nicht (Stand `e9dfc0f`, 19:23) | Commits `01746c6`, `2c1a6c0`, `6200f19`, `d7133d7`, `0da282a` | beobachtet |
+| 2026-12-23 | 351 | Erste Sichtung durch Thore auf Build: Oberfläche ohne Änderungswünsche akzeptiert ("von meiner Seite her sieht es gut aus."). Zum Vergleich: 348 brauchte vier Nacharbeiten. Dass die vorab eingetragenen Vorgaben der Grund sind, ist eine Vermutung, keine Aussage von Thore. Im Board nicht vermerkt (Stand `e9dfc0f`) | Material Thore (2026-12-23) | Thore (Wortlaut, Ergebnis der Sichtung); Vermutung (Grund) |
 | 2026-12-23 | 349 | Regelfrage von Thore: Aus welcher Disziplin nimmt ein Questor bei zwei Disziplinen sein Karma? Das Companion wurde vollständig durchsucht und nennt keine ausdrückliche Regel. Für die App war nichts zu tun: Die Questor Powers würfeln über denselben Karma-Dialog wie Talente, und dieser fragt bei zwei Disziplinen, aus welcher das Karma kommt. Im Board nicht vermerkt | Material Thore; Frontend-Repo `origin/develop` `1824a9c` (`questor_powers.dart` ruft `KarmaDiceResultPopup` auf; `karma_dice_result.dart` fragt nach der Disziplin) | Thore (Frage, Suche im Companion); abgeleitet aus dem Code (gleiche Funktion, Abfrage der Disziplin; Stand `develop`, nicht Live) |
 
 ## Aussagen von Thore (wörtlich)
@@ -92,6 +95,7 @@ Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennz
 | Unverbindlich umsehen (geänderte eigene Regel) | "Wenn ich so an einen Spieler denke, der mal sehen will, was es heißt Questor zu sein, dann will der sich ja ein wenig umschauen und muss aber - bevor er das endgültig mit seinem DM geklärt hat - ja auch wieder zurück können." | 2026-12-23, nach der Sichtung von 348–350 auf Build | Material Thore (2026-12-23) |
 | Eindruck nach der ersten Nacharbeit | "sieht alles besser aus." | 2026-12-23, zweite Sichtung auf Build | Material Thore (2026-12-23) |
 | Eindruck nach der zweiten Nacharbeit | "das sieht schon fast perfekt aus." | 2026-12-23 | Material Thore (2026-12-23) |
+| Erste Sichtung von 351 (Sicht der SL) | "von meiner Seite her sieht es gut aus." | 2026-12-23 | Material Thore (2026-12-23) |
 | Fazit | folgt nach dem GoLive | – | – |
 
 ## Vorschläge für die Storyline (keine Aussagen von Thore)
@@ -103,6 +107,7 @@ Aus dem Material vom 2026-12-23, ausdrücklich als Vorschlag gekennzeichnet. Fü
 - Gemeinsame Folie "Drei Arten von Nacharbeit" (Material vom 2026-12-23, zweiter Teil): eine übersehene Regel (Karma), Wünsche zu Bedienung und Aussehen (vier Punkte aus der Sichtung), eine geänderte eigene Entscheidung (Unverbindlich umsehen, Ticket 355). Würde die beiden Vorschläge oben zusammenfassen; im Konzept (Storyline) noch nicht eingeplant.
 - Zwei Sichten ergänzen sich (Material vom 2026-12-23, dritter Teil, von Thore so formuliert): Thore sieht Bedienung und Aussehen, Testing rechnet nach (Dialog "Questor beenden": 200 statt 9100 LP). Dazu die neue Reihenfolge bei Oberflächen: erst Thore auf Build, dann Testing. Passt zur Folie "Drei Arten von Nacharbeit" oder als eigene Folie zum Ablauf.
 - Offen für die Einordnung (Vorschlag Docs, nicht von Thore): Die SL-Historie (356) ist eine zweite geänderte Anforderung, diesmal auf Vorschlag der Chat-Instanz; die Anordnung im Feld zeigt, dass Bilder schneller zum Ziel führten als Beschreibungen. Beides beim Fazit nachfragen.
+- Offen für die Einordnung (Vermutung, nicht von Thore): 351 ging ohne Änderungswünsche durch die erste Sichtung, nachdem die Vorgaben aus den Runden zu 348–350 vorab im Ticket standen. Möglicher Gedanke für eine Folie: Was aus einer Nacharbeit gelernt wird, gehört in die nächsten Tickets. Beim Fazit nachfragen, ob Thore das so sieht.
 
 ## Screenshots (Ordner von Thore, lokal)
 
@@ -111,7 +116,7 @@ Ordner außerhalb der Repos, Dateinamen Datum_Stichwort, nur lesen (Vorgabe Thor
 | Datei | Was zu sehen ist | Folie | Vor Veröffentlichung bearbeiten |
 |---|---|---|---|
 
-Stand 2026-12-23: Der Ordner existiert noch nicht (beobachtet).
+Stand 2026-12-23, 19:30: Der Ordner existiert inzwischen und enthält zehn Bilder (beobachtet, nur Dateiliste). Die Bilder sind noch nicht gesichtet; das folgt beim nächsten scan.
 
 ## Noch zu sichern
 
@@ -119,5 +124,5 @@ Stand 2026-12-23: Der Ordner existiert noch nicht (beobachtet).
 - Doku- und Changelog-Notizen zu 345–351 in `NOTIZEN.md`.
 - Nach dem GoLive: Screenshots über den Board-Keeper bei Testing anfordern (Questor-Tab, Powers, SL-Quick-View).
 - Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand; dabei gezielt nach den Storyline-Vorschlägen fragen (Karma, Sichtung, drei Arten von Nacharbeit).
-- Ergebnis der Nacharbeit zu 348–350, Umsetzung von 351 und 355.
+- Testing-Ergebnis zu 351 (Stand `e9dfc0f`: Test (Testing), noch kein Ergebnis) und Abnahme von 351.
 - Live-Migration vor dem Questor-GoLive (Punkt 15 in `OFFEN_THORE.md`): Ergebnis gegen die korrigierte Fassung des Dokuments.
