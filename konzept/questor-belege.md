@@ -2,23 +2,23 @@
 
 > Arbeitsdatei der Docs-Instanz, nur auf Branch `ticket-354`. Kommt nicht nach `develop`, solange Ticket 354 nicht auf "Release" steht. Wird bei jedem scan fortgeschrieben (CLAUDE.md, Kurzbefehl "scan"), solange Ticket 354 nicht abgeschlossen ist. Quelle ist das Ticket-Board (Coordination-Repo), sofern nicht anders angegeben. Kennzeichnung: [beobachtet] = im Board, Archiv oder Repo gesehen; [abgeleitet] = aus Code oder Dokumenten abgeleitet; [von Instanz gemeldet] = Angabe einer Instanz im Board, von Docs nicht selbst geprüft.
 
-**Zuletzt geprüft:** 2026-12-23, Board-Commit `8b0d1ca`. Letzter Board-Commit, der Tickets 345–351 betrifft: `8b0d1ca` (2026-12-23 00:55).
+**Zuletzt geprüft:** 2026-12-23, Board-Commit `6200f19`. Letzter Board-Commit, der Tickets 345–351 betrifft: `6200f19` (2026-12-23 12:40).
 
-Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23), nicht im Board vermerkt.
+Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quelle Thore und Chat-Instanz), nicht im Board vermerkt.
 
-## Stand der Tickets 345–351 (2026-12-23)
+## Stand der Tickets 345–351 (2026-12-23, 12:40)
 
 | Ticket | Titel (kurz) | Status | Nächster | Blockiert bis |
 |---:|---|---|---|---|
-| 345 | Backend – Questor 1: Stammdaten, Textimport | In Arbeit | Backend | – |
-| 346 | Backend – Questor 2: Regeln und Spieler-Endpunkte | Offen | Backend | – |
-| 347 | Backend – Questor 3: SL-Endpunkte und Quick-View | Offen | Backend | – |
-| 348 | Frontend – Questor A: Grundlage und Schalter | Offen | Frontend | 345, 346 |
-| 349 | Frontend – Questor B: Passion, Rang, Powers, LP | Offen | Frontend | 345, 346 |
-| 350 | Frontend – Questor C: Devotion Points, Ungnade | Offen | Frontend | 345, 346 |
-| 351 | Frontend – Questor D: Sicht der SL | Offen | Frontend | 347 |
+| 345 | Backend – Questor 1: Stammdaten, Textimport | Release | – | – |
+| 346 | Backend – Questor 2: Regeln und Spieler-Endpunkte | Release | – | – |
+| 347 | Backend – Questor 3: SL-Endpunkte und Quick-View | Release | – | – |
+| 348 | Frontend – Questor A: Grundlage und Schalter | In Arbeit (Nacharbeit) | Frontend | – |
+| 349 | Frontend – Questor B: Passion, Rang, Powers, LP | In Arbeit (Nacharbeit) | Frontend | – |
+| 350 | Frontend – Questor C: Devotion Points, Ungnade | In Arbeit (Nacharbeit) | Frontend | – |
+| 351 | Frontend – Questor D: Sicht der SL | Offen | Frontend | 348 |
 
-Quelle: `INDEX.md` [beobachtet].
+Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351 komplett mit v2.6.0 live, nie einzeln (Vorgabe Thore, 2026-12-23) [beobachtet].
 
 ## Ereignisse
 
@@ -50,6 +50,19 @@ Quelle: `INDEX.md` [beobachtet].
 | 2026-12-23 00:49 | 345, 349 | Entscheidung Thore: Die Namen bleiben samt Zusatz, weil die App sie anzeigt; für die Logik gilt ein eigenes Kennzeichen. Backend prüft die Entscheidung am Code, nichts spricht dagegen. Hinweis an 349: kein zusätzliches Schild "Mad Passion" | Commits `9f9ee24`, `92cf922`; Material Thore (Begründung) | beobachtet; aus dem Code abgeleitet (Prüfung durch Backend, von Instanz gemeldet); Thore (Begründung) |
 | 2026-12-23 00:55 | 345 | Migration auf Build fertig: drei Mad Passions markiert, Spaltenzahlen und Fremdschlüssel wie erwartet, Passionen in "Base Values" wie bisher. Dokument für Live korrigiert: Schritt 1 prüft die genauen Namen (genau 3 Zeilen, sonst stoppen), Abfragen einzeln. Live-Migration erst vor dem Questor-GoLive vorgemerkt. Nächster → Backend, Umsetzung beginnt | Commit `8b0d1ca`; Migrationsdokument `172f67f` | beobachtet (Thore); abgeleitet aus dem Dokument |
 | 2026-12-23 | 345 | Zum Zeitpunkt der Migration gab es keinen Questor-Code, Live war nicht betroffen | Material Thore; Board `09147e5` ("Code wird vorher nicht gepusht") | Thore; beobachtet (Regel im Board) |
+| 2026-12-23 01:08–01:31 | 345–347 | 346 und 347 In Arbeit; alle drei umgesetzt und an Testing | Commits `c17c64e`, `a1d2c14` | beobachtet |
+| 2026-12-23 01:40 | 345–347 | Testing-Ergebnis ✅ für alle drei, 106 von 106 Prüfungen; Status Abnahme (Thore) | Commit `68f3b33` | beobachtet |
+| 2026-12-23 01:51 | 349 (345) | Fehlende Regel: Karma bei Questor Powers. Neues Szenario "Karma bei einer Power" in `anforderungen/QUESTOR.md`, Ticket 349 zugeordnet und ins Abnahmekriterium aufgenommen. Im Board: "Gefunden am 2026-12-23 beim erneuten Lesen des Regeltexts, nicht durch Tests". Zeitpunkt: 11 Minuten nach dem ✅ für 345–347. Die Regel fehlte schon in den Anforderungen, es gab kein Szenario dazu. Anlass war Zufall: Thore schickte Buchseiten, um die Textfelder zu vergleichen; dabei las die Chat-Instanz den Regeltext erneut. Im Backend war nichts zu ändern | Commit `37164d6`; Ticket 345 (Nacharbeit 2); Material Thore | beobachtet (Szenario neu, Zeitpunkt, Vermerk "nicht durch Tests"); abgeleitet (ohne Szenario konnte kein Test es melden); Thore (Anlass) |
+| 2026-12-23 01:57 | 345–351 | 346 und 347 → Release. 345 zurück an Backend mit Nacharbeit: Block mit sechs Infotexten, Karma, Prüfung "Ist commentary doppelt?". 351 neu blockiert durch 348 (SL-Sicht erst, wenn es den Questor-Tab gibt) | Commit `457c7df` | beobachtet |
+| 2026-12-23 01:59–02:14 | 345, 349 | Doppeltes Feld: Das neue Feld "commentary" enthielt dasselbe wie das vorhandene "description". Die Prüfung stand als Vorgabe Thore in der Nacharbeit. Backend fand die Antwort nicht im Code, vermutete denselben Abschnitt und fragte Thore; Thore bestätigte, "commentary" entfällt. Den Verdacht hatte zuerst die Chat-Instanz beim Lesen des Importformats, Thore sah im Buch nach | Commits `457c7df`, `8231d56`, `223d117`, `beb74fb`; Material Thore | beobachtet (Vorgabe, Rückfrage, Antwort); Thore (Verdacht zuerst bei der Chat-Instanz, Nachsehen im Buch) |
+| 2026-12-23 02:05 | 345–351 | Questor geht komplett mit v2.6.0 live; 346 und 347 nicht ohne 345 | Commit `d586e2f` (`RELEASE.md`) | beobachtet |
+| 2026-12-23 02:25–02:31 | 345 | Nacharbeit fertig; Spalte "commentary" auf Build von Thore entfernt; Testing ✅ (108 von 108); → Release; Blockaden von 348–350 aufgehoben. Das Migrationsdokument für Live legt "commentary" nicht mehr an; das Feld wurde also vor der Migration auf Live wieder entfernt | Commits `d1e0000`, `e15c487`, `5da4802`, `2a82a9d`; `OFFEN_THORE.md` Punkte 15 und 18 | beobachtet; von Instanz gemeldet (Inhalt des Migrationsdokuments, von Testing geprüft) |
+| 2026-12-23 | 345 | Texte: Das Regelbuch lag nur als Scan ohne Textebene vor. Die Chat-Instanz las die Seiten zweimal unabhängig per Texterkennung ein, verglich die Durchläufe Wort für Wort und erzeugte die Importdatei (12 Passionen, 36 Powers, 6 Infotexte) | Material Thore | Thore |
+| 2026-12-23 09:37 | 345 | Import der echten Texte auf Build per SQL-Datei über phpMyAdmin statt mit dem Importskript von Backend: 12 Passionen, 36 Powers, 6 Infotexte, keine Platzhalter mehr. Der Live-Import ist auf denselben Weg umgestellt (`OFFEN_THORE.md` Punkt 17). Backends Anleitung über SSH und Skript war richtig, für Thore aber zu umständlich; er verlangte stattdessen die SQL-Datei, die Chat-Instanz erzeugte sie und prüfte sie vorher in einer Testdatenbank | Commit `d09c8df`; Material Thore | beobachtet (Thore, Import und Zahlen); Thore (Grund, Erzeugung und Vorprüfung durch die Chat-Instanz) |
+| 2026-12-23 02:32–09:41 | 348 | Leerlauf: Frontend hing ab 02:51 an einem lokalen Testlauf, bemerkt um 09:21. Im Board: 348 In Arbeit um 02:32, nächster Eintrag um 09:41 (Test); der lokale Chrome-Test "hing lokal zweimal beim Laden der ersten Testdatei" und wurde nach 10 Minuten abgebrochen. Folge: Zeitlimit für Hintergrundläufe (Richtwert 10 Minuten) in der CLAUDE.md von Frontend, Commit `4cdd81f` um 09:22. Bei 349 und 350 startete Frontend den lokalen Chrome-Test nicht mehr, die CI führte die Tests aus | Commits `6e00887`, `15302d8`, `1bdbb57`; Frontend-Repo `4cdd81f`; Material Thore | Thore (Uhrzeiten 02:51 und 09:21); beobachtet (Lücke im Board, Regel und Commit-Zeit im Frontend-Repo); von Instanz gemeldet (Abbruch nach 10 Minuten) |
+| 2026-12-23 09:41–10:02 | 348–350 | Alle drei umgesetzt, CI grün, an Testing; Changelog- und Doku-Notizen in `NOTIZEN.md` | Commits `15302d8`, `1bdbb57`, `4376c87`, `ebec7b9` | beobachtet |
+| 2026-12-23 11:43 | 348–350 | Testing-Ergebnis ✅ für alle drei, 82 von 82 Prüfungen auf Build, darunter "+3" und Karma. Hinweis von Testing an Thore (kein Fehlschlag): Der Dialog "Questor beenden" nennt nur die LP der aktuellen Ränge und untertreibt, wenn vorher Ränge verfallen sind | Commit `b1c3a76` | beobachtet |
+| 2026-12-23 12:40 | 348–351 | Sichtung durch Thore: 348–350 lagen fertig und geprüft auf Build, Thore nahm sie nicht ab, sondern gab vier Punkte zu Bedienung und Aussehen zurück: Platz des Schalters (348), Buttons wie im Rest der App (349, 350), Pulldown für zusätzliche Steps statt "+3" (349), "more Info" statt kleiner "i" (350). Entscheidung 8 und zwei Szenarien in `anforderungen/QUESTOR.md` auf das Pulldown umgestellt; Buttons und "more Info" gelten auch für 351. Zwei der vier Punkte betreffen Dinge, die im Mockup schon so gezeichnet waren | Commit `6200f19`; Material Thore | beobachtet (Rückgabe, vier Punkte, Änderung der Anforderungen); Thore (zwei Punkte schon im Mockup) |
 
 ## Aussagen von Thore (wörtlich)
 
@@ -60,6 +73,13 @@ Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennz
 | Ziel des Experiments | "Ich wollte wissen, ob es reicht, dem Agenten einen Regeltext (quasi Prosatext) als Anforderungen zu geben, mit der Maßgabe, dass daraus Gherkin-Szenarien geschrieben werden, die dann wiederum als Akzeptanzkriterien dienen können. Und ob am Ende dann das dabei herauskommt, was gemäß den Regeln auch herauskommen soll." | 2026-12-21 | Ticket 353, Board-Keeper-Update (2026-12-21, Thore) |
 | Erwartung | "Für mich war es einfach ein großer Schritt, den Agenten und dir einfach die Regeln zu geben und zu schauen, was daraus wird." ("dir" = die Chat-Instanz) | 2026-12-23, laut Thore aufgeschrieben, bevor das Feature umgesetzt war | Antwort Thore in Ticket 354 (2026-12-23) |
 | Fazit | folgt nach dem GoLive | – | – |
+
+## Vorschläge für die Storyline (keine Aussagen von Thore)
+
+Aus dem Material vom 2026-12-23, ausdrücklich als Vorschlag gekennzeichnet. Für das Fazit gezielt bei Thore nachfragen, bevor daraus eine Aussage auf einer Folie wird.
+
+- Karma bei Powers als Beispiel dafür, was Szenarien nicht finden können: Eine Regel, die schon in den Anforderungen fehlt, hat kein Szenario, und kein Test meldet sie.
+- Sichtung von 348–350 als Beispiel dafür, dass erfüllte Regeln noch keine gute Bedienung sind: alle Prüfungen bestanden, trotzdem vier Punkte zu Bedienung und Aussehen zurück.
 
 ## Screenshots (Ordner von Thore, lokal)
 
@@ -75,5 +95,6 @@ Stand 2026-12-23: Der Ordner existiert noch nicht (beobachtet).
 - Testing-Ergebnisse zu 345–351 vor der Rotation beim GoLive (Fundstelle im Archiv nach der Rotation vermerken).
 - Doku- und Changelog-Notizen zu 345–351 in `NOTIZEN.md`.
 - Nach dem GoLive: Screenshots über den Board-Keeper bei Testing anfordern (Questor-Tab, Powers, SL-Quick-View).
-- Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand.
+- Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand; dabei gezielt nach den beiden Storyline-Vorschlägen fragen (Karma, Sichtung).
+- Ergebnis der Nacharbeit zu 348–350 und Umsetzung von 351.
 - Live-Migration vor dem Questor-GoLive (Punkt 15 in `OFFEN_THORE.md`): Ergebnis gegen die korrigierte Fassung des Dokuments.
