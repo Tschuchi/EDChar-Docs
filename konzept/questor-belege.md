@@ -51,10 +51,20 @@ Quelle: `INDEX.md` [beobachtet].
 | 2026-12-23 00:55 | 345 | Migration auf Build fertig: drei Mad Passions markiert, Spaltenzahlen und Fremdschlüssel wie erwartet, Passionen in "Base Values" wie bisher. Dokument für Live korrigiert: Schritt 1 prüft die genauen Namen (genau 3 Zeilen, sonst stoppen), Abfragen einzeln. Live-Migration erst vor dem Questor-GoLive vorgemerkt. Nächster → Backend, Umsetzung beginnt | Commit `8b0d1ca`; Migrationsdokument `172f67f` | beobachtet (Thore); abgeleitet aus dem Dokument |
 | 2026-12-23 | 345 | Zum Zeitpunkt der Migration gab es keinen Questor-Code, Live war nicht betroffen | Material Thore; Board `09147e5` ("Code wird vorher nicht gepusht") | Thore; beobachtet (Regel im Board) |
 
+## Aussagen von Thore (wörtlich)
+
+Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennzeichnen.
+
+| Thema | Wortlaut | Wann aufgeschrieben | Quelle |
+|---|---|---|---|
+| Ziel des Experiments | "Ich wollte wissen, ob es reicht, dem Agenten einen Regeltext (quasi Prosatext) als Anforderungen zu geben, mit der Maßgabe, dass daraus Gherkin-Szenarien geschrieben werden, die dann wiederum als Akzeptanzkriterien dienen können. Und ob am Ende dann das dabei herauskommt, was gemäß den Regeln auch herauskommen soll." | 2026-12-21 | Ticket 353, Board-Keeper-Update (2026-12-21, Thore) |
+| Erwartung | "Für mich war es einfach ein großer Schritt, den Agenten und dir einfach die Regeln zu geben und zu schauen, was daraus wird." ("dir" = die Chat-Instanz) | 2026-12-23, laut Thore aufgeschrieben, bevor das Feature umgesetzt war | Antwort Thore in Ticket 354 (2026-12-23) |
+| Fazit | folgt nach dem GoLive | – | – |
+
 ## Noch zu sichern
 
 - Testing-Ergebnisse zu 345–351 vor der Rotation beim GoLive (Fundstelle im Archiv nach der Rotation vermerken).
 - Doku- und Changelog-Notizen zu 345–351 in `NOTIZEN.md`.
 - Nach dem GoLive: Screenshots über den Board-Keeper bei Testing anfordern (Questor-Tab, Powers, SL-Quick-View).
-- Für Ticket 354 bei Thore: Erwartung und Fazit des Experiments, eigener Zeitaufwand.
+- Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand.
 - Live-Migration vor dem Questor-GoLive (Punkt 15 in `OFFEN_THORE.md`): Ergebnis gegen die korrigierte Fassung des Dokuments.
