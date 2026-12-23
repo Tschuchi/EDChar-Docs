@@ -2,11 +2,11 @@
 
 > Arbeitsdatei der Docs-Instanz, nur auf Branch `ticket-354`. Kommt nicht nach `develop`, solange Ticket 354 nicht auf "Release" steht. Wird bei jedem scan fortgeschrieben (CLAUDE.md, Kurzbefehl "scan"), solange Ticket 354 nicht abgeschlossen ist. Quelle ist das Ticket-Board (Coordination-Repo), sofern nicht anders angegeben. Kennzeichnung: [beobachtet] = im Board, Archiv oder Repo gesehen; [abgeleitet] = aus Code oder Dokumenten abgeleitet; [von Instanz gemeldet] = Angabe einer Instanz im Board, von Docs nicht selbst geprüft.
 
-**Zuletzt geprüft:** 2026-12-23, Board-Commit `d7133d7`. Letzter Board-Commit, der Tickets 345–351 oder 355 betrifft: `d7133d7` (2026-12-23 15:08). Ticket 355 gehört seit 2026-12-23 zum Questor-Paket und wird hier mitgeführt.
+**Zuletzt geprüft:** 2026-12-23, Board-Commit `1f04297`. Letzter Board-Commit, der Tickets 345–351, 355 oder 356 betrifft: `1f04297` (2026-12-23 16:39). Ticket 356 gehört seit 2026-12-23 ebenfalls zum Questor-Paket und wird hier mitgeführt (ob es in die scan-Regel der CLAUDE.md kommt, entscheidet Thore). Ticket 355 gehört seit 2026-12-23 zum Questor-Paket und wird hier mitgeführt.
 
 Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quelle Thore und Chat-Instanz), nicht im Board vermerkt.
 
-## Stand der Tickets 345–351 und 355 (2026-12-23, 15:08)
+## Stand der Tickets 345–351, 355 und 356 (2026-12-23, 16:39)
 
 | Ticket | Titel (kurz) | Status | Nächster | Blockiert bis |
 |---:|---|---|---|---|
@@ -14,12 +14,15 @@ Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quel
 | 346 | Backend – Questor 2: Regeln und Spieler-Endpunkte | Release | – | – |
 | 347 | Backend – Questor 3: SL-Endpunkte und Quick-View | Release | – | – |
 | 348 | Frontend – Questor A: Grundlage und Schalter | In Arbeit (Nacharbeit) | Frontend | – |
-| 349 | Frontend – Questor B: Passion, Rang, Powers, LP | In Arbeit (Nacharbeit) | Frontend | – |
-| 350 | Frontend – Questor C: Devotion Points, Ungnade | In Arbeit (Nacharbeit) | Frontend | – |
-| 351 | Frontend – Questor D: Sicht der SL | Offen | Frontend | 348 |
-| 355 | Questor – Unverbindlich umsehen: Sperre erst ab Rang 1 (Beide) | In Arbeit (Backend-Teil fertig) | Frontend | – |
+| 349 | Frontend – Questor B: Passion, Rang, Powers, LP | Abnahme (Thore) | Thore | – |
+| 350 | Frontend – Questor C: Devotion Points, Ungnade | Abnahme (Thore) | Thore | – |
+| 351 | Frontend – Questor D: Sicht der SL | Offen | Frontend | 356 |
+| 355 | Questor – Unverbindlich umsehen: Sperre erst ab Rang 1 (Beide) | Abnahme (Thore) | Thore | – |
+| 356 | Backend – Questor: DP-Historie für die SL lesbar | In Arbeit | Backend | – |
 
-Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351 und 355 komplett mit v2.6.0 live, nie einzeln (Vorgabe Thore, 2026-12-23) [beobachtet].
+348 steht in Nacharbeit 4 (In Arbeit, Nächster Frontend).
+
+Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 komplett mit v2.6.0 live, nie einzeln (Vorgabe Thore, 2026-12-23) [beobachtet].
 
 ## Ereignisse
 
@@ -71,6 +74,12 @@ Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351 und 355 kompl
 | 2026-12-23 15:08 | 348–351 | Zweite Sichtung durch Thore, wieder keine Abnahme: "Nacharbeit 2" in 348–350. Thores Eindruck: "sieht alles besser aus." Fünf weitere Punkte: Schalter ins Feld statt in die Kopfzeile (dort das Questor-Icon, im Feld sichtbarer Hinweistext), Step mit Zuschlag zwischen Pulldown und Würfelbutton, gleich große Kacheln bei der Passionsauswahl, Powers ein- und ausblendbar und schon bei Rang 0 sichtbar (neues Szenario "Powers vor Rang 1 ansehen"), "more Info" deutlicher hervorgehoben (gilt auch für 351). Zwei davon sind Missverständnisse aus der ersten Runde oder Folgen davon: Schalter in der Kopfzeile statt im Feld, "more Info" vorhanden, aber nicht auffällig genug. Dazu der Befund von Testing zum Dialog "Questor beenden", von Thore bestätigt (siehe nächste Zeile) | Commit `d7133d7`; Material Thore | beobachtet (Rückgabe, Punkte, Szenario, Wortlaut der ersten Nacharbeit); Thore (Eindruck, Zählung "fünf", Einordnung als Missverständnisse) |
 | 2026-12-23 15:08 | 349 | Testing fand einen Fehler, den Thore nicht bemerkt hatte: Der Dialog "Questor beenden" nannte 200 LP, tatsächlich zählen 9100 LP weiter. Zuerst gemeldet um 11:43, also vor der ersten Sichtung; in der ersten Nacharbeit nicht aufgenommen, in Nacharbeit 2 als "Befund von Testing, von Thore bestätigt" | Commits `b1c3a76`, `7f39d04`, `d7133d7`; Material Thore | beobachtet (Befund, Zeitpunkte, Übernahme); Thore (nicht selbst bemerkt) |
 | 2026-12-23 | 348–351 | Doppelte Prüfung: Testing prüfte die erste Nacharbeit (93 von 93), während Thore schon neue Wünsche hatte. Folge für den Ablauf: Bei Oberflächen schaut Thore ab jetzt zuerst selbst auf Build, erst danach prüft Testing. Im Board (`PROTOKOLL.md`, `CLAUDE.md`, `GOLIVE_APP.md`) ist die Regel noch nicht vermerkt (Stand `d7133d7`) | Material Thore; Board `7f39d04` (Testing 13:16), `d7133d7` (Rückgabe 15:08) | Thore (zeitliche Überschneidung, neue Reihenfolge); beobachtet (Zeitpunkte, Regel noch nicht im Board) |
+| 2026-12-23 15:25–15:50 | 348–350, 355 | Nacharbeit 2 und Frontend-Teil von 355 umgesetzt; Testing ✅; 349, 350 und 355 auf Abnahme (Thore). Thores Eindruck nach der zweiten Nacharbeit: "das sieht schon fast perfekt aus." | Commits `ac6e250`, `d9d019b`; Material Thore | beobachtet; Thore (Wortlaut) |
+| 2026-12-23 15:51–16:33 | 348 | Weitere Sichtungen: Offen blieb nur die Anordnung von Schalter und Hinweistext im Feld "2nd Discipline and Circle". Nacharbeit 2 setzte den Hinweis neben den Schalter, Nacharbeit 3 (15:51) verlangte ihn darunter, Nacharbeit 4 (16:33) zwei gleich breite Spalten, ohne dass die rechte den linken Inhalt verschiebt. Dafür brauchte es mehrere Runden, weil Beschreibungen in Worten verschieden verstanden wurden; am schnellsten ging es mit Screenshots | Commits `b4176f3`, `de4c0b2`, `ecd46a8`; Material Thore | beobachtet (Runden, Wortlaut der Nacharbeiten); Thore (Ursache Worte, Screenshots am schnellsten) |
+| 2026-12-23 16:37 | 351 | Nebenbei: Thore beobachtete im GM-Dashboard nicht bündige Eingabefelder (Tabs "Legenden Points" und "Modifiers"); Korrektur in 351 aufgenommen, das neue DP-Formular soll von Anfang an bündig sein | Commit `0da282a` | beobachtet |
+| 2026-12-23 16:38 | 356, 351 | Zweite geänderte Anforderung: Ursprünglich sah die SL nur Passion, Rang, DP-Summe und Ungnade (Entscheidung 13). Neu: Die SL liest die DP-Historie des laufenden Questor-Wegs ihrer aktiven Kampagnenmitglieder, nur lesend, keine beendeten Wege. Begründung im Board: Die SL entscheidet laut Regelwerk, wie viele DP eine Tat wert ist. Eigenes Backend-Ticket 356, Anzeige in 351; 351 dafür durch 356 blockiert. Hinweis für Spieler beim Notizfeld, dass die SL Eintrag und Notiz sehen kann, steht in 351 statt in 350, weil 350 schon geprüft war. Den Vorschlag machte die Chat-Instanz beim Durchgehen der SL-Ansicht, Thore stimmte zu | Commits `1e622cb`, `4825476`; Material Thore | beobachtet (alte und neue Regel, Begründung, Ticket 356, Hinweis in 351); Thore (Vorschlag der Chat-Instanz) |
+| 2026-12-23 16:39 | 351 | Blockade durch 348 auf Vorgabe Thore aufgehoben, obwohl 348 nicht auf Release steht (ausdrücklich als Ausnahme von PROTOKOLL.md Punkt 14 vermerkt); 351 bleibt durch 356 blockiert. 356 In Arbeit | Commits `4825476`, `1f04297` | beobachtet |
+| 2026-12-23 | 349 | Regelfrage von Thore: Aus welcher Disziplin nimmt ein Questor bei zwei Disziplinen sein Karma? Das Companion wurde vollständig durchsucht und nennt keine ausdrückliche Regel. Für die App war nichts zu tun: Die Questor Powers würfeln über denselben Karma-Dialog wie Talente, und dieser fragt bei zwei Disziplinen, aus welcher das Karma kommt. Im Board nicht vermerkt | Material Thore; Frontend-Repo `origin/develop` `1824a9c` (`questor_powers.dart` ruft `KarmaDiceResultPopup` auf; `karma_dice_result.dart` fragt nach der Disziplin) | Thore (Frage, Suche im Companion); abgeleitet aus dem Code (gleiche Funktion, Abfrage der Disziplin; Stand `develop`, nicht Live) |
 
 ## Aussagen von Thore (wörtlich)
 
@@ -82,6 +91,7 @@ Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennz
 | Erwartung | "Für mich war es einfach ein großer Schritt, den Agenten und dir einfach die Regeln zu geben und zu schauen, was daraus wird." ("dir" = die Chat-Instanz) | 2026-12-23, laut Thore aufgeschrieben, bevor das Feature umgesetzt war | Antwort Thore in Ticket 354 (2026-12-23) |
 | Unverbindlich umsehen (geänderte eigene Regel) | "Wenn ich so an einen Spieler denke, der mal sehen will, was es heißt Questor zu sein, dann will der sich ja ein wenig umschauen und muss aber - bevor er das endgültig mit seinem DM geklärt hat - ja auch wieder zurück können." | 2026-12-23, nach der Sichtung von 348–350 auf Build | Material Thore (2026-12-23) |
 | Eindruck nach der ersten Nacharbeit | "sieht alles besser aus." | 2026-12-23, zweite Sichtung auf Build | Material Thore (2026-12-23) |
+| Eindruck nach der zweiten Nacharbeit | "das sieht schon fast perfekt aus." | 2026-12-23 | Material Thore (2026-12-23) |
 | Fazit | folgt nach dem GoLive | – | – |
 
 ## Vorschläge für die Storyline (keine Aussagen von Thore)
@@ -92,6 +102,7 @@ Aus dem Material vom 2026-12-23, ausdrücklich als Vorschlag gekennzeichnet. Fü
 - Sichtung von 348–350 als Beispiel dafür, dass erfüllte Regeln noch keine gute Bedienung sind: alle Prüfungen bestanden, trotzdem vier Punkte zu Bedienung und Aussehen zurück.
 - Gemeinsame Folie "Drei Arten von Nacharbeit" (Material vom 2026-12-23, zweiter Teil): eine übersehene Regel (Karma), Wünsche zu Bedienung und Aussehen (vier Punkte aus der Sichtung), eine geänderte eigene Entscheidung (Unverbindlich umsehen, Ticket 355). Würde die beiden Vorschläge oben zusammenfassen; im Konzept (Storyline) noch nicht eingeplant.
 - Zwei Sichten ergänzen sich (Material vom 2026-12-23, dritter Teil, von Thore so formuliert): Thore sieht Bedienung und Aussehen, Testing rechnet nach (Dialog "Questor beenden": 200 statt 9100 LP). Dazu die neue Reihenfolge bei Oberflächen: erst Thore auf Build, dann Testing. Passt zur Folie "Drei Arten von Nacharbeit" oder als eigene Folie zum Ablauf.
+- Offen für die Einordnung (Vorschlag Docs, nicht von Thore): Die SL-Historie (356) ist eine zweite geänderte Anforderung, diesmal auf Vorschlag der Chat-Instanz; die Anordnung im Feld zeigt, dass Bilder schneller zum Ziel führten als Beschreibungen. Beides beim Fazit nachfragen.
 
 ## Screenshots (Ordner von Thore, lokal)
 
@@ -104,7 +115,7 @@ Stand 2026-12-23: Der Ordner existiert noch nicht (beobachtet).
 
 ## Noch zu sichern
 
-- Testing-Ergebnisse zu 345–351 und 355 vor der Rotation beim GoLive (Fundstelle im Archiv nach der Rotation vermerken).
+- Testing-Ergebnisse zu 345–351, 355 und 356 vor der Rotation beim GoLive (Fundstelle im Archiv nach der Rotation vermerken).
 - Doku- und Changelog-Notizen zu 345–351 in `NOTIZEN.md`.
 - Nach dem GoLive: Screenshots über den Board-Keeper bei Testing anfordern (Questor-Tab, Powers, SL-Quick-View).
 - Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand; dabei gezielt nach den Storyline-Vorschlägen fragen (Karma, Sichtung, drei Arten von Nacharbeit).
