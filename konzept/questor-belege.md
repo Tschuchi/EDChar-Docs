@@ -61,6 +61,15 @@ Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennz
 | Erwartung | "Für mich war es einfach ein großer Schritt, den Agenten und dir einfach die Regeln zu geben und zu schauen, was daraus wird." ("dir" = die Chat-Instanz) | 2026-12-23, laut Thore aufgeschrieben, bevor das Feature umgesetzt war | Antwort Thore in Ticket 354 (2026-12-23) |
 | Fazit | folgt nach dem GoLive | – | – |
 
+## Screenshots (Ordner von Thore, lokal)
+
+Ordner außerhalb der Repos, Dateinamen Datum_Stichwort, nur lesen (Vorgabe Thore, 2026-12-23). Hier stehen nur Beschreibungen; keine Bilder im Repo, auch nicht auf diesem Branch. Beim Bauen der Folien legt Docs eine Auswahl bearbeiteter Fassungen vor; committet wird erst nach Freigabe durch Thore, nie die Originale. Unkenntlich machen oder wegschneiden: Datenbanknamen, Serverdaten, E-Mail-Adressen, Daten anderer Spieler, Originaltexte aus den Regelbüchern.
+
+| Datei | Was zu sehen ist | Folie | Vor Veröffentlichung bearbeiten |
+|---|---|---|---|
+
+Stand 2026-12-23: Der Ordner existiert noch nicht (beobachtet).
+
 ## Noch zu sichern
 
 - Testing-Ergebnisse zu 345–351 vor der Rotation beim GoLive (Fundstelle im Archiv nach der Rotation vermerken).
