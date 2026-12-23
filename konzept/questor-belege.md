@@ -2,7 +2,7 @@
 
 > Arbeitsdatei der Docs-Instanz, nur auf Branch `ticket-354`. Kommt nicht nach `develop`, solange Ticket 354 nicht auf "Release" steht. Wird bei jedem scan fortgeschrieben (CLAUDE.md, Kurzbefehl "scan"), solange Ticket 354 nicht abgeschlossen ist. Quelle ist das Ticket-Board (Coordination-Repo), sofern nicht anders angegeben. Kennzeichnung: [beobachtet] = im Board, Archiv oder Repo gesehen; [abgeleitet] = aus Code oder Dokumenten abgeleitet; [von Instanz gemeldet] = Angabe einer Instanz im Board, von Docs nicht selbst geprüft.
 
-**Zuletzt geprüft:** 2026-12-23, Board-Commit `6200f19`. Letzter Board-Commit, der Tickets 345–351 betrifft: `6200f19` (2026-12-23 12:40).
+**Zuletzt geprüft:** 2026-12-23, Board-Commit `68ece92`. Letzter Board-Commit, der Tickets 345–351 oder 355 betrifft: `68ece92` (2026-12-23 12:47). Ticket 355 gehört seit 2026-12-23 zum Questor-Paket und wird hier mitgeführt.
 
 Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quelle Thore und Chat-Instanz), nicht im Board vermerkt.
 
@@ -17,8 +17,9 @@ Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quel
 | 349 | Frontend – Questor B: Passion, Rang, Powers, LP | In Arbeit (Nacharbeit) | Frontend | – |
 | 350 | Frontend – Questor C: Devotion Points, Ungnade | In Arbeit (Nacharbeit) | Frontend | – |
 | 351 | Frontend – Questor D: Sicht der SL | Offen | Frontend | 348 |
+| 355 | Questor – Unverbindlich umsehen: Sperre erst ab Rang 1 (Beide) | Offen | Backend | – |
 
-Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351 komplett mit v2.6.0 live, nie einzeln (Vorgabe Thore, 2026-12-23) [beobachtet].
+Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351 und 355 komplett mit v2.6.0 live, nie einzeln (Vorgabe Thore, 2026-12-23) [beobachtet].
 
 ## Ereignisse
 
@@ -63,6 +64,7 @@ Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351 komplett mit 
 | 2026-12-23 09:41–10:02 | 348–350 | Alle drei umgesetzt, CI grün, an Testing; Changelog- und Doku-Notizen in `NOTIZEN.md` | Commits `15302d8`, `1bdbb57`, `4376c87`, `ebec7b9` | beobachtet |
 | 2026-12-23 11:43 | 348–350 | Testing-Ergebnis ✅ für alle drei, 82 von 82 Prüfungen auf Build, darunter "+3" und Karma. Hinweis von Testing an Thore (kein Fehlschlag): Der Dialog "Questor beenden" nennt nur die LP der aktuellen Ränge und untertreibt, wenn vorher Ränge verfallen sind | Commit `b1c3a76` | beobachtet |
 | 2026-12-23 12:40 | 348–351 | Sichtung durch Thore: 348–350 lagen fertig und geprüft auf Build, Thore nahm sie nicht ab, sondern gab vier Punkte zu Bedienung und Aussehen zurück: Platz des Schalters (348), Buttons wie im Rest der App (349, 350), Pulldown für zusätzliche Steps statt "+3" (349), "more Info" statt kleiner "i" (350). Entscheidung 8 und zwei Szenarien in `anforderungen/QUESTOR.md` auf das Pulldown umgestellt; Buttons und "more Info" gelten auch für 351. Zwei der vier Punkte betreffen Dinge, die im Mockup schon so gezeichnet waren | Commit `6200f19`; Material Thore | beobachtet (Rückgabe, vier Punkte, Änderung der Anforderungen); Thore (zwei Punkte schon im Mockup) |
+| 2026-12-23 12:47 | 355 (346, 348, 349) | Geänderte Anforderung "Unverbindlich umsehen". Alte Regel: Der Questor-Schalter lässt sich nicht ausschalten, sobald eine Passion gewählt ist; sie stand seit 2026-12-10 als Entscheidung 14 von Thore in den Anforderungen, wurde so umgesetzt und von Testing geprüft (346 per API, 348 in der App). Nach der Sichtung auf Build hat Thore die Regel aus Sicht eines Spielers neu durchdacht (Wortlaut siehe "Aussagen von Thore"). Neue Regel: Sperre erst ab dem Kauf von Rang 1; bei Rang 0 Passion frei wechseln und ausschalten, Auswahl wird ohne Archiv und ohne LP verworfen; begründet damit, dass vor Rang 1 weder LP noch DP im Spiel sind. Entscheidungen 12 und 14, drei Szenarien geändert, ein Szenario neu. Eigenes Ticket 355 (Beide, Backend zuerst), weil sich die Anforderung geändert hat, Backend und Frontend betroffen sind und Frontend gerade an 348–350 arbeitete; in 348 und 349 bleibt die alte Sperre und gilt dort nicht als Fehler. Kein Fehler der Agenten und keine Lücke im Regeltext: Das Regelbuch sagt dazu nichts, es ist eine Entscheidung über die Bedienung | Commit `68ece92`; `anforderungen/QUESTOR.md` Commit `5992ef7` (alte Entscheidung 14); Tickets 346, 348 (Testing-Ergebnisse); Material Thore | beobachtet (alte Regel, Prüfungen, neue Regel, Begründung "weder LP noch DP" im Ticket, Ticket 355, Hinweise in 348/349); Thore (Anlass, Gründe für das eigene Ticket, Regelbuch sagt nichts dazu) |
 
 ## Aussagen von Thore (wörtlich)
 
@@ -72,6 +74,7 @@ Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennz
 |---|---|---|---|
 | Ziel des Experiments | "Ich wollte wissen, ob es reicht, dem Agenten einen Regeltext (quasi Prosatext) als Anforderungen zu geben, mit der Maßgabe, dass daraus Gherkin-Szenarien geschrieben werden, die dann wiederum als Akzeptanzkriterien dienen können. Und ob am Ende dann das dabei herauskommt, was gemäß den Regeln auch herauskommen soll." | 2026-12-21 | Ticket 353, Board-Keeper-Update (2026-12-21, Thore) |
 | Erwartung | "Für mich war es einfach ein großer Schritt, den Agenten und dir einfach die Regeln zu geben und zu schauen, was daraus wird." ("dir" = die Chat-Instanz) | 2026-12-23, laut Thore aufgeschrieben, bevor das Feature umgesetzt war | Antwort Thore in Ticket 354 (2026-12-23) |
+| Unverbindlich umsehen (geänderte eigene Regel) | "Wenn ich so an einen Spieler denke, der mal sehen will, was es heißt Questor zu sein, dann will der sich ja ein wenig umschauen und muss aber - bevor er das endgültig mit seinem DM geklärt hat - ja auch wieder zurück können." | 2026-12-23, nach der Sichtung von 348–350 auf Build | Material Thore (2026-12-23) |
 | Fazit | folgt nach dem GoLive | – | – |
 
 ## Vorschläge für die Storyline (keine Aussagen von Thore)
@@ -80,6 +83,7 @@ Aus dem Material vom 2026-12-23, ausdrücklich als Vorschlag gekennzeichnet. Fü
 
 - Karma bei Powers als Beispiel dafür, was Szenarien nicht finden können: Eine Regel, die schon in den Anforderungen fehlt, hat kein Szenario, und kein Test meldet sie.
 - Sichtung von 348–350 als Beispiel dafür, dass erfüllte Regeln noch keine gute Bedienung sind: alle Prüfungen bestanden, trotzdem vier Punkte zu Bedienung und Aussehen zurück.
+- Gemeinsame Folie "Drei Arten von Nacharbeit" (Material vom 2026-12-23, zweiter Teil): eine übersehene Regel (Karma), Wünsche zu Bedienung und Aussehen (vier Punkte aus der Sichtung), eine geänderte eigene Entscheidung (Unverbindlich umsehen, Ticket 355). Würde die beiden Vorschläge oben zusammenfassen; im Konzept (Storyline) noch nicht eingeplant.
 
 ## Screenshots (Ordner von Thore, lokal)
 
@@ -92,9 +96,9 @@ Stand 2026-12-23: Der Ordner existiert noch nicht (beobachtet).
 
 ## Noch zu sichern
 
-- Testing-Ergebnisse zu 345–351 vor der Rotation beim GoLive (Fundstelle im Archiv nach der Rotation vermerken).
+- Testing-Ergebnisse zu 345–351 und 355 vor der Rotation beim GoLive (Fundstelle im Archiv nach der Rotation vermerken).
 - Doku- und Changelog-Notizen zu 345–351 in `NOTIZEN.md`.
 - Nach dem GoLive: Screenshots über den Board-Keeper bei Testing anfordern (Questor-Tab, Powers, SL-Quick-View).
-- Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand; dabei gezielt nach den beiden Storyline-Vorschlägen fragen (Karma, Sichtung).
-- Ergebnis der Nacharbeit zu 348–350 und Umsetzung von 351.
+- Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand; dabei gezielt nach den Storyline-Vorschlägen fragen (Karma, Sichtung, drei Arten von Nacharbeit).
+- Ergebnis der Nacharbeit zu 348–350, Umsetzung von 351 und 355.
 - Live-Migration vor dem Questor-GoLive (Punkt 15 in `OFFEN_THORE.md`): Ergebnis gegen die korrigierte Fassung des Dokuments.
