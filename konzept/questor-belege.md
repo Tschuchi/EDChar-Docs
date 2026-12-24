@@ -2,11 +2,11 @@
 
 > Arbeitsdatei der Docs-Instanz, nur auf Branch `ticket-354`. Kommt nicht nach `develop`, solange Ticket 354 nicht auf "Release" steht. Wird bei jedem scan fortgeschrieben (CLAUDE.md, Kurzbefehl "scan"), solange Ticket 354 nicht abgeschlossen ist. Quelle ist das Ticket-Board (Coordination-Repo), sofern nicht anders angegeben. Kennzeichnung: [beobachtet] = im Board, Archiv oder Repo gesehen; [abgeleitet] = aus Code oder Dokumenten abgeleitet; [von Instanz gemeldet] = Angabe einer Instanz im Board, von Docs nicht selbst geprüft.
 
-**Zuletzt geprüft:** 2026-12-23, Board-Commit `e9dfc0f`. Letzter Board-Commit, der Tickets 345–351, 355 oder 356 betrifft: `e9dfc0f` (2026-12-23 19:23). Ticket 356 gehört seit 2026-12-23 ebenfalls zum Questor-Paket und wird hier mitgeführt (ob es in die scan-Regel der CLAUDE.md kommt, entscheidet Thore). Ticket 355 gehört seit 2026-12-23 zum Questor-Paket und wird hier mitgeführt.
+**Zuletzt geprüft:** 2026-12-24, Board-Commit `e995cdc` (2026-12-24 13:07). Letzter Board-Commit, der ein Questor-Ticket betrifft: `f343345` (2026-12-24 02:34). Die Tickets 355 und 356 gehören seit 2026-12-23 zum Questor-Paket und stehen in der scan-Regel der CLAUDE.md. 357 und 358 gehören nicht dazu.
 
 Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quelle Thore und Chat-Instanz), nicht im Board vermerkt.
 
-## Stand der Tickets 345–351, 355 und 356 (2026-12-23, 19:23)
+## Stand der Tickets 345–351, 355 und 356 (2026-12-24, 13:07)
 
 | Ticket | Titel (kurz) | Status | Nächster | Blockiert bis |
 |---:|---|---|---|---|
@@ -16,11 +16,11 @@ Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quel
 | 348 | Frontend – Questor A: Grundlage und Schalter | Release | – | – |
 | 349 | Frontend – Questor B: Passion, Rang, Powers, LP | Release | – | – |
 | 350 | Frontend – Questor C: Devotion Points, Ungnade | Release | – | – |
-| 351 | Frontend – Questor D: Sicht der SL | Test (Testing) | Testing | – |
+| 351 | Frontend – Questor D: Sicht der SL | Release | – | – |
 | 355 | Questor – Unverbindlich umsehen: Sperre erst ab Rang 1 (Beide) | Release | – | – |
 | 356 | Backend – Questor: DP-Historie für die SL lesbar | Release | – | – |
 
-Vom Questor-Paket fehlt nur noch 351 (Test (Testing), noch kein Ergebnis im Board).
+Das Questor-Paket ist vollständig auf Release. GoLive v2.6.0 ist vorbereitet (Phase Prüfung, Nächster: Testing), noch nicht live.
 
 Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 komplett mit v2.6.0 live, nie einzeln (Vorgabe Thore, 2026-12-23) [beobachtet].
 
@@ -83,6 +83,13 @@ Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 
 | 2026-12-23 18:53–19:23 | 351 | Ergänzung um Hinweise bei inaktiven Mitgliedern, Nicht-Questoren und Rang 0 (Vorgabe Thore, 18:53). Umsetzung in einem Durchgang (Frontend `831041b`), Test (Testing) seit 19:22. Die Vorgaben aus den Runden zu 348–350 standen vor der Umsetzung schon im Ticket: Buttons wie in der App und "more Info" statt "i" (12:40), Aussehen von "more Info" (15:08), bündige Felder (16:37). Ein Testing-Ergebnis steht im Board noch nicht (Stand `e9dfc0f`, 19:23) | Commits `01746c6`, `2c1a6c0`, `6200f19`, `d7133d7`, `0da282a` | beobachtet |
 | 2026-12-23 | 351 | Erste Sichtung durch Thore auf Build: Oberfläche ohne Änderungswünsche akzeptiert ("von meiner Seite her sieht es gut aus."). Zum Vergleich: 348 brauchte vier Nacharbeiten. Dass die vorab eingetragenen Vorgaben der Grund sind, ist eine Vermutung, keine Aussage von Thore. Im Board nicht vermerkt (Stand `e9dfc0f`) | Material Thore (2026-12-23) | Thore (Wortlaut, Ergebnis der Sichtung); Vermutung (Grund) |
 | 2026-12-23 | 349 | Regelfrage von Thore: Aus welcher Disziplin nimmt ein Questor bei zwei Disziplinen sein Karma? Das Companion wurde vollständig durchsucht und nennt keine ausdrückliche Regel. Für die App war nichts zu tun: Die Questor Powers würfeln über denselben Karma-Dialog wie Talente, und dieser fragt bei zwei Disziplinen, aus welcher das Karma kommt. Im Board nicht vermerkt | Material Thore; Frontend-Repo `origin/develop` `1824a9c` (`questor_powers.dart` ruft `KarmaDiceResultPopup` auf; `karma_dice_result.dart` fragt nach der Disziplin) | Thore (Frage, Suche im Companion); abgeleitet aus dem Code (gleiche Funktion, Abfrage der Disziplin; Stand `develop`, nicht Live) |
+| 2026-12-23 22:03 | 351 | Testing-Ergebnis ✅, 74 von 74 Prüfungen; Status Abnahme (Thore). Drei Nebenbefunde: veralteter Stand in der DP-Karte beim Wechsel des Charakters (gebucht wird trotzdem richtig, der Server rechnet selbst), lange Notizen bei schmalem Fenster kaum lesbar, Tabs bei schmalem Fenster nicht erreichbar (nicht durch 351 verursacht) | Commit `0b0462b` | beobachtet |
+| 2026-12-24 01:29 | 351, 357 | Thore gibt 351 mit den Nebenbefunden 1 und 2 als Nacharbeit zurück; Nebenbefund 3 wird eigenes Ticket 357, nicht Teil des Questor-Pakets | Commit `77f7e6c` | beobachtet |
+| 2026-12-24 02:03 | 351 | Nacharbeit umgesetzt (Frontend `dacb1a7`), abweichend vom Wortlaut: Die Vorschau steht in der Karte schon während der Eingabe. Deshalb prüft die App den Stand beim Klick auf "Vergeben"; hat er sich geändert, bucht sie nicht, sondern zeigt die neue Vorschau mit Hinweis, erst der zweite Klick bucht. Frontend hat die Abweichung im Ticket begründet | Commit `1484431` | beobachtet; aus dem Code abgeleitet (Verhalten, von Instanz gemeldet) |
+| 2026-12-24 02:32 | 351, 358 | Testing-Ergebnis ✅ zur Nacharbeit, 112 von 112 Prüfungen, darunter Abläufe mit zwei gleichzeitigen Sitzungen (Spieler und SL). Maßstab war die von Thore freigegebene Lösung mit dem zweiten Klick. Ein Nebenbefund: In zwei seltenen Fällen fehlt der Hinweis, dass nichts gebucht wurde | Commit `6bc05b2` | beobachtet |
+| 2026-12-24 02:34 | 351, 358 | 351 von Thore abgenommen, Release; damit stehen alle neun Questor-Tickets auf Release. Der Nebenbefund wird Ticket 358, nicht Teil des Pakets | Commit `f343345` | beobachtet |
+| 2026-12-24 13:05 | 345–351, 355, 356 | GoLive v2.6.0 vorbereitet: Release-Liste geprüft und vollständig, Freeze für 357 und 358, Phase Prüfung, Nächster Testing | Commit `94d6a60`; `RELEASE.md` | beobachtet |
+| 2026-12-24 13:07 | 345 | Migration und Textimport auf Live von Thore ausgeführt, zusammen über eine SQL-Datei, Backup liegt vor. Kontrolle: 12 Passionen, 3 Mad Passions, 36 Powers, 6 Infotexte, keine Questor-Daten bei Charakteren. Die 3 Mad Passions sind genau der Wert, der auf Build beim ersten Versuch 0 war | Commit `e995cdc`; `OFFEN_THORE.md` Punkte 15 und 17 | beobachtet (Thore); abgeleitet (Vergleich mit Build) |
 
 ## Aussagen von Thore (wörtlich)
 
@@ -108,6 +115,7 @@ Aus dem Material vom 2026-12-23, ausdrücklich als Vorschlag gekennzeichnet. Fü
 - Zwei Sichten ergänzen sich (Material vom 2026-12-23, dritter Teil, von Thore so formuliert): Thore sieht Bedienung und Aussehen, Testing rechnet nach (Dialog "Questor beenden": 200 statt 9100 LP). Dazu die neue Reihenfolge bei Oberflächen: erst Thore auf Build, dann Testing. Passt zur Folie "Drei Arten von Nacharbeit" oder als eigene Folie zum Ablauf.
 - Offen für die Einordnung (Vorschlag Docs, nicht von Thore): Die SL-Historie (356) ist eine zweite geänderte Anforderung, diesmal auf Vorschlag der Chat-Instanz; die Anordnung im Feld zeigt, dass Bilder schneller zum Ziel führten als Beschreibungen. Beides beim Fazit nachfragen.
 - Offen für die Einordnung (Vermutung, nicht von Thore): 351 ging ohne Änderungswünsche durch die erste Sichtung, nachdem die Vorgaben aus den Runden zu 348–350 vorab im Ticket standen. Möglicher Gedanke für eine Folie: Was aus einer Nacharbeit gelernt wird, gehört in die nächsten Tickets. Beim Fazit nachfragen, ob Thore das so sieht.
+- Offen für die Einordnung (Vorschlag Docs, nicht von Thore): Die Nacharbeit an 351 zeigt eine begründete Abweichung vom Wortlaut des Tickets, die Thore freigegeben hat, und einen Test mit zwei gleichzeitigen Sitzungen. Beim Fazit nachfragen.
 
 ## Screenshots (Ordner von Thore, lokal)
 
@@ -115,8 +123,18 @@ Ordner außerhalb der Repos, Dateinamen Datum_Stichwort, nur lesen (Vorgabe Thor
 
 | Datei | Was zu sehen ist | Folie | Vor Veröffentlichung bearbeiten |
 |---|---|---|---|
+| `2026-12-23_DB_Migration.png` | phpMyAdmin nach Schritt 2 auf Build: drei Anweisungen, in der Mitte das `UPDATE` mit "0 Datensätze betroffen" bei grünem Haken | 13 (Migration) | Auf das `UPDATE` zuschneiden; Tabellen- und Spaltennamen unkenntlich machen oder von Thore freigeben lassen. Kein Datenbankname zu sehen |
+| `2026-12-23_DB_Migration_2.png` | phpMyAdmin: Anlegen der Tabelle für die Infotexte, ohne Fehler | 13, nur als Ergänzung | Wie oben; für die Folie voraussichtlich nicht nötig |
+| `2026-12-23_Tickets_in_Bearbeitung.png` | Ticket-Board um 01:19: 345–347 In Arbeit, 348–351 offen und blockiert, Daueraufgaben | 12 oder 14 (Zuordnung, Umsetzung) | Auf die Questor-Spalten zuschneiden (andere Tickets zu sehen); Oberfläche deutsch, in den Sprechernotizen übersetzen |
+| `2026-12-23_Agents_at_work.png` | Fünf Terminalfenster der Instanzen, um 02:32 | 2 oder 14 (Setup, Umsetzung) | Lokale Pfade unkenntlich machen; Desktop-Hintergrund wegschneiden |
+| `2026-12-23_Agents_at_work_2.png` | Fünf Terminalfenster, um 12:48: Frontend wartet auf CI, Backend beginnt 355, Docs trägt Material ein | 14 (Umsetzung) | **Fenster oben links zwingend unkenntlich machen:** Ein Befehl zeigt Pfad und Namen einer Datei mit Zugangsdaten (kein Wert zu sehen). Lokale Pfade mit Benutzername unten links ebenfalls. Sonst das Bild vom selben Tag, 02:32, nehmen |
+| `Screenshot 2026-12-23 130138.png` | Feld "2nd Discipline and Circle" nach der ersten Nacharbeit: Schalter in der Titelzeile | 16 oder "Drei Arten von Nacharbeit" (Vorher-Bild zu 348) | Nichts Auffälliges zu sehen |
+| `Screenshot 2026-12-23 130206.png` | Passionsauswahl mit zwölf ungleich hohen Kacheln, eine gewählt | 16 oder "Drei Arten von Nacharbeit" (Vorher-Bild zu 349) | Text der Ideals in den Kacheln stammt aus dem Regelbuch: unkenntlich machen |
+| `Screenshot 2026-12-23 150934.png` | Feld "2nd Discipline and Circle", gleicher Stand wie 130138 | wie 130138, eines der beiden genügt | Nichts Auffälliges zu sehen |
+| `Screenshot 2026-12-23 150939.png` | Questor-Tab bei Rang 0 vor Ticket 355: "End questor path" schon bei Rang 0, Powers nicht sichtbar | "Drei Arten von Nacharbeit" (Vorher-Bild zu 349 und 355) | Nichts Auffälliges zu sehen |
+| `Screenshot 2026-12-23 150951.png` | Questor-Tab bei Rang 2 mit 200 DP: Rang, drei Powers mit Pulldown und Würfelbutton, DP-Historie | 3 oder 17 (Feature) | Notiz in der Historie ist Tastatureingabe ohne Sinn: abdecken oder neues Bild von Testing. Zeigt noch nicht den Endstand (Step neben dem Würfelbutton fehlt) |
 
-Stand 2026-12-23, 19:30: Der Ordner existiert inzwischen und enthält zehn Bilder (beobachtet, nur Dateiliste). Die Bilder sind noch nicht gesichtet; das folgt beim nächsten scan.
+Stand 2026-12-24: Alle zehn Bilder im Ordner gesichtet (beobachtet). Die letzten fünf tragen den Standardnamen von Windows statt Datum_Stichwort. Passende Folie = Vorschlag Docs.
 
 ## Noch zu sichern
 
@@ -124,5 +142,4 @@ Stand 2026-12-23, 19:30: Der Ordner existiert inzwischen und enthält zehn Bilde
 - Doku- und Changelog-Notizen zu 345–351 in `NOTIZEN.md`.
 - Nach dem GoLive: Screenshots über den Board-Keeper bei Testing anfordern (Questor-Tab, Powers, SL-Quick-View).
 - Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand; dabei gezielt nach den Storyline-Vorschlägen fragen (Karma, Sichtung, drei Arten von Nacharbeit).
-- Testing-Ergebnis zu 351 (Stand `e9dfc0f`: Test (Testing), noch kein Ergebnis) und Abnahme von 351.
-- Live-Migration vor dem Questor-GoLive (Punkt 15 in `OFFEN_THORE.md`): Ergebnis gegen die korrigierte Fassung des Dokuments.
+- Prüfung von v2.6.0 durch Testing, GoLive und Live-Prüfung (`RELEASE.md`), vor der Rotation.
