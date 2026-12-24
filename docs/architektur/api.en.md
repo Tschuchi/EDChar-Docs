@@ -16,6 +16,8 @@ Counted from the OpenAPI spec of the live version v2.5.2 (backend commit `0b4007
 | Reference data | Disciplines, races, passions | 5 |
 | Campaigns, game master view | Campaigns, participants, invitations, sessions, legend point awards, modifiers, chat, broadcasts, documents, notes, AI assistant and its settings | 46 |
 | Campaigns, player view | A character's campaigns and fellow travelers, chat with the game master, announcements, documents, modifiers, legend point awards, leaving a campaign | 16 |
+| Questor, player view | State of a questor path, switch, choosing a passion, buying ranks, recording and undoing Devotion Points, ending the path | TBD |
+| Questor, game master view | Awarding, deducting and undoing Devotion Points, reading the history of a questor path | TBD |
 | Meta | Build ID and changelog | 2 |
 | **Total** | | **197** |
 
@@ -24,6 +26,12 @@ Until v2.4.2 the numbers were counted from the hand-written API contract (201 en
 Reference data for talents, skills, spells and knacks is delivered by the endpoints of the respective character area.
 
 While the remaining areas were written into the spec, five endpoints that the app never called were removed: one for changing modifiers (ticket 272), three for skills and custom knacks (ticket 294) and one for deleting legend entries (ticket 302).
+
+## Rules on the server: the Questor area
+
+Most rule calculations happen in the app. The Questor area is an exception: rank purchase, thresholds, loss of ranks, disgrace and undoing entries are calculated by the backend. Players and game masters change the same state, so a loss booked by the game master must lower the rank even when the player's app is not open. Each entry, the total, the rank and the disgrace status are written together in one transaction. Every write request of the player returns the complete new state. The app only calculates what it displays, such as the preview of an entry and the step of a power (tickets 346 and 347, **derived from the code**).
+
+Game masters can read the history of a current questor path only for active members of their own campaigns. They can undo only their own newest entry (ticket 356, **derived from the code**).
 
 ## Conventions
 

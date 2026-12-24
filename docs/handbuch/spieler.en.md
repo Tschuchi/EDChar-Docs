@@ -53,6 +53,7 @@ When a character is open, the main area shows **Character Views** and a row of t
 | **Combat** | Macros, initiative and karma, attacks, spellcasting, damage |
 | **Equipment** | Weapons, armor, loot and all other items, character picture |
 | **Legend** | Legend points earned and spent |
+| **Questor** | Passion, questor rank, Devotion Points and Questor Powers. Only shown when **Questor** is switched on in **Base Values** |
 | **Notes** | Your own documents for this character |
 | **Campaign** | Only shown when the character belongs to a campaign |
 
@@ -65,7 +66,7 @@ The tab shows these boxes:
 - **1st Discipline & Circle:** name, **Discipline:**, **Race:** and **Circle:**. Use **+** and **−** next to the circle to change it. When a new circle grants an attribute point, the dialog **Distribute 1 Attribute Point** opens. The pencil (tooltip **Edit Character Name**) changes the name.
 - **Attributes:** the six attributes with racial modifier and step. The pencil (tooltip **Edit Attributes**) opens the attribute values.
 - **Character Description:** sex, height, age, hair, eyes, appearance. Edit with the pencil (tooltip **Edit Character Description**).
-- **2nd Discipline and Circle:** start a second discipline with **Start 2nd Discipline?**. The app stores the circle your first discipline has at that moment; the legend point costs of the second discipline depend on it.
+- **2nd Discipline and Circle:** start a second discipline with **Start 2nd Discipline?**. The app stores the circle your first discipline has at that moment; the legend point costs of the second discipline depend on it. The switch **Questor** in the same box shows the tab [Questor](#questor).
 - **Base Defense Values & Armor**, **Death & Unconscious Rating**, **Wound Threshold & Recovery**, **Initiative**, **Movement & Carry/Lift Capacity**.
 - **Permanent Wounds & Strain:** edit with the pencil (tooltip **Edit permanent Wounds and Strain**).
 - **Karma Points:** current and maximum karma, **Karma Ritual**.
@@ -129,12 +130,101 @@ The tab **Your Legend** lists your legend points.
 
 - **Add Legend** opens **Add Legend Entry**: choose a date with **Select Date**, enter the **Points** (digits only) and what they were for (at most 200 characters, with a counter), choose **Earned Points** or **Spent Points** and click **Save Entry**.
 - The top shows **Earned Legendpoints** and **Spent Legendpoints** and *You have … LP to spend.*
-- **Calulate Spent LP** calculates the legend points spent on attribute increases, talent ranks, skill ranks and starting a second discipline. Legend points spent on karma or threads are not included.
+- **Calulate Spent LP** calculates the legend points spent on attribute increases, talent ranks, skill ranks, questor ranks (including lost ones) and starting a second discipline. Legend points spent on karma or threads are not included.
 - Click an entry to see or edit it.
 
 Legend points awarded by your game master are claimed in the tab **Campaign**, see below.
 
 [![Tab Legend with earned and spent entries.](../assets/screenshots/en/player-legend.webp){ loading=lazy }](../assets/screenshots/en/player-legend.webp)
+
+### Questor
+
+A character can become a questor of one of the twelve Passions. The tab **Questor** keeps track of the passion, the rank of the Questor talent, the Devotion Points (DP) and the three Questor Powers.
+
+The rules are in the *Earthdawn Companion*, p. 45 (Questor talent) and p. 87–106 (chapter on questors). This section explains how to use the app and summarizes rules only where the app applies them. In the tab, **more Info** opens the matching rules text with its source.
+
+#### Switching it on and looking around
+
+1. Open the tab **Base Values**. In the box **2nd Discipline and Circle**, switch on **Questor**.
+2. The app reminds you to agree the path with your game master. Below Circle 5 it also shows a warning, because questors usually begin later. You can continue anyway.
+3. The tab **Questor** appears.
+
+You can look around without commitment until you buy rank 1. You can choose a passion, read about it, view its powers, choose a different passion with **Change passion** or switch **Questor** off again. This costs no legend points. If you switch it off, the chosen passion is discarded.
+
+From rank 1 on, **Questor** can only be switched off after you have ended the questor path, see [Ending the questor path](#ending-the-questor-path).
+
+#### Choosing a passion
+
+1. Click **Choose passion**. The dialog **Choose a passion** shows all twelve Passions.
+2. Click a passion to read its information: ideals, what is expected of its questors, and examples of Minor, Major and Zealous Acts of Devotion. The sections **About the passion** follow below. Each section names its source.
+3. Click **Choose …** with the name of the passion.
+
+The three Mad Passions have the addition *(Mad Passion)* in their name. The app shows a note for them, because their questors face particular problems. Discuss this choice with your game master.
+
+A character has only one passion at a time. **About the passion** in the tab shows the information again later.
+
+#### Buying ranks
+
+The top of the tab shows **Questor rank**, **Devotion Points**, **Highest rank by DP** and **Next threshold**.
+
+- **Rank 1:** click **Acquire rank 1 (200 LP)** and confirm. No Devotion Points are needed. Agree this step with your game master first: it cannot be undone.
+- **Further ranks:** click **Buy rank …** and confirm. The button shows the cost in legend points. It is available once you have enough Devotion Points; otherwise the app shows how many are missing. For example, rank 3 requires 300 DP (*Companion*, p. 89–90).
+- The highest rank is 15 (*Companion*, p. 45).
+
+Ranks cost as many legend points as talents of Circles 5 to 8 (*Earthdawn Rulebook*, p. 221). A bought rank cannot be taken back. **Calulate Spent LP** in the tab [Legend](#legend) includes questor ranks.
+
+#### Recording Devotion Points
+
+From rank 1 on, you record in the box **DP history** what your character does for the passion.
+
+1. Click **Record DP**.
+2. Choose **Minor**, **Major** or **Zealous**. The app suggests 20, 50 or 100 DP (*Companion*, p. 89–90). Change the **Amount** if your game master decides otherwise.
+3. Enter a **Note** if you like (at most 200 characters).
+4. Check the preview and click **Save**.
+
+Your game master can also award or deduct Devotion Points. These take effect immediately; you do not have to claim them. In the history they are marked **GM**, your own entries **Player**.
+
+!!! note "Your game master can read along"
+    While your character is an active member of a campaign, the game master of that campaign can read all entries of your current questor path in the DP history, including your notes.
+
+**Undoing an entry:** the newest entry has an undo button (tooltip **Undo this entry**) if you made it yourself. Devotion Points, rank and disgrace return to the state before the entry. This is no longer possible once you have bought a rank after it. Entries of the game master can only be undone by the game master.
+
+#### Losing ranks and falling into disgrace
+
+If your character ignores an opportunity to act for the passion, they lose Devotion Points (*Companion*, p. 90–91). Click **Missed opportunity**, choose the category, enter **DP lost** and click **Book loss**. The preview shows the consequences before you book:
+
+| Situation | What happens |
+|---|---|
+| Rank 2 or higher, enough DP left | The rank stays. |
+| Rank 2 or higher, too few DP left for the rank | The rank drops to the highest rank the remaining DP allow, but not below 1. The legend points of the lost ranks still count as spent; buying a rank again costs them again. |
+| Rank 1 | Your character falls into disgrace (*Companion*, p. 91). |
+
+**In disgrace**, the powers are not available and no rank can be bought. Only a Zealous Act brings back the favor of the passion: record it with **Record DP** and **Zealous**. Afterwards your character has rank 1 and 0 DP. This costs no legend points, and the DP of this act do not count. All other entries only appear in the history while your character is in disgrace.
+
+#### Rolling Questor Powers
+
+The box **Questor Powers** lists the three powers of your passion. **Show Powers** and **Hide Powers** switch the list on and off. Click the name of a power to read its description and source. Before rank 1 you see the name and attribute of each power; from rank 1 on you can roll.
+
+1. All three powers have the rank of your Questor talent. The line below the name shows how the step is calculated: rank plus attribute step, minus wounds.
+2. Choose extra steps in the dropdown before the dice button if needed. If you use the power on yourself or on a questor of the same passion, choose **+3** (*Companion*, p. 91). The step next to the dropdown changes immediately.
+3. Click the dice button.
+4. The app asks whether you want to use karma. Karma is allowed for all Questor Powers (*Companion*, p. 91).
+
+After the roll, the dropdown is back at **+0**.
+
+The app does not calculate duration, range or other effects that depend on the rank, and it does not count how often you use a power per day.
+
+#### Ending the questor path
+
+From rank 1 on, also in disgrace, **End questor path** ends the path after you confirm. Use it if your character leaves the passion or wants to follow another one.
+
+- Passion and rank are removed.
+- The DP history stays readable as an archive in the tab **Questor**.
+- All legend points spent on questor ranks still count as spent, including those of lost ranks. The confirmation shows the sum.
+- A new passion starts at rank 0 with 0 DP.
+- You can now switch off **Questor** in **Base Values**. The archive is kept.
+
+The questor path cannot be resumed after it has ended.
 
 ### Notes
 

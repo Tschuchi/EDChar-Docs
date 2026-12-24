@@ -23,6 +23,10 @@ erDiagram
     CHARACTER ||--o{ LEGEND_ENTRY : records
     CHARACTER ||--o{ CHARACTER_DOCUMENT : has
     CHARACTER_PART }o--|| CATALOG_ENTRY : "refers to"
+    CHARACTER ||--o{ QUESTOR_PATH : follows
+    QUESTOR_PATH ||--o{ DEVOTION_ENTRY : records
+    QUESTOR_PATH }o--|| CATALOG_ENTRY : "passion"
+    CAMPAIGN |o--o{ DEVOTION_ENTRY : "awarded in"
 ```
 
 ## Core objects
@@ -35,7 +39,9 @@ erDiagram
 | **Character parts** | Everything that makes up a character sheet: current and derived values, talent ranks per discipline, skills, knacks, spells and spell matrices, foreign spells through versatility, special talents, weapons, armor, equipment and loot, dice macros, animal companions, picture, personal description, comments on values. |
 | **Legend entries** | The character's legend point history, earned and spent. |
 | **Character documents** | Free documents per character. Stored as Markdown files, not in the database (see [ADR 0013](../adr/0013-character-documents-as-markdown-files.md)). |
-| **Catalog** | Reference data from the Earthdawn rules: disciplines, races and their attribute modifiers, talents per discipline and circle, skills, spells, knacks, passions, weapons, armor, equipment. |
+| **Questor path** | A character's path as questor of a passion: rank, Devotion Points, disgrace, legend points of lost ranks. At most one path is current; ended paths are kept as an archive. |
+| **Devotion entry** | Devotion Points gained or lost on a questor path, entered by the player or the game master. Stores the state before and after, so that the newest entry can be undone. |
+| **Catalog** | Reference data from the Earthdawn rules: disciplines, races and their attribute modifiers, talents per discipline and circle, skills, spells, knacks, passions and their Questor Powers, weapons, armor, equipment. |
 | **Campaign** | Run by a user in the role of game master. Has a real start date, an in-game calendar and a maximum number of players. |
 | **Membership** | A character's participation in a campaign, with a status (active, inactive, left). |
 | **Invitation** | An invitation to a campaign by e-mail, with a token and an expiry date. |
