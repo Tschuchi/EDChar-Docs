@@ -94,6 +94,7 @@ plugins:
             Versions and build ID: Versionen und Build-Kennung
             Incidents: Vorfälle
             "Case study: OpenAPI migration": "Fallstudie: Umstellung auf OpenAPI"
+            "Case study: Questor (slides)": "Fallstudie: Questor (Folien)"
             Facts and figures: Zahlen und Fakten
             Limits and transferability to teams: Grenzen und Übertragbarkeit auf Teams
 
@@ -112,6 +113,7 @@ nav:
       - Facts and figures: showcase/facts.md
       - Incidents: showcase/incidents.md
       - "Case study: OpenAPI migration": showcase/spec-migration.md
+      - "Case study: Questor (slides)": showcase/questor.md
       - Limits and transferability to teams: showcase/limits.md
   - Architecture:
       - architektur/index.md
