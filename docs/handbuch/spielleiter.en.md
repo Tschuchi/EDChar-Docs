@@ -16,7 +16,7 @@ In game master mode the sidebar shows **Gamemaster Helper Earthdawn 1st Edition*
 - Click a campaign in the list to open it.
 - **Delete** deletes a campaign after you confirm **Delete campaign?**. This cannot be undone.
 
-An open campaign has these tabs: **Overview**, **Participants**, **Sessions**, **Legend Points**, **Mailbox**, **Modifiers**, **Notes**, **Rulebook** and **AI**.
+An open campaign has these tabs: **Overview**, **Participants**, **Sessions**, **Legend Points**, **Mailbox**, **Modifiers**, **Notes**, **Rulebook** and **AI**. On narrow screens, scroll the row sideways: with the mouse wheel, by dragging, or with the arrows. An arrow at the edge shows that there are more tabs on that side.
 
 [![An open campaign with the row of tabs.](../assets/screenshots/en/gm-campaign-tabs.webp){ loading=lazy }](../assets/screenshots/en/gm-campaign-tabs.webp)
 
