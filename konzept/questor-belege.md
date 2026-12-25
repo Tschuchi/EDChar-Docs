@@ -95,6 +95,7 @@ Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 
 | 2026-12-24 13:51 | 345–351, 355, 356 | Backend live (`51b5e3b`, Merge 13:40), geprüft per curl. Die App blieb bis zum Frontend-GoLive auf v2.5.2 | Commit `74a69ca`; `archiv/verlauf/RELEASE-v2.6.0.md` | beobachtet; von Instanz gemeldet (curl) |
 | 2026-12-25 02:08 | 345–351, 355, 356 | Frontend live (`af2ca80`, Merge 02:01), damit ist der Questor für Spieler verfügbar. Der erste Versuch des Merges wurde von der Berechtigungsprüfung blockiert, danach gab Thore ihn ausdrücklich frei | Commit `f8fe4a1`; `archiv/verlauf/RELEASE-v2.6.0.md` | beobachtet; von Instanz gemeldet (blockierter Versuch) |
 | 2026-12-25 02:12 | 345–351, 355, 356 | GoLive v2.6.0 abgeschlossen, neun Tickets archiviert. Prüfung auf Live mit Anmeldung durch Thore in Ordnung (Charakter, Questor-Tab, Power, Schalter an und aus, Quick-View, DP-Karte, Export) | Commit `87252ea`; `RELEASE.md` | beobachtet (Thore) |
+| 2026-12-25 13:54 | – | Lesende Live-Prüfung v2.6.0 ohne Anmeldung durch Testing ✅, danach Phase → Sammeln | Commits `66fb2f1`, `d1fc273`; `RELEASE.md` | beobachtet |
 
 ## Zahlen für die Folien (Stichtag 2026-12-25, Board `87252ea`)
 
@@ -111,7 +112,7 @@ Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 
 | Neue Tabellen | 5 | `docs/DB_SCHEMA.md` im Backend-Repo |
 | Codezeilen im Projekt | 73.441 → 80.170 | Faktenblatt v2.5.2 und v2.6.0, mit Tests und Werkzeugen, ohne generierte Dateien |
 
-Nicht gezählt und nicht geschätzt: Thores Zeitaufwand.
+Eigene aktive Zeit von Thore: knapp 4 Stunden, auf jeden Fall unter 5 (Schätzung Thore, 2026-12-25). Während die Agenten arbeiteten, hat Thore anderes gemacht. Was die Zeit umfasst, ist nicht aufgeschlüsselt.
 
 ## Aussagen von Thore (wörtlich)
 
@@ -125,7 +126,12 @@ Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennz
 | Eindruck nach der ersten Nacharbeit | "sieht alles besser aus." | 2026-12-23, zweite Sichtung auf Build | Material Thore (2026-12-23) |
 | Eindruck nach der zweiten Nacharbeit | "das sieht schon fast perfekt aus." | 2026-12-23 | Material Thore (2026-12-23) |
 | Erste Sichtung von 351 (Sicht der SL) | "von meiner Seite her sieht es gut aus." | 2026-12-23 | Material Thore (2026-12-23) |
-| Fazit | noch offen, angefragt am 2026-12-25 | – | – |
+| Fazit: Regeltext als Vorgabe ausreichend? | "Aus derzeitiger Sicht würde ich sagen ja. Es gab keine hidden Stolpersteine oder Ähnliches." | 2026-12-25, nach dem GoLive | Antwort Thore in Ticket 354 (2026-12-25), Rechtschreibung korrigiert |
+| Fazit: Kam das Richtige heraus? | "Aus derzeitiger Sicht ja, das Ergebnis war nach einigem Nachbessern (aber insbesondere im Design) sehr gut. Ob es am Ende wirklich komplett ausreicht, muss sich erst im Live-Spielen zeigen." | 2026-12-25 | wie oben |
+| Fazit: Was hat überrascht? | "Die KI hat die Anforderungen in Form von Gherkin und alles, was sonst benötigt wurde, fast komplett aus den Regeln abgeleitet. Nur die Karma-Regel hat gefehlt, und 13 Fragen musste ich selbst entscheiden." | 2026-12-25 | wie oben; Fassung mit der Chat-Instanz überarbeitet, von Thore so gewollt |
+| Fazit: Wieder so machen? | "Any day!!!" | 2026-12-25 | wie oben |
+
+Das Fazit gilt mit Stand 2026-12-25. Das Urteil aus dem echten Spielbetrieb steht noch aus und wird auf der Folie so genannt.
 
 ## Vorschläge für die Storyline (keine Aussagen von Thore)
 
@@ -160,8 +166,6 @@ Stand 2026-12-25: Keine neuen Bilder seit 2026-12-24. Auswahl für die Folien: `
 
 ## Noch zu sichern
 
-- Bei Thore: Fazit des Experiments und eigener Zeitaufwand (angefragt in Ticket 354, 2026-12-25).
-- Lesende Live-Prüfung durch Testing (`RELEASE.md`, Nächster: Testing).
-- Bilder aus Ticket 359 (Testing): Questor-Tab und Schalter für die Folien 3 und 9.
+- Urteil aus dem echten Spielbetrieb (Thore), sobald es vorliegt.
 
 Gesichert nach der Rotation (beobachtet): Testing-Ergebnisse in `archiv/tickets/0345.md` bis `0351.md`, `0355.md`, `0356.md`; Verlauf des GoLive in `archiv/verlauf/RELEASE-v2.6.0.md`; Notizen in `archiv/verlauf/NOTIZEN-v2.6.0.md`; Migration und Import in `archiv/verlauf/OFFEN_THORE-v2.6.0.md`.

@@ -1,0 +1,45 @@
+/* Slides for the Questor case study. Colors follow the website (docs/stylesheets/extra.css). */
+:root{--ink:#242424;--mute:#5e5a52;--ground:#faf9f6;--panel:#eeebe4;--line:#cfc9bc;--bronze:#7d5c24;--teal:#265e63;--red:#a3281f}
+html,body{background:var(--ground)}
+.reveal{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:24px;color:var(--ink);line-height:1.4}
+.reveal .slides{text-align:left}
+.reveal .slides section{width:1280px;height:720px;padding:52px 72px 60px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px}
+html[class] body .reveal .slides .pdf-page>section.present,html[class] body .reveal .slides .pdf-page>section{display:flex!important;flex-direction:column!important;gap:24px!important;position:absolute!important;top:0!important;left:0!important;width:1280px!important;height:720px!important;padding:52px 72px 60px!important;box-sizing:border-box!important}
+html[class] body .reveal .slides .pdf-page>section.title{justify-content:center!important}
+.reveal h1{font-size:58px;line-height:1.12;margin:0;font-weight:650;letter-spacing:-.01em}
+.reveal h2{font-size:38px;line-height:1.18;margin:0;font-weight:650;letter-spacing:-.005em}
+.reveal h3{font-size:24px;line-height:1.3;margin:0 0 6px;font-weight:650;color:var(--bronze)}
+.reveal p{margin:0}
+.reveal ul,.reveal ol{margin:0;padding-left:1.1em;display:block}
+.reveal li{margin:0 0 10px}
+.reveal img{display:block;max-width:100%;margin:0;border:1px solid var(--line)}
+.reveal table{border-collapse:collapse;width:100%;font-size:20px;margin:0}
+.reveal th{text-align:left;font-weight:650;color:var(--bronze);border-bottom:2px solid var(--ink);padding:7px 14px 7px 0}
+.reveal td{border-bottom:1px solid var(--line);padding:7px 14px 7px 0;vertical-align:top}
+.reveal td.n,.reveal th.n{text-align:right;font-variant-numeric:tabular-nums}
+.reveal pre{margin:0;padding:22px 26px;background:#262626;color:#f0ede6;font:23px/1.6 Consolas,"SF Mono",Menlo,monospace;white-space:pre-wrap}
+.reveal pre b{color:#d9b36c;font-weight:600}
+.reveal blockquote{margin:0;font-size:25px;line-height:1.42}
+.reveal blockquote footer{font-size:18px;color:var(--mute);margin-top:8px}
+.src{position:absolute;left:72px;right:130px;bottom:20px;font-size:14px;line-height:1.35;color:var(--mute)}
+.cap{font-size:17px;color:var(--mute);margin-top:8px!important}
+.lead{font-size:28px;line-height:1.38}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.panel{background:var(--panel);padding:20px 24px}
+.big{display:block;font-size:58px;line-height:1.05;font-weight:650;color:var(--teal);font-variant-numeric:tabular-nums}
+.reveal .flow{display:flex;gap:0;list-style:none;padding:0;margin:0}
+.reveal strong{font-weight:650}
+.reveal a{text-decoration:none}
+.reveal-viewport{background:var(--ground)}
+.dense td,.dense th{padding-top:4px!important;padding-bottom:4px!important}
+.reveal table.dense{font-size:19px}
+.reveal .flow li{flex:1;margin:0;padding:14px 12px 14px 26px;background:var(--panel);font-size:19px;line-height:1.3;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.reveal .flow li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.bad{color:var(--red);font-weight:650}.good{color:var(--teal);font-weight:650}
+.title{justify-content:center}
+.extra-tag{font-size:17px;color:var(--mute)}
+.reveal .slide-number{font-size:15px;color:var(--mute);background:none;right:28px;bottom:18px}
+.reveal .progress{color:var(--bronze)}
+.reveal .controls{display:none}
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}

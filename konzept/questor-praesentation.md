@@ -88,7 +88,7 @@ Ziel: Am Ende muss nichts rekonstruiert werden. Das meiste steht ohnehin im Boar
 
 ## 5. Vorschlag für Auswahl und Kürzung auf etwa 15 Minuten (2026-12-25)
 
-Vorschlag von Docs, wartet auf Freigabe durch Thore (Ticket 354). Noch keine Folien gebaut. 19 Folien werden 12 Hauptfolien und 8 Zusatzfolien hinter der Schlussfolie. Die Minuten sind geschätzte Sprechzeit, nicht geprobt. Belege und Zahlen: `questor-belege.md`.
+Freigegeben von Thore am 2026-12-25 (Ticket 354), mit einer Ergänzung: Folie 10 zeigt das Mockup neben dem fertigen Questor-Tab. 19 Folien werden 12 Hauptfolien und 8 Zusatzfolien hinter der Schlussfolie. Die Minuten sind geschätzte Sprechzeit, nicht geprobt. Belege und Zahlen: `questor-belege.md`.
 
 ### Hauptteil
 
@@ -125,4 +125,11 @@ Vorschlag von Docs, wartet auf Freigabe durch Thore (Ticket 354). Noch keine Fol
 
 - **Aus dem Ordner (4 von 10):** `2026-12-23_Agents_at_work.png` (Folie 2; Pfade unkenntlich, Desktop weg), `2026-12-23_DB_Migration.png` (Folie 7; nur das `UPDATE`, Tabellen- und Spaltenname unkenntlich), `2026-12-23_Tickets_in_Bearbeitung.png` (Folie 8; nur die Karten 345–351), `Screenshot 2026-12-23 130138.png` (Folie 9; unverändert).
 - **Aus Ticket 359 (kommen noch):** `player-questor-tab` (Folie 3), `player-questor-switch` (Folie 9, Nachher-Bild).
-- **Nicht verwendet:** `2026-12-23_Agents_at_work_2.png` (zeigt Pfad und Namen einer Datei mit Zugangsdaten), `2026-12-23_DB_Migration_2.png` (ohne eigene Aussage), `Screenshot 2026-12-23 130206.png` (Text aus dem Regelbuch in den Kacheln), `150934` (doppelt), `150939` und `150951` (Zwischenstände; 150951 wird durch 359 ersetzt). Kein Bild des Mockups.
+- **Nicht verwendet:** `2026-12-23_Agents_at_work_2.png` (zeigt Pfad und Namen einer Datei mit Zugangsdaten), `2026-12-23_DB_Migration_2.png` (ohne eigene Aussage), `Screenshot 2026-12-23 130206.png` (Text aus dem Regelbuch in den Kacheln), `150934` (doppelt), `150939` und `150951` (Zwischenstände; 150951 wird durch 359 ersetzt). Das Mockup erscheint nur auf Folie 10.
+
+### Umsetzung (2026-12-25)
+
+- Folien: `docs/talks/questor/index.html` und `slides.css`, reveal.js 6.0.2 unter `vendor/reveal/` (MIT-Lizenz liegt bei). Abweichung von Abschnitt 1: Die Folien stehen direkt im HTML statt in `slides.md`, weil MkDocs jede `.md`-Datei unter `docs/` als eigene Seite baut.
+- Bilder und PDF werden erst nach Freigabe der bearbeiteten Fassungen durch Thore committet.
+- Mockup: aus dem Quelltext der Leinwand gerendert (Oberfläche deutsch), ohne Link.
+- `/de/`: Der Ordner wird dort nicht zusätzlich gebaut (beobachtet), Frage aus Abschnitt 1 damit erledigt.

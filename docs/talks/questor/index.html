@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From rulebook to release: the Questor case study</title>
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section class="title">
+<h1>From rulebook to release</h1>
+<p class="lead">How one feature went through EDChar's agent workflow</p>
+<p style="color:var(--mute)">EDChar, an Earthdawn character helper. Thore Schuchardt. Figures as of 2026-12-25.</p>
+
+<aside class="notes"><p>EDChar is a web app that manages characters for the tabletop role-playing game Earthdawn.</p><p>This talk follows one feature, the Questor, from the rulebook to the live app.</p><p>Time: 0:15.</p></aside>
+</section>
+<section>
+<h2>Five agents, one ticket board, one person who decides</h2>
+<img src="img/agents-at-work.webp" alt="Five terminal windows, one per agent: Frontend, Board-Keeper, Backend, Docs and Testing" style="height:430px;width:auto;align-self:center">
+<p>The agents never talk to each other. They hand over work through a Git-based board. Nothing goes live without Thore's approval.</p>
+<p class="src">Screenshot 2026-12-23, 02:32, paths covered. Setup: website, page &quot;The setup: five instances&quot;; ADR 0001 and 0002.</p>
+<aside class="notes"><p>Each window is one Claude Code instance with its own folder, its own rules and its own permissions.</p><p>Frontend builds the app, Backend builds the API, Testing checks, the Board-Keeper maintains the tickets, Docs writes the documentation, including these slides.</p><p>I start each round with a single word: scan. The terminal text in the picture is German.</p><p>Time: 1:15.</p></aside>
+</section>
+<section>
+<h2>The feature: a character serves one of twelve Passions</h2>
+<div class="two" style="grid-template-columns:400px 1fr">
+<ul><li>Choose a Passion, a kind of deity</li><li>Do deeds, earn Devotion Points</li><li>With enough points, buy a higher rank</li><li>Use three special powers</li><li>Ignore the Passion, lose points, ranks and finally its favor</li></ul>
+<div><img src="img/questor-tab.webp" alt="Questor tab in the app: rank 3, 360 Devotion Points, three powers with dice buttons and the history of entries"><p class="cap">The Questor tab in v2.6.0, with test data</p></div></div>
+<p class="src">Rules in own words: Earthdawn Companion, p. 45 and p. 87&ndash;106. Screenshot by the Testing instance (ticket 359, build server, v2.6.0).</p>
+<aside class="notes"><p>A questor is a character who follows one of the twelve Passions of the game world.</p><p>The rules contain thresholds, costs, consequences and exceptions. Two people change the same state: the player and the game master.</p><p>Everything on the screen comes from the feature: rank, points, powers with dice, and the history.</p><p>Time: 1:00.</p></aside>
+</section>
+<section>
+<h2>The question: is a rules text enough as a specification?</h2>
+<div class="two"><blockquote>&ldquo;I wanted to know whether it is enough to give the agent a rules text (basically prose) as requirements, with the instruction to write Gherkin scenarios from it that then serve as acceptance criteria. And whether the result in the end is what the rules say.&rdquo;<footer>Thore, 2026-12-21, translated from German</footer></blockquote>
+<blockquote>&ldquo;For me it was simply a big step to just give the rules to the agents and to you and see what comes of it.&rdquo;<footer>Thore on his expectation, before the feature was built, translated. &ldquo;You&rdquo; is the chat assistant.</footer></blockquote></div>
+<ol class="flow"><li>Rules text</li><li>Gherkin scenarios</li><li>Two analyses</li><li>Decisions</li><li>Tickets</li><li>Test and review</li><li>Live</li></ol>
+<p class="src">Tickets 353 and 354 (statements by Thore), requirements file of 2026-12-10.</p>
+<aside class="notes"><p>The input is prose from a rulebook, not a specification written for software.</p><p>The path has seven steps. The scenarios are the contract: they define when a ticket is done.</p><p>Both quotes are translated from German.</p><p>Time: 1:15.</p></aside>
+</section>
+<section>
+<h2>Prose becomes 37 scenarios before the first line of code</h2>
+<div class="two" style="grid-template-columns:1fr 470px"><pre><b>Scenario:</b> Several thresholds missed
+  <b>Given</b> my character has questor rank 5
+    and 800 DP
+  <b>When</b> a loss is booked that leaves 290 DP
+  <b>Then</b> my character has questor rank 2</pre>
+<ul style="font-size:25px"><li>11 features, 37 scenarios</li><li>14 decisions by Thore on points the rules leave open or the app handles its own way</li><li>5 points explicitly out of scope</li><li>Sources only as book and page</li></ul></div>
+<p class="lead">The scenario says nothing about screens or tables. It says what is true afterwards.</p>
+<p class="src">Requirements file, commit 5992ef7 (2026-12-10), counted. Scenario translated from German. DP = Devotion Points.</p>
+<aside class="notes"><p>This is one of the 37 scenarios, translated from German. It describes a rule with numbers that anyone can check.</p><p>The rank drops by three levels at once, because 290 points are enough for rank 2 only.</p><p>14 decisions stand next to the scenarios. One example: the app warns below Circle 5, but it does not block.</p><p>Time: 1:30.</p></aside>
+</section>
+<section>
+<h2>Two agents analyze, one person decides</h2>
+<div class="three"><div class="panel"><h3>Frontend analysis</h3><p>Everything is feasible. Rank rules belong on the server, because player and game master change the same state.</p></div>
+<div class="panel"><h3>Backend analysis</h3><p>Checks the frontend's advice on its own and agrees, with one change: the server also supplies the table of thresholds and costs.</p></div>
+<div class="panel"><h3>Thore</h3><p>13 open questions. 11 decided as recommended, 2 differently.</p></div></div>
+<p><strong>A trap found on paper:</strong> if disgrace deletes rank 1, its 200 legend points count twice after the return. The solution is a flag, and rank 1 stays stored.</p>
+<p><strong>One decision against the advice:</strong> further losses during disgrace are recorded without effect instead of being rejected.</p>
+<p class="src">Ticket 264, 2026-12-18: analysis documents 47a8494 (frontend) and 1f217d3 (backend), decisions counted from the board.</p>
+<aside class="notes"><p>Both analyses are done on the same day, 18 December. No code is written yet.</p><p>The second agent does not simply accept the first one's result. It checks the advice against its own code.</p><p>Each of the 13 open questions comes with a recommendation. The decision stays with a person.</p><p>Time: 1:30.</p></aside>
+</section>
+<section>
+<h2>A green check mark, and nothing happened</h2>
+<div><img src="img/migration-update.webp" alt="Database tool: green check mark, 0 rows affected, UPDATE statement for three names"><p class="cap">&ldquo;0 rows affected&rdquo;. The document says: must report 3 changed rows. Table and column names covered.</p></div>
+<div class="two"><div><h3>On the test database, 23 December</h3><p>The three names carry an addition in the database that the document did not know. No error message. Only the <strong>expected number</strong> reveals it, and the rule is: stop on any deviation.</p></div>
+<div><h3>On the live database, 24 December</h3><p>Corrected document, one SQL file for structure and texts, tested before on a rebuilt database. Result: 12 Passions, <span class="good">3 of 3</span> marked, 36 powers.</p></div></div>
+<p class="src">Ticket 345, commits 9f9ee24 and e995cdc. Rebuilt database, error-free run and cause: account by Thore and the chat assistant.</p>
+<aside class="notes"><p>I run the migration by hand, with a backup before it. The document names the expected result for the steps that matter.</p><p>The tool reports success. Zero rows is not an error for a database.</p><p>The check before it showed the names, and I overlooked the addition. The chat assistant did not ask either. The expected number caught what both of us missed.</p><p>On live, the same value is three.</p><p>Time: 1:30.</p></aside>
+</section>
+<section>
+<h2>Built, tested and approved in 26 hours</h2>
+<svg viewBox="0 0 1180 270" width="1136" role="img" aria-label="Timeline of the implementation from 23 December 00:32 to 24 December 02:34"><line x1="190" y1="34" x2="190" y2="262" stroke="#cfc9bc"/><text x="190" y="24" font-size="15" text-anchor="middle" fill="#5e5a52">00:00</text><line x1="336" y1="34" x2="336" y2="262" stroke="#cfc9bc"/><text x="336" y="24" font-size="15" text-anchor="middle" fill="#5e5a52">04:00</text><line x1="482" y1="34" x2="482" y2="262" stroke="#cfc9bc"/><text x="482" y="24" font-size="15" text-anchor="middle" fill="#5e5a52">08:00</text><line x1="628" y1="34" x2="628" y2="262" stroke="#cfc9bc"/><text x="628" y="24" font-size="15" text-anchor="middle" fill="#5e5a52">12:00</text><line x1="774" y1="34" x2="774" y2="262" stroke="#cfc9bc"/><text x="774" y="24" font-size="15" text-anchor="middle" fill="#5e5a52">16:00</text><line x1="920" y1="34" x2="920" y2="262" stroke="#cfc9bc"/><text x="920" y="24" font-size="15" text-anchor="middle" fill="#5e5a52">20:00</text><line x1="1066" y1="34" x2="1066" y2="262" stroke="#cfc9bc"/><text x="1066" y="24" font-size="15" text-anchor="middle" fill="#5e5a52">24 Dec</text><line x1="1160" y1="34" x2="1160" y2="262" stroke="#cfc9bc"/><text x="1160" y="24" font-size="15" text-anchor="middle" fill="#5e5a52">02:34</text><text x="0" y="70" font-size="17" fill="#242424">Server (345&ndash;347)</text><text x="0" y="124" font-size="17" fill="#242424">Player (348&ndash;350)</text><text x="0" y="178" font-size="17" fill="#242424">Changes (355, 356)</text><text x="0" y="232" font-size="17" fill="#242424">GM view (351)</text><rect x="209" y="44" width="73" height="40" fill="#265e63"/><text x="217" y="70" font-size="16" fill="#fff">built</text><rect x="282" y="98" width="565" height="40" fill="#265e63"/><text x="290" y="124" font-size="16" fill="#fff"></text><rect x="294" y="98" width="237" height="40" fill="#e3c9c4"/><text x="304" y="124" font-size="16" fill="#7d1d16">test run hangs, 02:51&ndash;09:21</text><text x="540" y="124" font-size="16" fill="#fff">built, reviewed, reworked</text><rect x="656" y="152" width="223" height="40" fill="#7d5c24"/><text x="664" y="178" font-size="16" fill="#fff">two changed rules</text><rect x="879" y="206" width="281" height="40" fill="#265e63"/><text x="887" y="232" font-size="16" fill="#fff">built, one round of rework</text></svg>
+<div class="two" style="grid-template-columns:560px 1fr;align-items:center"><img src="img/board-0119.webp" alt="Ticket board at 01:19: three backend tickets in progress, four frontend tickets waiting"><p>Every scenario belongs to a ticket. The server part comes first, the frontend tickets wait for it. The board unlocks them when the blocking ticket is approved.</p></div>
+<p class="src">Status changes on the board, 2026-12-23 00:32 to 2026-12-24 02:34, calendar time and not working time. Hanging test run: account by Thore. Board 01:19, ticket cards only.</p>
+<aside class="notes"><p>The bars show how long the tickets were open, not how long anyone worked.</p><p>The light red part is idle time. A local test run hung from 02:51 until 09:21, and nobody noticed. Since then the frontend agent has a time limit for background runs.</p><p>The board picture is from 01:19. Three backend tickets are in progress, four frontend tickets wait. The labels are German: Offen means open, In Arbeit means in progress, Blockiert bis means blocked until.</p><p>Time: 1:00.</p></aside>
+</section>
+<section>
+<h2>All tests green, and still three kinds of rework</h2>
+<div class="three"><div><h3>A missed rule</h3><p>Karma for powers was missing in the requirements. No scenario, so no test reported it. A second look at the rules text found it, by chance.</p></div>
+<div><h3>Look and feel</h3><p>82 of 82 checks passed. Thore still sent the tickets back with four points on usability.</p></div>
+<div><h3>A changed mind</h3><p>&ldquo;Look around without commitment&rdquo;: after his review Thore thought like a player and replaced his own rule.</p></div></div>
+<div class="two" style="gap:48px"><div><img src="img/switch-before.webp" alt="Before: the Questor switch sits in the title bar of the box" style="height:200px;width:auto"><p class="cap">Before: switch in the title bar</p></div>
+<div><img src="img/switch-after.webp" alt="After: the switch sits in the box, with a note below it" style="height:200px;width:auto"><p class="cap">After four rounds: switch in the box, with a note</p></div></div>
+<p class="src">Tickets 345, 348&ndash;350, 355; commits 37164d6, 6200f19, 68ece92. How the rule was found: account by Thore.</p>
+<aside class="notes"><p>The three kinds have different causes. Only the first one is a gap in the requirements.</p><p>A test compares the app with the scenarios. It does not find what the scenarios do not say.</p><p>The switch took four rounds of rework. Words like "in the box" meant different things to different readers. Screenshots settled it.</p><p>The third kind is no mistake by anyone. The rulebook says nothing about it. After my review I thought about it from a player's point of view and changed my own decision.</p><p>Time: 2:00.</p></aside>
+</section>
+<section>
+<h2>Testing checks the numbers, Thore checks the experience</h2>
+<div class="two" style="gap:32px"><div><img src="img/mockup.webp" alt="Mockup of the Questor tab, German" style="height:330px;width:auto"><p class="cap">Mockup, 18 December (German)</p></div>
+<div><img src="img/questor-tab.webp" alt="Finished Questor tab in the app" style="height:330px;width:auto"><p class="cap">Finished tab, v2.6.0</p></div></div>
+<div class="two" style="gap:32px"><div><h3>Found by Testing</h3><p>A dialog names 200 legend points. In fact 9,100 still count as spent. Thore had not noticed.</p></div>
+<div><h3>Found by Thore</h3><p>Uneven tiles, a misplaced switch, buttons unlike the rest of the app. All checks had passed.</p></div></div>
+<p class="src">Mockup from ticket 264, shown as an image. Ticket 349: commits b1c3a76, d7133d7. Screenshot from ticket 359. &ldquo;Not noticed&rdquo;: account by Thore.</p>
+<aside class="notes"><p>The structure of the mockup survived: rank on top, powers in the middle, history below.</p><p>The look changed to match the rest of the app. The plus three button from the mockup became a dropdown.</p><p>Testing recalculates. It found the wrong number in the dialog for ending the path. I look at how it feels to use.</p><p>Since then the order for user interfaces is: I look first, then Testing checks.</p><p>Time: 1:15.</p></aside>
+</section>
+<section>
+<h2>15 days on the calendar, just under 4 hours of Thore's time</h2>
+<div class="three"><div class="panel"><span class="big">15 days</span>from requirements to live, 10 to 25 December</div>
+<div class="panel"><span class="big">26 hours</span>from the start of the first ticket to the last approval, calendar time with breaks</div>
+<div class="panel"><span class="big">&lt; 4 hours</span>of active time by Thore, his own estimate, under 5 in any case</div></div>
+<table><tr><th>What</th><th class="n">Count</th><th style="padding-left:40px">What</th><th class="n">Count</th></tr>
+<tr><td>Implementation tickets</td><td class="n">9</td><td style="padding-left:40px">Recorded test results, none failed</td><td class="n">17</td></tr>
+<tr><td>Scenarios, start and end</td><td class="n">37 &rarr; 41</td><td style="padding-left:40px">New API endpoints</td><td class="n">12</td></tr>
+<tr><td>Board commits for the feature</td><td class="n">65</td><td style="padding-left:40px">New database tables</td><td class="n">5</td></tr></table>
+<p>While the agents worked, Thore did other things.</p>
+<p class="src">Counted from board (87252ea), API spec and schema documentation, 2026-12-25. Server live 2026-12-24, app 2026-12-25 at 02:01. Active time: estimate by Thore.</p>
+<aside class="notes"><p>Two of these numbers are calendar time, one is an estimate of working time. They measure different things.</p><p>My active time is an estimate: just under four hours, and under five in any case. While the agents worked, I did other things.</p><p>None of the 17 test results is negative. The rework on the previous slides came from my reviews and from notes by Testing.</p><p>Time: 1:15.</p></aside>
+</section>
+<section>
+<h2>What the case shows</h2>
+<div class="two" style="grid-template-columns:1fr 1fr;gap:48px"><ul>
+<li>Scenarios with numbers work as a contract between agents.</li>
+<li>What is missing in the requirements stays invisible to tests.</li>
+<li>An expected result reveals errors that report success.</li>
+<li>Passing tests do not replace a person who uses the app.</li></ul>
+<div style="display:flex;flex-direction:column;gap:16px"><blockquote style="font-size:21px">Was the rules text enough? &ldquo;From today&rsquo;s view I&rsquo;d say yes. There were no hidden stumbling blocks or anything like that.&rdquo;</blockquote>
+<blockquote style="font-size:21px">&ldquo;The AI derived the requirements in the form of Gherkin, and everything else that was needed, almost completely from the rules. Only the karma rule was missing, and 13 questions I had to decide myself.&rdquo;</blockquote>
+<blockquote style="font-size:21px">&ldquo;After some rework, mainly in the design, the result was very good. Whether it is completely sufficient in the end, only live play will show.&rdquo;</blockquote>
+<blockquote style="font-size:21px">Do it again? &ldquo;Any day!!!&rdquo;<footer>Thore, 2026-12-25, translated and shortened</footer></blockquote></div></div>
+<p class="panel"><strong>Still open:</strong> the verdict from real play. The feature has been live since 25 December 2026.</p>
+<p class="src">Findings: slides 5 to 10. Quotes: ticket 354, statements by Thore, 2026-12-25.</p>
+<aside class="notes"><p>The four points on the left are findings from the previous slides. The quotes on the right are my own conclusion, as of 25 December.</p><p>Was the rules text enough as a specification? My answer today is yes. There were no hidden stumbling blocks.</p><p>The judgment from real play is still open. The feature went live on 25 December 2026.</p><p>Time: 1:15.</p></aside>
+</section>
+<section>
+<p class="extra-tag">Extra slide</p>
+<h2>What was deliberately not built</h2>
+<ul class="lead"><li>PDF export of the questor data</li><li>Values in the power descriptions that depend on the rank, such as duration and range</li><li>Counting how often a power is used per day</li><li>Acts invented by players as master data; they are a note on the entry</li><li>A technical approval step for the game master</li></ul>
+<p class="src">Requirements file, section &ldquo;explicitly out of scope&rdquo;, commit 5992ef7.</p>
+<aside class="notes"><p>The list is part of the requirements. It tells the agents where to stop.</p></aside>
+</section>
+<section>
+<p class="extra-tag">Extra slide</p>
+<h2>The two analyses in detail</h2>
+<table><tr><th>Topic</th><th>Frontend</th><th>Backend</th></tr>
+<tr><td>Where the rules live</td><td>Rank rules on the server, costs and steps in the app</td><td>Agrees, and supplies thresholds and costs from the server too</td></tr>
+<tr><td>Disgrace</td><td>A flag, rank 1 stays stored</td><td>Agrees: otherwise 200 legend points count twice</td></tr>
+<tr><td>Size</td><td>4 tickets</td><td>3 tickets, 4 new tables, 11 new and 4 changed endpoints planned</td></tr>
+<tr><td>Check</td><td>Cost function of the app fits unchanged</td><td>Throwaway model against the examples in the requirements, all correct</td></tr>
+<tr><td>Open questions</td><td>10</td><td>3</td></tr></table>
+<p>Delivered: 5 new tables and 12 new endpoints. One of each was added during the work.</p>
+<p class="src">Ticket 264, as reported by the instances on 2026-12-18. Delivered: counted from schema documentation and API spec, v2.6.0.</p>
+<aside class="notes"><p>The plan and the result differ by one table and one endpoint. The table holds the general info texts. The endpoint gives the game master the history, which is a changed requirement.</p></aside>
+</section>
+<section>
+<p class="extra-tag">Extra slide</p>
+<h2>The 13 decisions</h2>
+<div class="two"><ol style="font-size:20px"><li>Ranks count in the calculation of spent legend points</li><li>Points from the game master take effect at once</li><li>Wounds reduce powers as they do talents</li><li>The game master can book losses</li><li>Only the newest entry can be undone, each side its own</li><li>No lowering of a rank by hand, but a confirmation before buying</li><li>Points only from rank 1</li></ol>
+<ol start="8" style="font-size:20px"><li>The total never drops below 0; disgrace only from rank 1</li><li>The passion search keeps showing its own powers, clearly labeled</li><li>With two disciplines the higher circle counts</li><li>No undo after a later rank purchase</li><li><strong>Different:</strong> losses in disgrace are recorded, not rejected</li><li><strong>Different:</strong> the text import overwrites only where it has text</li></ol></div>
+<p>The mockup is older than these decisions. Six points were missing in it and went into the tickets as tasks.</p>
+<p class="src">Ticket 264, decisions of 2026-12-18. Comparison with the mockup: account by Thore, tasks on the board (3670770).</p>
+<aside class="notes"><p>Numbers 1 to 10 come from the frontend analysis, 11 to 13 from the backend analysis. Number 5 contains an addition by me: the game master undoes only the game master's own entries.</p></aside>
+</section>
+<section>
+<p class="extra-tag">Extra slide</p>
+<h2>From scenario to ticket</h2>
+<table class="dense"><tr><th>Feature</th><th class="n">Scenarios</th><th style="padding-left:40px">Backend</th><th>Frontend</th></tr><tr><td>Switch in the base values</td><td class="n">7</td><td style="padding-left:40px">346</td><td>348</td></tr><tr><td>Choose a Passion</td><td class="n">4</td><td style="padding-left:40px">345, 346</td><td>349</td></tr><tr><td>Raise the rank</td><td class="n">4</td><td style="padding-left:40px">346</td><td>349</td></tr><tr><td>Manage Devotion Points</td><td class="n">4</td><td style="padding-left:40px">346, 347</td><td>350, 351</td></tr><tr><td>Lose ranks</td><td class="n">4</td><td style="padding-left:40px">346</td><td>350</td></tr><tr><td>Disgrace and return</td><td class="n">3</td><td style="padding-left:40px">346</td><td>350</td></tr><tr><td>Roll powers</td><td class="n">4</td><td style="padding-left:40px">345</td><td>349</td></tr><tr><td>Information on the Passion</td><td class="n">2</td><td style="padding-left:40px">345</td><td>349</td></tr><tr><td>End the path</td><td class="n">2</td><td style="padding-left:40px">346</td><td>349</td></tr><tr><td>Legend point calculation</td><td class="n">2</td><td style="padding-left:40px">346</td><td>349</td></tr><tr><td>Game master's view</td><td class="n">1</td><td style="padding-left:40px">347</td><td>351</td></tr><tr><td><strong>Total</strong></td><td class="n"><strong>37</strong></td><td></td><td></td></tr></table>
+<p class="src">Ticket 264, mapping of 2026-12-18, counted. Four scenarios were added later.</p>
+<aside class="notes"><p>No scenario is without a ticket. The mapping is part of the analysis ticket, so a gap is visible before the work starts.</p></aside>
+</section>
+<section>
+<p class="extra-tag">Extra slide</p>
+<h2>Test rounds</h2>
+<table class="dense"><tr><th>When</th><th>Tickets</th><th class="n">Checks passed</th></tr><tr><td>23 Dec, 01:40</td><td>345, 346, 347</td><td class="n">106 of 106</td></tr><tr><td>23 Dec, 02:31</td><td>345 after rework</td><td class="n">108 of 108</td></tr><tr><td>23 Dec, 11:43</td><td>348, 349, 350</td><td class="n">82 of 82</td></tr><tr><td>23 Dec, 13:16</td><td>348, 349, 350 after rework 1</td><td class="n">93 of 93</td></tr><tr><td>23 Dec, 15:50</td><td>348, 349, 350 after rework 2, and 355</td><td class="n">112 of 112</td></tr><tr><td>23 Dec, 18:04</td><td>356</td><td class="n">30 of 30</td></tr><tr><td>23 Dec, 22:03</td><td>351</td><td class="n">74 of 74</td></tr><tr><td>24 Dec, 02:32</td><td>351 after rework</td><td class="n">112 of 112</td></tr><tr><td>24 Dec, 13:22</td><td>All nine, before going live</td><td class="n">383 of 383</td></tr></table>
+<p>Before going live, the first run for 345&ndash;347 gave 54 of 59. The test still expected the old rule and was adapted to the changed one.</p>
+<p class="src">Testing results in tickets 345&ndash;351, 355, 356 and in the archived RELEASE history of v2.6.0. Times: board commits. 383 = 109 + 20 + 30 + 112 + 112.</p>
+<aside class="notes"><p>One round covers several tickets, so 8 rounds give 17 results on the tickets. The last row is the check of the whole release.</p></aside>
+</section>
+<section>
+<p class="extra-tag">Extra slide</p>
+<h2>Two more incidents</h2>
+<div class="two"><div class="panel"><h3>The night without progress</h3><p>A local browser test hangs from 02:51. It is noticed at 09:21. One minute later a new rule is committed: background runs have a time limit of about 10 minutes.</p></div>
+<div class="panel"><h3>One text, two fields</h3><p>A new field for commentary holds the same text as an existing one. The question is part of the rework, the backend agent asks instead of guessing, and Thore checks the book. The field is removed before the live migration.</p></div></div>
+<p class="src">Tickets 348 and 345; commits 4cdd81f (frontend), 457c7df to 2a82a9d (board). Times 02:51 and 09:21: account by Thore.</p>
+<aside class="notes"><p>Both incidents ended in a change that stays: a rule in the frontend agent's instructions, and a simpler data model.</p></aside>
+</section>
+<section>
+<p class="extra-tag">Extra slide</p>
+<h2>Words or pictures</h2>
+<div class="two"><div><img src="img/switch-before.webp" alt="Switch in the title bar" style="width:430px"><p class="cap" style="margin-bottom:10px!important">&ldquo;Into the box&rdquo;: built in the title bar</p><img src="img/switch-after.webp" alt="Switch in the box with a note" style="width:430px"><p class="cap">Result after four rounds</p></div>
+<ul><li>&ldquo;Next to&rdquo;, &ldquo;below&rdquo;, &ldquo;two equal columns&rdquo;: each round changed the wording</li><li>Screenshots were the fastest way to agree</li><li>The lessons went into ticket 351 before it was built</li><li>Thore's first review of 351: no change requests</li></ul></div>
+<p>That the lessons in the ticket are the reason is an assumption, not a measurement.</p>
+<p class="src">Tickets 348 and 351. Screenshots as the fastest way and result of the first review: account by Thore.</p>
+<aside class="notes"><p>Ticket 351 did get one round of rework later. It came from side findings by Testing, not from my first review.</p></aside>
+</section>
+<section>
+<p class="extra-tag">Extra slide</p>
+<h2>How the release went live</h2>
+<ol class="flow"><li>Testing checks the release</li><li>Thore says &ldquo;GoLive&rdquo;</li><li>Backend goes live</li><li>Frontend goes live</li><li>Live check</li></ol>
+<ul><li>Migration first, because the new server code needs the new tables</li><li>Every commit has to belong to an approved ticket or an allowed prefix</li><li>The server works with the old app: 12 new paths, none removed</li><li>The first attempt to merge the app was stopped by the permission check. Thore approved it explicitly.</li><li>Thore signs in on live and checks the feature by hand</li></ul>
+<p class="src">Archived RELEASE history of v2.6.0; website, page &ldquo;GoLive&rdquo;. Backend live 2026-12-24, 13:40; app live 2026-12-25, 02:01.</p>
+<aside class="notes"><p>The agents carry out the release. The trigger and the final check stay with a person.</p></aside>
+</section>
+</div></div>
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script>
+Reveal.initialize({width:1280,height:720,margin:0,center:false,hash:true,controls:false,progress:true,transition:'none',display:'flex',pdfSeparateFragments:false,
+slideNumber:function(){var i=Reveal.getIndices().h;return [i<12?(i+1)+' / 12':'Extra '+(i-12+1)]},plugins:[RevealNotes]});
+</script>
+</body>
+</html>
