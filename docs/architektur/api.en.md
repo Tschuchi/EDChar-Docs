@@ -4,7 +4,7 @@ The backend offers a JSON API under `/api/`. The web app is its only client. Thi
 
 ## Areas
 
-Counted from the OpenAPI spec of the live version v2.6.0 (backend commit `51b5e3b`, 2026-12-24): each operation, i.e. each method of a path, counts as one endpoint. Some paths accept both GET and POST, so the number of distinct paths is lower (199 in total).
+Counted from the OpenAPI spec of the live version v2.6.1 (backend commit `f13fde8`, 2026-12-25): each operation, i.e. each method of a path, counts as one endpoint. Some paths accept both GET and POST, so the number of distinct paths is lower (199 in total).
 
 | Area | Covers | Endpoints |
 |---|---|---:|

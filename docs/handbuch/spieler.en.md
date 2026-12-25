@@ -44,7 +44,7 @@ If you click **Cancel** in step 2 or 3, the character created in step 1 is delet
 
 ## The character sheet
 
-When a character is open, the main area shows **Character Views** and a row of tabs. On narrow screens, scroll the row sideways.
+When a character is open, the main area shows **Character Views** and a row of tabs. On narrow screens, scroll the row sideways: with the mouse wheel, by dragging, or with the arrows. An arrow at the edge shows that there are more tabs on that side.
 
 | Tab | Content |
 |---|---|

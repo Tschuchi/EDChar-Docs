@@ -44,7 +44,7 @@ Klickst du in Schritt 2 oder 3 auf **Abbrechen**, wird der in Schritt 1 angelegt
 
 ## Der Charakterbogen
 
-Ist ein Charakter offen, zeigt der Hauptbereich **Charakteransichten** und eine Reihe von Reitern. Auf schmalen Bildschirmen lässt sich die Reihe seitlich scrollen.
+Ist ein Charakter offen, zeigt der Hauptbereich **Charakteransichten** und eine Reihe von Reitern. Auf schmalen Bildschirmen lässt sich die Reihe seitlich scrollen: mit dem Mausrad, durch Ziehen oder über die Pfeile. Ein Pfeil am Rand zeigt, dass es auf dieser Seite weitere Reiter gibt.
 
 | Reiter | Inhalt |
 |---|---|
