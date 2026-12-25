@@ -4,7 +4,7 @@ The backend offers a JSON API under `/api/`. The web app is its only client. Thi
 
 ## Areas
 
-Counted from the OpenAPI spec of the live version v2.5.2 (backend commit `0b40076`, 2026-12-18): each operation, i.e. each method of a path, counts as one endpoint. Some paths accept both GET and POST, so the number of distinct paths is lower (187 in total).
+Counted from the OpenAPI spec of the live version v2.6.0 (backend commit `51b5e3b`, 2026-12-24): each operation, i.e. each method of a path, counts as one endpoint. Some paths accept both GET and POST, so the number of distinct paths is lower (199 in total).
 
 | Area | Covers | Endpoints |
 |---|---|---:|
@@ -13,13 +13,13 @@ Counted from the OpenAPI spec of the live version v2.5.2 (backend commit `0b4007
 | Talents, skills, knacks, spells | Ranks per discipline, knacks, custom skills and spells, spell matrices, foreign spells through versatility, special talents | 47 |
 | Other character parts | Legend points, karma, dice macros, animal companions | 17 |
 | Equipment | Weapons, armor, other items | 18 |
-| Reference data | Disciplines, races, passions | 5 |
+| Reference data | Disciplines, races, passions and their Questor Powers | 6 |
 | Campaigns, game master view | Campaigns, participants, invitations, sessions, legend point awards, modifiers, chat, broadcasts, documents, notes, AI assistant and its settings | 46 |
 | Campaigns, player view | A character's campaigns and fellow travelers, chat with the game master, announcements, documents, modifiers, legend point awards, leaving a campaign | 16 |
-| Questor, player view | State of a questor path, switch, choosing a passion, buying ranks, recording and undoing Devotion Points, ending the path | TBD |
-| Questor, game master view | Awarding, deducting and undoing Devotion Points, reading the history of a questor path | TBD |
+| Questor, player view | State of a questor path, switch, choosing a passion, buying ranks, recording and undoing Devotion Points, ending the path | 7 |
+| Questor, game master view | Awarding, deducting and undoing Devotion Points, reading the history of a questor path | 4 |
 | Meta | Build ID and changelog | 2 |
-| **Total** | | **197** |
+| **Total** | | **209** |
 
 Until v2.4.2 the numbers were counted from the hand-written API contract (201 endpoints on 2026-11-20). Because the source changed, the two counts are not directly comparable.
 
