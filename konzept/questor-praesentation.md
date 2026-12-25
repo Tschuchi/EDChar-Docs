@@ -131,5 +131,6 @@ Freigegeben von Thore am 2026-12-25 (Ticket 354), mit einer Ergänzung: Folie 10
 
 - Folien: `docs/talks/questor/index.html` und `slides.css`, reveal.js 6.0.2 unter `vendor/reveal/` (MIT-Lizenz liegt bei). Abweichung von Abschnitt 1: Die Folien stehen direkt im HTML statt in `slides.md`, weil MkDocs jede `.md`-Datei unter `docs/` als eigene Seite baut.
 - Bilder (7) und PDF von Thore am 2026-12-25 freigegeben. Vor dem Commit nach Vorgabe Thore geändert: Chat-Instanz auf den Folien 2, 4 und 5, Ich-Form, Folien 6 (Notizen), 11 und 12.
+- Gestaltung (Vorgabe Thore, 2026-12-25) wie Website und App: Titelfolie mit `docs/assets/images/hero.webp` und Verlauf wie auf der Startseite, hinter dem Text etwas dunkler; übrige Folien mit der Karte aus der App (`assets/images/map.jpg` in EDCharGen), aufgehellt als `img/map-pale.webp`. Schriften Cinzel, Roboto und Roboto Mono als Teilmenge lokal unter `fonts/`, SIL Open Font License liegt je Schrift bei. Farben: Grau `#424242`, Gold `#8C6A2F`, Blaugrün der App `#2E5E5E` nur für Hervorhebungen.
 - Mockup: aus dem Quelltext der Leinwand gerendert (Oberfläche deutsch), ohne Link.
 - `/de/`: Der Ordner wird dort nicht zusätzlich gebaut (beobachtet), Frage aus Abschnitt 1 damit erledigt.
