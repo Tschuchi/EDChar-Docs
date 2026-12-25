@@ -130,6 +130,6 @@ Freigegeben von Thore am 2026-12-25 (Ticket 354), mit einer Ergänzung: Folie 10
 ### Umsetzung (2026-12-25)
 
 - Folien: `docs/talks/questor/index.html` und `slides.css`, reveal.js 6.0.2 unter `vendor/reveal/` (MIT-Lizenz liegt bei). Abweichung von Abschnitt 1: Die Folien stehen direkt im HTML statt in `slides.md`, weil MkDocs jede `.md`-Datei unter `docs/` als eigene Seite baut.
-- Bilder und PDF werden erst nach Freigabe der bearbeiteten Fassungen durch Thore committet.
+- Bilder (7) und PDF von Thore am 2026-12-25 freigegeben. Vor dem Commit nach Vorgabe Thore geändert: Chat-Instanz auf den Folien 2, 4 und 5, Ich-Form, Folien 6 (Notizen), 11 und 12.
 - Mockup: aus dem Quelltext der Leinwand gerendert (Oberfläche deutsch), ohne Link.
 - `/de/`: Der Ordner wird dort nicht zusätzlich gebaut (beobachtet), Frage aus Abschnitt 1 damit erledigt.

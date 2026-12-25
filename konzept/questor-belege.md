@@ -97,11 +97,14 @@ Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 
 | 2026-12-25 02:12 | 345–351, 355, 356 | GoLive v2.6.0 abgeschlossen, neun Tickets archiviert. Prüfung auf Live mit Anmeldung durch Thore in Ordnung (Charakter, Questor-Tab, Power, Schalter an und aus, Quick-View, DP-Karte, Export) | Commit `87252ea`; `RELEASE.md` | beobachtet (Thore) |
 | 2026-12-25 13:54 | – | Lesende Live-Prüfung v2.6.0 ohne Anmeldung durch Testing ✅, danach Phase → Sammeln | Commits `66fb2f1`, `d1fc273`; `RELEASE.md` | beobachtet |
 
+**Rolle der Chat-Instanz [Thore, 2026-12-25]:** Mit ihr hat Thore die Anforderungen aus dem Regeltext ausgearbeitet, Prompts formuliert und Ergebnisse gegengelesen. Sie arbeitet nicht auf dem Board und hat keinen Zugriff auf die Repos der App. Die Szenarien stammen also nicht von den fünf Agenten.
+
 ## Zahlen für die Folien (Stichtag 2026-12-25, Board `87252ea`)
 
 | Zahl | Wert | Zählweise |
 |---|---|---|
 | Anforderung bis Live | 15 Tage | `5992ef7` (2026-12-10 00:15) bis `f8fe4a1` (2026-12-25 02:08) |
+| davon Ticket 264 zurückgestellt | 2026-12-10 00:23 bis 2026-12-18 19:44 | Nächster: Thore von `ebe5807` bis `6aef91d` [beobachtet]; dass das bewusst war: Angabe Thore (2026-12-25), im Board steht kein Grund |
 | Beginn der Umsetzung bis letzte Abnahme | rund 26 Stunden, mit Pausen und Leerlauf | `09147e5` (2026-12-23 00:32) bis `f343345` (2026-12-24 02:34); keine Arbeitszeit |
 | Tickets | 9 zur Umsetzung, dazu 264 (Analyse) | 345–351, 355, 356 |
 | Szenarien | 37 am Anfang, 41 am Ende; 11 Funktionen | `anforderungen/QUESTOR.md`, `5992ef7` und `87252ea` |
@@ -131,7 +134,7 @@ Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennz
 | Fazit: Was hat überrascht? | "Die KI hat die Anforderungen in Form von Gherkin und alles, was sonst benötigt wurde, fast komplett aus den Regeln abgeleitet. Nur die Karma-Regel hat gefehlt, und 13 Fragen musste ich selbst entscheiden." | 2026-12-25 | wie oben; Fassung mit der Chat-Instanz überarbeitet, von Thore so gewollt |
 | Fazit: Wieder so machen? | "Any day!!!" | 2026-12-25 | wie oben |
 
-Das Fazit gilt mit Stand 2026-12-25. Das Urteil aus dem echten Spielbetrieb steht noch aus und wird auf der Folie so genannt.
+Der Satz zu den Stolpersteinen steht nicht auf den Folien (Vorgabe Thore, 2026-12-25). Das Fazit gilt mit Stand 2026-12-25. Das Urteil aus dem echten Spielbetrieb steht noch aus und wird auf der Folie so genannt.
 
 ## Vorschläge für die Storyline (keine Aussagen von Thore)
 
