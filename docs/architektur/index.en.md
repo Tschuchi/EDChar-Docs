@@ -38,7 +38,7 @@ The app and the API are served from the same domain. The app lives at the root, 
 | Component | Technology | Repository | Role |
 |---|---|---|---|
 | Web app | Flutter / Dart, target platform web | Frontend | User interface for players and game masters. Calls the API over HTTP. Built into static files and uploaded. |
-| API | PHP, JSON | Backend | Accounts and sign-in, characters and all their parts, campaigns and game master functions, character documents, PDF export, AI assistant. 197 documented endpoints (187 distinct paths), see [Facts and figures](../showcase/facts.md). |
+| API | PHP, JSON | Backend | Accounts and sign-in, characters and all their parts, campaigns and game master functions, character documents, PDF export, AI assistant. 209 documented endpoints (199 distinct paths), see [Facts and figures](../showcase/facts.md). |
 | PDF export | Python with `pdfrw` and `reportlab` | Backend | The API writes the character data to a temporary file and starts the Python script. The script fills six PDF form templates (A4) and adds the character picture. The API returns the finished PDF. |
 | Database | MySQL | – | 60 tables, all InnoDB with `utf8mb4` (**observed** on the test database, 2026-11-19). The schema is documented in the backend repository. |
 | File storage | Server file system | – | Character documents as Markdown files, one folder per character (see [ADR 0013](../adr/0013-character-documents-as-markdown-files.md)); campaign documents; character pictures. Documents are delivered through endpoints that check access; pictures can be fetched directly under a random file name (see [Authentication and ownership](security.md#files)). |

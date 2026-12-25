@@ -48,7 +48,7 @@ Die Liste **Teilnehmer** zeigt jeden Charakter mit **Beigetreten:** und Status.
 - **Deaktivieren** und **Aktivieren** schalten einen Teilnehmer zwischen aktiv und inaktiv um.
 - **Aus Kampagne entfernen** entfernt einen Charakter nach einer Rückfrage.
 - Charaktere, die die Kampagne verlassen haben, sind mit **Verlassen** markiert.
-- Ein Klick auf einen Teilnehmer öffnet eine Schnellansicht des Charakters mit Bild, Disziplin und Attributen.
+- Ein Klick auf einen Teilnehmer öffnet eine Schnellansicht des Charakters mit Bild, Disziplin und Attributen. Bei Questoren zeigt sie auch Passion, Rang und Devotion Points, siehe [Questoren](#questoren-in-der-schnellansicht).
 
 [![Reiter Teilnehmer mit Teilnehmern und der Schnellansicht eines Charakters.](../assets/screenshots/de/gm-participants.webp){ loading=lazy }](../assets/screenshots/de/gm-participants.webp)
 
@@ -67,7 +67,52 @@ Die Liste **Teilnehmer** zeigt jeden Charakter mit **Beigetreten:** und Status.
 
 Vergebene Legendenpunkte stehen mit dem Datum der Vergabe unter **Vergebene LP** und lassen sich dort löschen. Die Spieler übernehmen sie in ihrem Reiter **Kampagne**. Charaktere, die die Kampagne verlassen haben, bekommen keine Legendenpunkte.
 
+Die Box **Devotion Points vergeben** im selben Reiter beschreibt der Abschnitt [Questoren](#questoren).
+
 [![Reiter Legendenpunkte mit dem Formular LP vergeben und der Liste der Vergaben.](../assets/screenshots/de/gm-legend-points.webp){ loading=lazy }](../assets/screenshots/de/gm-legend-points.webp)
+
+## Questoren
+
+Charaktere deiner Kampagne können Questoren einer Passion sein. Wie Spieler das bedienen, steht unter [Spieler](spieler.md#questor). Devotion Points (DP) vergibst du und ziehst du ab im Reiter **Legendenpunkte**, in der Box **Devotion Points vergeben**. Wie viele DP eine Tat wert ist, entscheidest du; der *Earthdawn Companion*, S. 89–90, nennt Richtwerte.
+
+### Devotion Points vergeben und abziehen
+
+1. Wähle den **Charakter**. Questoren stehen mit Passion und Rang in der Liste. Die Zeile darunter zeigt Passion, Rang und aktuelle DP.
+2. Wähle **DP vergeben** für einen Act of Devotion oder **Ausgelassene Gelegenheit** für einen Verlust (*Companion*, S. 90–91).
+3. Wähle **Minor**, **Major** oder **Zealous**. Die App schlägt 20, 50 oder 100 DP vor. Du kannst **Betrag** oder **Verlorene DP** ändern.
+4. Gib bei Bedarf eine **Notiz** ein (höchstens 200 Zeichen). Der Spieler sieht sie in seiner DP-Historie.
+5. Prüfe die Vorschau. Sie zeigt die neuen DP und ob der Rang sinkt oder der Charakter in Ungnade fällt.
+6. Klicke auf **Vergeben** oder **Verlust buchen**.
+
+Der Eintrag wirkt sofort, der Spieler muss nichts übernehmen.
+
+In diesen Fällen zeigt die App einen Hinweis:
+
+| Charakter | Was möglich ist |
+|---|---|
+| Hat keine Passion gewählt | Es lassen sich keine DP vergeben. |
+| Hat eine Passion gewählt, aber Rang 1 nicht gekauft | DP lassen sich erst vergeben, wenn der Spieler Rang 1 gekauft hat. |
+| In Ungnade | Nur ein Zealous Act bringt die Gunst der Passion zurück. Andere Einträge sind möglich, stehen aber nur in der Historie. |
+| Inaktiv in der Kampagne | DP lassen sich vergeben, die DP-Historie siehst du aber nicht. |
+
+Charaktere, die die Kampagne verlassen haben, stehen nicht in der Auswahl.
+
+### DP-Historie lesen
+
+Unter dem Formular zeigt **DP-Historie** die Einträge des laufenden Questor-Wegs, neueste zuerst: Datum, Kategorie, Notiz, wer den Eintrag gemacht hat (**SL** oder **Spieler**), Betrag und Folgen wie einen Rangverlust. Dazu gehören auch die eigenen Einträge und Notizen des Spielers. Beendete Questor-Wege siehst du nicht.
+
+**Eigenen Eintrag zurücknehmen:** Stammt der neueste Eintrag von dir, hat er einen Button zum Zurücknehmen (Tooltip **Eintrag zurücknehmen**). Devotion Points, Rang und Ungnade kehren auf den Stand davor zurück. Das geht nicht mehr, sobald der Spieler danach einen Rang gekauft hat. Einträge des Spielers kannst du nur lesen.
+
+### Wenn sich inzwischen etwas geändert hat
+
+Spieler können DP eintragen oder einen Rang kaufen, während du den Reiter offen hast.
+
+- Der Button zum Aktualisieren neben der Charakterauswahl (Tooltip **Rang, DP und Historie neu laden**) lädt den aktuellen Stand. Dasselbe passiert, wenn du den Charakter erneut auswählst. Das brauchst du zum Beispiel, wenn ein Spieler gerade Rang 1 gekauft hat und du ihm DP geben willst.
+- Klickst du auf **Vergeben** oder **Verlust buchen**, prüft die App zuerst den aktuellen Stand. Haben sich Rang, DP oder Ungnade seit der Vorschau geändert, bucht sie nichts und zeigt einen gelben Hinweis mit der neuen Vorschau. Deine Eingaben bleiben stehen. Prüfe die Vorschau und klicke noch einmal, um zu buchen.
+
+### Questoren in der Schnellansicht
+
+Die Schnellansicht eines Charakters (Reiter **Teilnehmer**) hat eine Box **Questor**, wenn der Charakter eine Passion gewählt hat. Sie zeigt die Passion, **Questor-Rang**, **Devotion Points** und gegebenenfalls **In Ungnade**. Ein Klick auf die Passion öffnet ihre Informationen. Ändern lassen sich die Werte hier nicht.
 
 ## Postfach
 
