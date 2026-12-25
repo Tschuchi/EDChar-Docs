@@ -16,7 +16,7 @@ Im Spielleiter-Modus zeigt die Seitenleiste **Gamemaster Helper Earthdawn 1st Ed
 - Ein Klick auf eine Kampagne in der Liste öffnet sie.
 - **Löschen** löscht eine Kampagne nach der Rückfrage **Kampagne löschen?**. Das lässt sich nicht rückgängig machen.
 
-Eine offene Kampagne hat diese Reiter: **Übersicht**, **Teilnehmer**, **Sitzungen**, **Legendenpunkte**, **Postfach**, **Modifikatoren**, **Notizen**, **Regelwerk** und **KI**.
+Eine offene Kampagne hat diese Reiter: **Übersicht**, **Teilnehmer**, **Sitzungen**, **Legendenpunkte**, **Postfach**, **Modifikatoren**, **Notizen**, **Regelwerk** und **KI**. Auf schmalen Bildschirmen lässt sich die Reihe seitlich scrollen: mit dem Mausrad, durch Ziehen oder über die Pfeile. Ein Pfeil am Rand zeigt, dass es auf dieser Seite weitere Reiter gibt.
 
 [![Eine offene Kampagne mit der Reihe der Reiter.](../assets/screenshots/de/gm-campaign-tabs.webp){ loading=lazy }](../assets/screenshots/de/gm-campaign-tabs.webp)
 
