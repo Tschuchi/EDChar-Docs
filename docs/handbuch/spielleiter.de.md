@@ -69,7 +69,7 @@ Vergebene Legendenpunkte stehen mit dem Datum der Vergabe unter **Vergebene LP**
 
 Die Box **Devotion Points vergeben** im selben Reiter beschreibt der Abschnitt [Questoren](#questoren).
 
-[![Reiter Legendenpunkte mit dem Formular LP vergeben und der Liste der Vergaben.](../assets/screenshots/de/gm-legend-points.webp){ loading=lazy }](../assets/screenshots/de/gm-legend-points.webp)
+[![Reiter Legendenpunkte mit dem Formular LP vergeben, der Box Devotion Points vergeben und der Liste der Vergaben.](../assets/screenshots/de/gm-legend-points.webp){ loading=lazy }](../assets/screenshots/de/gm-legend-points.webp)
 
 ## Questoren
 
@@ -85,6 +85,8 @@ Charaktere deiner Kampagne können Questoren einer Passion sein. Wie Spieler das
 6. Klicke auf **Vergeben** oder **Verlust buchen**.
 
 Der Eintrag wirkt sofort, der Spieler muss nichts übernehmen.
+
+[![Box Devotion Points vergeben mit Vorschau und DP-Historie; der eigene neueste Eintrag hat einen Button zum Zurücknehmen.](../assets/screenshots/de/gm-questor-award.webp){ loading=lazy }](../assets/screenshots/de/gm-questor-award.webp)
 
 In diesen Fällen zeigt die App einen Hinweis:
 
@@ -110,9 +112,13 @@ Spieler können DP eintragen oder einen Rang kaufen, während du den Reiter offe
 - Der Button zum Aktualisieren neben der Charakterauswahl (Tooltip **Rang, DP und Historie neu laden**) lädt den aktuellen Stand. Dasselbe passiert, wenn du den Charakter erneut auswählst. Das brauchst du zum Beispiel, wenn ein Spieler gerade Rang 1 gekauft hat und du ihm DP geben willst.
 - Klickst du auf **Vergeben** oder **Verlust buchen**, prüft die App zuerst den aktuellen Stand. Haben sich Rang, DP oder Ungnade seit der Vorschau geändert, bucht sie nichts und zeigt einen gelben Hinweis mit der neuen Vorschau. Deine Eingaben bleiben stehen. Prüfe die Vorschau und klicke noch einmal, um zu buchen.
 
+[![Box Devotion Points vergeben mit dem gelben Hinweis, dass sich der Charakter inzwischen geändert hat.](../assets/screenshots/de/gm-questor-changed.webp){ loading=lazy }](../assets/screenshots/de/gm-questor-changed.webp)
+
 ### Questoren in der Schnellansicht
 
 Die Schnellansicht eines Charakters (Reiter **Teilnehmer**) hat eine Box **Questor**, wenn der Charakter eine Passion gewählt hat. Sie zeigt die Passion, **Questor-Rang**, **Devotion Points** und gegebenenfalls **In Ungnade**. Ein Klick auf die Passion öffnet ihre Informationen. Ändern lassen sich die Werte hier nicht.
+
+[![Schnellansicht eines Charakters mit der Box Questor: Passion, Rang und Devotion Points.](../assets/screenshots/de/gm-questor-quick-view.webp){ loading=lazy }](../assets/screenshots/de/gm-questor-quick-view.webp)
 
 ## Postfach
 

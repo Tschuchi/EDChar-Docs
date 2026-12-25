@@ -77,7 +77,7 @@ Unter **Weitere Einflüsse oder Verbesserungen auf deine Basiswerte?** trägst d
 
 In **Wundschwelle & Erholung** nutzt du Erholungstests mit **Erh.test nutzen: Stufe … 🎲 …** und füllst sie mit **8h Schlaf** wieder auf.
 
-[![Reiter Basiswerte mit den Boxen 1. Disziplin & Kreis und Attribute.](../assets/screenshots/de/player-base-values.webp){ loading=lazy }](../assets/screenshots/de/player-base-values.webp)
+[![Reiter Basiswerte, unter anderem mit den Boxen 1. Disziplin & Kreis, Attribute und 2. Disziplin und Kreis mit dem Schalter Questor.](../assets/screenshots/de/player-base-values.webp){ loading=lazy }](../assets/screenshots/de/player-base-values.webp)
 
 ### Talente / Zauber / Fertigkeiten
 
@@ -143,13 +143,19 @@ Ein Charakter kann Questor einer der zwölf Passionen werden. Der Reiter **Quest
 
 Die Regeln stehen im *Earthdawn Companion*, S. 45 (Questor-Talent) und S. 87–106 (Kapitel über Questoren). Dieser Abschnitt erklärt die Bedienung und fasst Regeln nur dort zusammen, wo die App sie anwendet. Im Reiter öffnet **mehr Info** den passenden Regeltext mit Quelle (auf Englisch).
 
+[![Reiter Questor bei Rang 3 mit Devotion Points, nächster Schwelle, drei Powers und DP-Historie.](../assets/screenshots/de/player-questor-tab.webp){ loading=lazy }](../assets/screenshots/de/player-questor-tab.webp)
+
 #### Einschalten und unverbindlich umsehen
 
 1. Öffne den Reiter **Basiswerte**. Schalte in der Box **2. Disziplin und Kreis** den Schalter **Questor** ein.
 2. Die App erinnert dich daran, den Weg mit der Spielleitung abzusprechen. Unter Kreis 5 zeigt sie zusätzlich eine Warnung, weil Questoren meist später beginnen. Du kannst trotzdem weitermachen.
 3. Der Reiter **Questor** erscheint.
 
+[![Box 2. Disziplin und Kreis mit eingeschaltetem Schalter Questor und Hinweis zur Spielleitung.](../assets/screenshots/de/player-questor-switch.webp){ loading=lazy }](../assets/screenshots/de/player-questor-switch.webp)
+
 Bis zum Kauf von Rang 1 siehst du dich unverbindlich um: Du kannst eine Passion wählen, über sie lesen, ihre Powers ansehen, mit **Passion wechseln** eine andere wählen oder den Schalter **Questor** wieder ausschalten. Das kostet keine Legendenpunkte. Beim Ausschalten wird die gewählte Passion verworfen.
+
+[![Reiter Questor bei Rang 0 mit Passion wechseln, Rang 1 erwerben und den drei Powers.](../assets/screenshots/de/player-questor-rank0.webp){ loading=lazy }](../assets/screenshots/de/player-questor-rank0.webp)
 
 Ab Rang 1 lässt sich der Schalter erst ausschalten, wenn du den Questor-Weg beendet hast, siehe [Questor beenden](#questor-beenden).
 
@@ -158,6 +164,8 @@ Ab Rang 1 lässt sich der Schalter erst ausschalten, wenn du den Questor-Weg bee
 1. Klicke auf **Passion wählen**. Der Dialog zeigt alle zwölf Passionen.
 2. Klicke auf eine Passion, um ihre Informationen zu lesen: ihre Ideale, was von ihren Questoren erwartet wird und Beispiele für Minor, Major und Zealous Acts of Devotion. Darunter folgen die Abschnitte **Über die Passion**. Jeder Abschnitt nennt seine Quelle.
 3. Klicke auf **… wählen** mit dem Namen der Passion.
+
+[![Dialog Passion wählen mit zwölf Kacheln, eine davon ausgewählt. Die Regeltexte sind im Bild unkenntlich gemacht.](../assets/screenshots/de/player-questor-passion.webp){ loading=lazy }](../assets/screenshots/de/player-questor-passion.webp)
 
 Die drei Mad Passions tragen den Zusatz *(Mad Passion)* im Namen. Die App zeigt bei ihnen einen Hinweis, weil ihre Questoren mit besonderen Problemen rechnen müssen. Sprich diese Wahl mit deiner Spielleitung ab.
 
@@ -182,6 +190,8 @@ Ab Rang 1 trägst du in der Box **DP-Historie** ein, was dein Charakter für die
 3. Gib bei Bedarf eine **Notiz** ein (höchstens 200 Zeichen).
 4. Prüfe die Vorschau und klicke auf **Speichern**.
 
+[![Dialog Devotion Points eintragen mit Kategorie, Betrag, Notiz und Vorschau.](../assets/screenshots/de/player-questor-record-dp.webp){ loading=lazy }](../assets/screenshots/de/player-questor-record-dp.webp)
+
 Auch deine Spielleitung kann Devotion Points vergeben oder abziehen. Das wirkt sofort, du musst nichts übernehmen. In der Historie steht bei solchen Einträgen **SL**, bei deinen eigenen **Spieler**.
 
 !!! note "Deine Spielleitung kann mitlesen"
@@ -199,7 +209,11 @@ Lässt dein Charakter eine Gelegenheit aus, für die Passion zu handeln, verlier
 | Rang 2 oder höher, zu wenig DP für den Rang übrig | Der Rang sinkt auf den höchsten, den die übrigen DP erlauben, aber nicht unter 1. Die Legendenpunkte der verlorenen Ränge zählen weiter als ausgegeben; ein erneuter Kauf kostet sie noch einmal. |
 | Rang 1 | Dein Charakter fällt in Ungnade (*Companion*, S. 91). |
 
+[![Dialog Ausgelassene Gelegenheit; die Vorschau zeigt, dass der Rang von 3 auf 2 sinkt.](../assets/screenshots/de/player-questor-loss.webp){ loading=lazy }](../assets/screenshots/de/player-questor-loss.webp)
+
 **In Ungnade** sind die Powers nicht verfügbar, und es lässt sich kein Rang kaufen. Nur ein Zealous Act bringt die Gunst der Passion zurück: Trage ihn mit **DP eintragen** und **Zealous** ein. Danach hat dein Charakter Rang 1 und 0 DP. Das kostet keine Legendenpunkte, und die DP dieses Akts zählen nicht. Alle anderen Einträge stehen während der Ungnade nur in der Historie.
+
+[![Reiter Questor in Ungnade mit gelbem Hinweis über der DP-Historie.](../assets/screenshots/de/player-questor-disgrace.webp){ loading=lazy }](../assets/screenshots/de/player-questor-disgrace.webp)
 
 #### Questor Powers würfeln
 
