@@ -10,10 +10,11 @@
 </head>
 <body>
 <div class="reveal"><div class="slides">
-<section class="title">
+<section class="title" data-state="on-title">
 <h1>From rulebook to release</h1>
 <p class="lead">How one feature went through EDChar's agent workflow</p>
 <p>EDChar, an Earthdawn character helper. Thore Schuchardt. Figures as of 2026-12-25.</p>
+<p class="hint">Use the arrow keys or swipe. F for full screen.</p>
 <p class="src">Earthdawn is a Registered Trademark of FASA Corporation. All Rights Reserved.</p>
 <aside class="notes"><p>EDChar is a web app that manages characters for the tabletop role-playing game Earthdawn.</p><p>This talk follows one feature, the Questor, from the rulebook to the live app.</p><p>Time: 0:15.</p></aside>
 </section>
@@ -199,7 +200,7 @@
 <script src="vendor/reveal/reveal.js"></script>
 <script src="vendor/reveal/plugin/notes.js"></script>
 <script>
-Reveal.initialize({width:1280,height:720,margin:0,center:false,hash:true,controls:false,progress:true,transition:'none',backgroundTransition:'none',display:'flex',pdfSeparateFragments:false,
+Reveal.initialize({width:1280,height:720,margin:0,center:false,hash:true,controls:true,controlsTutorial:false,controlsBackArrows:'visible',mouseWheel:true,scrollActivationWidth:null,progress:true,transition:'none',backgroundTransition:'none',display:'flex',pdfSeparateFragments:false,
 slideNumber:function(){return [num(Reveal.getIndices().h)]},plugins:[RevealNotes]});
 function num(i){return i===0?'':i<12?(i+1)+' / 12':'Extra '+(i-12+1)}
 Reveal.on('pdf-ready',function(){document.querySelectorAll('.slide-number-pdf').forEach(function(e,i){e.textContent=num(i)})});
