@@ -48,7 +48,7 @@ The list **Participants** shows each character with **Joined:** and status.
 - **Deactivate** and **Activate** switch a participant between active and inactive.
 - **Remove from campaign** removes a character after you confirm.
 - Characters that have left the campaign are marked **Left**.
-- Click a participant to open a quick view of the character with picture, discipline and attributes.
+- Click a participant to open a quick view of the character with picture, discipline and attributes. For questors it also shows passion, rank and Devotion Points, see [Questors](#questors-in-the-quick-view).
 
 [![Tab Participants with participants and the quick view of a character.](../assets/screenshots/en/gm-participants.webp){ loading=lazy }](../assets/screenshots/en/gm-participants.webp)
 
@@ -67,7 +67,52 @@ The list **Participants** shows each character with **Joined:** and status.
 
 Awarded legend points appear under **Awarded LP** with the date of the award and can be deleted there. Players claim them in their tab **Campaign**. Characters that have left the campaign do not receive legend points.
 
+The box **Award Devotion Points** in the same tab is described under [Questors](#questors).
+
 [![Tab Legend Points with the form Award LP and the list of awards.](../assets/screenshots/en/gm-legend-points.webp){ loading=lazy }](../assets/screenshots/en/gm-legend-points.webp)
+
+## Questors
+
+Characters in your campaign can be questors of a Passion. How players use this is described under [Players](spieler.md#questor). You award and deduct Devotion Points (DP) in the tab **Legend Points**, in the box **Award Devotion Points**. How many DP an act is worth is your decision; the *Earthdawn Companion*, p. 89–90, gives guide values.
+
+### Awarding and deducting Devotion Points
+
+1. Choose the **Character**. Questors are listed with their passion and rank. The line below shows passion, rank and current DP.
+2. Choose **Award DP** for an Act of Devotion or **Missed opportunity** for a loss (*Companion*, p. 90–91).
+3. Choose **Minor**, **Major** or **Zealous**. The app suggests 20, 50 or 100 DP. You can change the **Amount** or **DP lost**.
+4. Enter a **Note** if you like (at most 200 characters). The player sees it in their DP history.
+5. Check the preview. It shows the new DP and whether the rank drops or the character falls into disgrace.
+6. Click **Award** or **Book loss**.
+
+The entry takes effect immediately; the player does not have to claim it.
+
+In these cases the app shows a note:
+
+| Character | What you can do |
+|---|---|
+| Has not chosen a passion | No DP can be awarded. |
+| Has chosen a passion, but has not bought rank 1 | No DP can be awarded until the player has bought rank 1. |
+| In disgrace | Only a Zealous Act brings back the favor of the passion. Other entries can be made, but only appear in the history. |
+| Inactive in the campaign | DP can be awarded, but you do not see the DP history. |
+
+Characters that have left the campaign do not appear in the selection.
+
+### Reading the DP history
+
+Below the form, **DP history** shows the entries of the character's current questor path, newest first: date, category, note, who made the entry (**GM** or **Player**), amount and consequences such as a lost rank. This also includes the player's own entries and notes. You cannot see questor paths that have ended.
+
+**Undoing your own entry:** if the newest entry is yours, it has an undo button (tooltip **Undo this entry**). Devotion Points, rank and disgrace return to the state before it. This is no longer possible once the player has bought a rank after it. You can only read the player's entries.
+
+### When something has changed in the meantime
+
+Players can record DP or buy a rank while you have the tab open.
+
+- The refresh button next to the character selection (tooltip **Reload rank, DP and history**) loads the current state. Choosing the character again does the same. Use it, for example, when a player has just bought rank 1 and you want to award DP.
+- When you click **Award** or **Book loss**, the app first checks the current state. If rank, DP or disgrace have changed since the preview, it books nothing and shows a yellow note with the new preview. Your input is kept. Check the preview and click again to book.
+
+### Questors in the quick view
+
+The quick view of a character (tab **Participants**) has a box **Questor** if the character has chosen a passion. It shows the passion, **Questor rank**, **Devotion Points** and, if applicable, **In disgrace**. Click the passion to read about it. The values are read-only here.
 
 ## Mailbox
 

@@ -53,6 +53,7 @@ Ist ein Charakter offen, zeigt der Hauptbereich **Charakteransichten** und eine 
 | **Kampf** | Makros, Initiative und Karma, Angriffe, Zauberwirken, Schaden |
 | **Ausrüstung** | Waffen, Rüstung, Beute und alle anderen Gegenstände, Charakterbild |
 | **Legende** | Verdiente und ausgegebene Legendenpunkte |
+| **Questor** | Passion, Questor-Rang, Devotion Points und Questor Powers. Nur sichtbar, wenn in **Basiswerte** der Schalter **Questor** eingeschaltet ist |
 | **Notizen** | Eigene Dokumente zu diesem Charakter |
 | **Kampagne** | Nur sichtbar, wenn der Charakter zu einer Kampagne gehört |
 
@@ -65,7 +66,7 @@ Der Reiter zeigt diese Boxen:
 - **1. Disziplin & Kreis:** Name, **Disziplin:**, **Volk:** und **Kreis:**. Mit **+** und **−** neben dem Kreis änderst du ihn. Bringt ein neuer Kreis einen Attributpunkt, öffnet sich der Dialog **Verteile 1 Attributpunkt**. Der Stift (Tooltip **Charakternamen bearbeiten**) ändert den Namen.
 - **Attribute:** die sechs Attribute mit Volks-Modifikator und Stufe. Der Stift (Tooltip **Attribute bearbeiten**) öffnet die Attributwerte.
 - **Charakterbeschreibung:** Geschlecht, Größe, Alter, Haare, Augen, Erscheinungsbild. Bearbeiten mit dem Stift (Tooltip **Charakterbeschreibung bearbeiten**).
-- **2. Disziplin und Kreis:** eine zweite Disziplin beginnst du mit **2. Disziplin beginnen?**. Die App speichert dabei den Kreis, den deine erste Disziplin in diesem Moment hat; davon hängen die Legendenpunkt-Kosten der zweiten Disziplin ab.
+- **2. Disziplin und Kreis:** eine zweite Disziplin beginnst du mit **2. Disziplin beginnen?**. Die App speichert dabei den Kreis, den deine erste Disziplin in diesem Moment hat; davon hängen die Legendenpunkt-Kosten der zweiten Disziplin ab. Der Schalter **Questor** in derselben Box blendet den Reiter [Questor](#questor) ein.
 - **Basis-Abwehrwerte & Rüstung**, **Todes- & Bewusstlosigkeitswert**, **Wundschwelle & Erholung**, **Initiative**, **Bewegung & Trage-/Hebekraft**.
 - **Dauerhafte Wunden & Belastung:** bearbeiten mit dem Stift (Tooltip **Dauerhafte Wunden und Belastung bearbeiten**).
 - **Karmapunkte:** aktuelles und maximales Karma, **Karma-Ritual**.
@@ -129,12 +130,101 @@ Der Reiter **Deine Legende** führt deine Legendenpunkte.
 
 - **Legende hinzufügen** öffnet **Legendeneintrag hinzufügen**: wähle mit **Datum auswählen** ein Datum, gib die **Punkte** (nur Ziffern) und den Anlass (höchstens 200 Zeichen, mit Zähler) ein, wähle **Verdiente Punkte** oder **Ausgegebene Punkte** und klicke auf **Eintrag speichern**.
 - Oben stehen **Verdiente Legendenpunkte** und **Ausgegebene Legendenpunkte** sowie *Du hast … LP zum Ausgeben.*
-- **Ausgeg. LP berechnen** berechnet die Legendenpunkte, die für Attributerhöhungen, Talentränge, Fertigkeitsränge und den Beginn einer 2. Disziplin ausgegeben wurden. Legendenpunkte für Karma oder Fäden sind nicht enthalten.
+- **Ausgeg. LP berechnen** berechnet die Legendenpunkte, die für Attributerhöhungen, Talentränge, Fertigkeitsränge, Questor-Ränge (auch verlorene) und den Beginn einer 2. Disziplin ausgegeben wurden. Legendenpunkte für Karma oder Fäden sind nicht enthalten.
 - Ein Klick auf einen Eintrag zeigt ihn an, dort kannst du ihn bearbeiten.
 
 Legendenpunkte, die deine Spielleitung vergibt, übernimmst du im Reiter **Kampagne**, siehe unten.
 
 [![Reiter Legende mit verdienten und ausgegebenen Einträgen.](../assets/screenshots/de/player-legend.webp){ loading=lazy }](../assets/screenshots/de/player-legend.webp)
+
+### Questor
+
+Ein Charakter kann Questor einer der zwölf Passionen werden. Der Reiter **Questor** führt die Passion, den Rang des Questor-Talents, die Devotion Points (DP) und die drei Questor Powers.
+
+Die Regeln stehen im *Earthdawn Companion*, S. 45 (Questor-Talent) und S. 87–106 (Kapitel über Questoren). Dieser Abschnitt erklärt die Bedienung und fasst Regeln nur dort zusammen, wo die App sie anwendet. Im Reiter öffnet **mehr Info** den passenden Regeltext mit Quelle (auf Englisch).
+
+#### Einschalten und unverbindlich umsehen
+
+1. Öffne den Reiter **Basiswerte**. Schalte in der Box **2. Disziplin und Kreis** den Schalter **Questor** ein.
+2. Die App erinnert dich daran, den Weg mit der Spielleitung abzusprechen. Unter Kreis 5 zeigt sie zusätzlich eine Warnung, weil Questoren meist später beginnen. Du kannst trotzdem weitermachen.
+3. Der Reiter **Questor** erscheint.
+
+Bis zum Kauf von Rang 1 siehst du dich unverbindlich um: Du kannst eine Passion wählen, über sie lesen, ihre Powers ansehen, mit **Passion wechseln** eine andere wählen oder den Schalter **Questor** wieder ausschalten. Das kostet keine Legendenpunkte. Beim Ausschalten wird die gewählte Passion verworfen.
+
+Ab Rang 1 lässt sich der Schalter erst ausschalten, wenn du den Questor-Weg beendet hast, siehe [Questor beenden](#questor-beenden).
+
+#### Passion wählen
+
+1. Klicke auf **Passion wählen**. Der Dialog zeigt alle zwölf Passionen.
+2. Klicke auf eine Passion, um ihre Informationen zu lesen: ihre Ideale, was von ihren Questoren erwartet wird und Beispiele für Minor, Major und Zealous Acts of Devotion. Darunter folgen die Abschnitte **Über die Passion**. Jeder Abschnitt nennt seine Quelle.
+3. Klicke auf **… wählen** mit dem Namen der Passion.
+
+Die drei Mad Passions tragen den Zusatz *(Mad Passion)* im Namen. Die App zeigt bei ihnen einen Hinweis, weil ihre Questoren mit besonderen Problemen rechnen müssen. Sprich diese Wahl mit deiner Spielleitung ab.
+
+Ein Charakter hat immer nur eine Passion. **Über die Passion** im Reiter zeigt die Informationen später noch einmal.
+
+#### Ränge kaufen
+
+Oben im Reiter stehen **Questor-Rang**, **Devotion Points**, **Höchstrang durch DP** und **Nächste Schwelle**.
+
+- **Rang 1:** Klicke auf **Rang 1 erwerben (200 LP)** und bestätige. Devotion Points brauchst du dafür nicht. Sprich diesen Schritt vorher mit deiner Spielleitung ab, er lässt sich nicht rückgängig machen.
+- **Weitere Ränge:** Klicke auf **Rang … kaufen** und bestätige. Der Button zeigt die Kosten in Legendenpunkten. Er ist verfügbar, sobald du genug Devotion Points hast; sonst zeigt die App, wie viele fehlen. Rang 3 braucht zum Beispiel 300 DP (*Companion*, S. 89–90).
+- Der höchste Rang ist 15 (*Companion*, S. 45).
+
+Ränge kosten so viele Legendenpunkte wie Talente der Kreise 5 bis 8 (*Earthdawn Rulebook*, S. 221). Ein gekaufter Rang lässt sich nicht zurücknehmen. **Ausgeg. LP berechnen** im Reiter [Legende](#legende) zählt Questor-Ränge mit.
+
+#### Devotion Points eintragen
+
+Ab Rang 1 trägst du in der Box **DP-Historie** ein, was dein Charakter für die Passion tut.
+
+1. Klicke auf **DP eintragen**.
+2. Wähle **Minor**, **Major** oder **Zealous**. Die App schlägt 20, 50 oder 100 DP vor (*Companion*, S. 89–90). Ändere den **Betrag**, wenn deine Spielleitung anders entscheidet.
+3. Gib bei Bedarf eine **Notiz** ein (höchstens 200 Zeichen).
+4. Prüfe die Vorschau und klicke auf **Speichern**.
+
+Auch deine Spielleitung kann Devotion Points vergeben oder abziehen. Das wirkt sofort, du musst nichts übernehmen. In der Historie steht bei solchen Einträgen **SL**, bei deinen eigenen **Spieler**.
+
+!!! note "Deine Spielleitung kann mitlesen"
+    Solange dein Charakter aktives Mitglied einer Kampagne ist, kann die Spielleitung dieser Kampagne in der DP-Historie alle Einträge deines laufenden Questor-Wegs lesen, auch deine Notizen.
+
+**Einen Eintrag zurücknehmen:** Der neueste Eintrag hat einen Button zum Zurücknehmen (Tooltip **Eintrag zurücknehmen**), wenn er von dir stammt. Devotion Points, Rang und Ungnade kehren auf den Stand davor zurück. Das geht nicht mehr, sobald du danach einen Rang gekauft hast. Einträge der Spielleitung kann nur die Spielleitung zurücknehmen.
+
+#### Rangverlust und Ungnade
+
+Lässt dein Charakter eine Gelegenheit aus, für die Passion zu handeln, verliert er Devotion Points (*Companion*, S. 90–91). Klicke auf **Ausgelassene Gelegenheit**, wähle die Kategorie, trage unter **Verlorene DP** den Verlust ein und klicke auf **Verlust buchen**. Die Vorschau zeigt vor dem Buchen die Folgen:
+
+| Situation | Was passiert |
+|---|---|
+| Rang 2 oder höher, genug DP übrig | Der Rang bleibt. |
+| Rang 2 oder höher, zu wenig DP für den Rang übrig | Der Rang sinkt auf den höchsten, den die übrigen DP erlauben, aber nicht unter 1. Die Legendenpunkte der verlorenen Ränge zählen weiter als ausgegeben; ein erneuter Kauf kostet sie noch einmal. |
+| Rang 1 | Dein Charakter fällt in Ungnade (*Companion*, S. 91). |
+
+**In Ungnade** sind die Powers nicht verfügbar, und es lässt sich kein Rang kaufen. Nur ein Zealous Act bringt die Gunst der Passion zurück: Trage ihn mit **DP eintragen** und **Zealous** ein. Danach hat dein Charakter Rang 1 und 0 DP. Das kostet keine Legendenpunkte, und die DP dieses Akts zählen nicht. Alle anderen Einträge stehen während der Ungnade nur in der Historie.
+
+#### Questor Powers würfeln
+
+Die Box **Questor Powers** zeigt die drei Powers deiner Passion. **Powers anzeigen** und **Powers ausblenden** blenden die Liste ein und aus. Ein Klick auf den Namen einer Power öffnet ihre Beschreibung mit Quelle. Vor Rang 1 siehst du Name und Attribut jeder Power, ab Rang 1 kannst du würfeln.
+
+1. Alle drei Powers haben den Rang deines Questor-Talents. Die Zeile unter dem Namen zeigt, wie sich die Stufe berechnet: Rang plus Attributstufe, minus Wunden.
+2. Wähle bei Bedarf im Pulldown vor dem Würfelbutton zusätzliche Stufen. Wendest du die Power auf dich selbst oder auf einen Questor derselben Passion an, wähle **+3** (*Companion*, S. 91). Die Stufe neben dem Pulldown ändert sich sofort.
+3. Klicke auf den Würfelbutton.
+4. Die App fragt, ob du Karma einsetzen möchtest. Karma ist bei allen Questor Powers erlaubt (*Companion*, S. 91).
+
+Nach dem Wurf steht das Pulldown wieder auf **+0**.
+
+Dauer, Reichweite und andere Wirkungen, die vom Rang abhängen, berechnet die App nicht. Sie zählt auch nicht, wie oft du eine Power am Tag benutzt.
+
+#### Questor beenden
+
+Ab Rang 1, auch in Ungnade, beendet **Questor beenden** den Weg nach einer Bestätigung. Das brauchst du, wenn dein Charakter die Passion verlässt oder einer anderen folgen will.
+
+- Passion und Rang werden entfernt.
+- Die DP-Historie bleibt im Reiter **Questor** als Archiv lesbar.
+- Alle Legendenpunkte für Questor-Ränge zählen weiter als ausgegeben, auch die für verlorene Ränge. Die Bestätigung nennt die Summe.
+- Eine neue Passion beginnt bei Rang 0 mit 0 DP.
+- Der Schalter **Questor** in **Basiswerte** lässt sich jetzt ausschalten. Das Archiv bleibt erhalten.
+
+Ein beendeter Questor-Weg lässt sich nicht fortsetzen.
 
 ### Notizen
 
