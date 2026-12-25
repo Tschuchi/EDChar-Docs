@@ -69,7 +69,7 @@ Awarded legend points appear under **Awarded LP** with the date of the award and
 
 The box **Award Devotion Points** in the same tab is described under [Questors](#questors).
 
-[![Tab Legend Points with the form Award LP and the list of awards.](../assets/screenshots/en/gm-legend-points.webp){ loading=lazy }](../assets/screenshots/en/gm-legend-points.webp)
+[![Tab Legend Points with the form Award LP, the box Award Devotion Points and the list of awards.](../assets/screenshots/en/gm-legend-points.webp){ loading=lazy }](../assets/screenshots/en/gm-legend-points.webp)
 
 ## Questors
 
@@ -85,6 +85,8 @@ Characters in your campaign can be questors of a Passion. How players use this i
 6. Click **Award** or **Book loss**.
 
 The entry takes effect immediately; the player does not have to claim it.
+
+[![Box Award Devotion Points with preview and DP history; the game master's own latest entry has an undo button.](../assets/screenshots/en/gm-questor-award.webp){ loading=lazy }](../assets/screenshots/en/gm-questor-award.webp)
 
 In these cases the app shows a note:
 
@@ -110,9 +112,13 @@ Players can record DP or buy a rank while you have the tab open.
 - The refresh button next to the character selection (tooltip **Reload rank, DP and history**) loads the current state. Choosing the character again does the same. Use it, for example, when a player has just bought rank 1 and you want to award DP.
 - When you click **Award** or **Book loss**, the app first checks the current state. If rank, DP or disgrace have changed since the preview, it books nothing and shows a yellow note with the new preview. Your input is kept. Check the preview and click again to book.
 
+[![Box Award Devotion Points with the yellow note that the character has changed in the meantime.](../assets/screenshots/en/gm-questor-changed.webp){ loading=lazy }](../assets/screenshots/en/gm-questor-changed.webp)
+
 ### Questors in the quick view
 
 The quick view of a character (tab **Participants**) has a box **Questor** if the character has chosen a passion. It shows the passion, **Questor rank**, **Devotion Points** and, if applicable, **In disgrace**. Click the passion to read about it. The values are read-only here.
+
+[![Quick view of a character with the box Questor: passion, rank and Devotion Points.](../assets/screenshots/en/gm-questor-quick-view.webp){ loading=lazy }](../assets/screenshots/en/gm-questor-quick-view.webp)
 
 ## Mailbox
 

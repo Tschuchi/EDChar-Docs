@@ -77,7 +77,7 @@ Under **Any other influences or improvements on your Base Values?** you enter bo
 
 In **Wound Threshold & Recovery** you use recovery tests with **Use Rec. Test: Step … 🎲 …** and restore them with **8h Sleep**.
 
-[![Tab Base Values with the boxes 1st Discipline & Circle and Attributes.](../assets/screenshots/en/player-base-values.webp){ loading=lazy }](../assets/screenshots/en/player-base-values.webp)
+[![Tab Base Values, among others with the boxes 1st Discipline & Circle, Attributes and 2nd Discipline and Circle with the switch Questor.](../assets/screenshots/en/player-base-values.webp){ loading=lazy }](../assets/screenshots/en/player-base-values.webp)
 
 ### Talents / Spells / Skills
 
@@ -143,13 +143,19 @@ A character can become a questor of one of the twelve Passions. The tab **Questo
 
 The rules are in the *Earthdawn Companion*, p. 45 (Questor talent) and p. 87–106 (chapter on questors). This section explains how to use the app and summarizes rules only where the app applies them. In the tab, **more Info** opens the matching rules text with its source.
 
+[![Tab Questor at rank 3 with Devotion Points, next threshold, three powers and DP history.](../assets/screenshots/en/player-questor-tab.webp){ loading=lazy }](../assets/screenshots/en/player-questor-tab.webp)
+
 #### Switching it on and looking around
 
 1. Open the tab **Base Values**. In the box **2nd Discipline and Circle**, switch on **Questor**.
 2. The app reminds you to agree the path with your game master. Below Circle 5 it also shows a warning, because questors usually begin later. You can continue anyway.
 3. The tab **Questor** appears.
 
+[![Box 2nd Discipline and Circle with Questor switched on and the note about the game master.](../assets/screenshots/en/player-questor-switch.webp){ loading=lazy }](../assets/screenshots/en/player-questor-switch.webp)
+
 You can look around without commitment until you buy rank 1. You can choose a passion, read about it, view its powers, choose a different passion with **Change passion** or switch **Questor** off again. This costs no legend points. If you switch it off, the chosen passion is discarded.
+
+[![Tab Questor at rank 0 with Change passion, Acquire rank 1 and the three powers.](../assets/screenshots/en/player-questor-rank0.webp){ loading=lazy }](../assets/screenshots/en/player-questor-rank0.webp)
 
 From rank 1 on, **Questor** can only be switched off after you have ended the questor path, see [Ending the questor path](#ending-the-questor-path).
 
@@ -158,6 +164,8 @@ From rank 1 on, **Questor** can only be switched off after you have ended the qu
 1. Click **Choose passion**. The dialog **Choose a passion** shows all twelve Passions.
 2. Click a passion to read its information: ideals, what is expected of its questors, and examples of Minor, Major and Zealous Acts of Devotion. The sections **About the passion** follow below. Each section names its source.
 3. Click **Choose …** with the name of the passion.
+
+[![Dialog Choose a passion with twelve tiles, one of them selected. The rules texts are blurred in this picture.](../assets/screenshots/en/player-questor-passion.webp){ loading=lazy }](../assets/screenshots/en/player-questor-passion.webp)
 
 The three Mad Passions have the addition *(Mad Passion)* in their name. The app shows a note for them, because their questors face particular problems. Discuss this choice with your game master.
 
@@ -182,6 +190,8 @@ From rank 1 on, you record in the box **DP history** what your character does fo
 3. Enter a **Note** if you like (at most 200 characters).
 4. Check the preview and click **Save**.
 
+[![Dialog Record Devotion Points with category, amount, note and preview.](../assets/screenshots/en/player-questor-record-dp.webp){ loading=lazy }](../assets/screenshots/en/player-questor-record-dp.webp)
+
 Your game master can also award or deduct Devotion Points. These take effect immediately; you do not have to claim them. In the history they are marked **GM**, your own entries **Player**.
 
 !!! note "Your game master can read along"
@@ -199,7 +209,11 @@ If your character ignores an opportunity to act for the passion, they lose Devot
 | Rank 2 or higher, too few DP left for the rank | The rank drops to the highest rank the remaining DP allow, but not below 1. The legend points of the lost ranks still count as spent; buying a rank again costs them again. |
 | Rank 1 | Your character falls into disgrace (*Companion*, p. 91). |
 
+[![Dialog Missed opportunity; the preview shows that the rank drops from 3 to 2.](../assets/screenshots/en/player-questor-loss.webp){ loading=lazy }](../assets/screenshots/en/player-questor-loss.webp)
+
 **In disgrace**, the powers are not available and no rank can be bought. Only a Zealous Act brings back the favor of the passion: record it with **Record DP** and **Zealous**. Afterwards your character has rank 1 and 0 DP. This costs no legend points, and the DP of this act do not count. All other entries only appear in the history while your character is in disgrace.
+
+[![Tab Questor in disgrace with a yellow note above the DP history.](../assets/screenshots/en/player-questor-disgrace.webp){ loading=lazy }](../assets/screenshots/en/player-questor-disgrace.webp)
 
 #### Rolling Questor Powers
 
