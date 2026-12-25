@@ -55,7 +55,17 @@ html[class] body .reveal .slides .pdf-page>section.present,html[class] body .rev
 .reveal .extra-tag{font-size:20px;font-weight:700;color:#74561f;margin-bottom:-14px}
 .reveal .slide-number,.reveal .slide-number-pdf{font:18px "Roboto",sans-serif;color:var(--mute);background:none;right:24px;bottom:14px;padding:0}
 .reveal .progress{color:var(--gold);background:none}
-.reveal .controls{display:none}
+/* Number and arrows scale with the slide. Arrows sit in the corner, the number to their left. */
+.reveal .slide-number:not(.slide-number-pdf){--k:var(--slide-scale,1);font-size:calc(18px*var(--k));right:calc(78px*var(--k));bottom:calc(14px*var(--k))}
+.reveal .controls,.reveal[class] .controls{--k:var(--slide-scale,1);font-size:calc(8px*var(--k));right:calc(10px*var(--k));bottom:calc(-1px*var(--k));color:var(--gold)}
+.reveal:not(.has-vertical-slides) .controls .navigate-left{right:3.9em}
+.reveal:not(.has-vertical-slides) .controls .navigate-right{right:.3em}
+.reveal .controls button{transform:none!important}
+.on-title .reveal .controls{color:var(--gold-light)}
+.reveal .title .hint{position:absolute;left:64px;bottom:50px;font-size:20px;color:var(--gold-light)}
+html.reveal-print .hint{display:none!important}
+/* Window taller than the slide: there is free space below, so number and arrows stay large enough to read and tap. */
+@media (max-aspect-ratio:4/3){.reveal .slide-number:not(.slide-number-pdf){font-size:16px;right:96px;bottom:17px}.reveal .controls,.reveal[class] .controls{font-size:11px;right:8px;bottom:0}}
 .reveal .slides section.roomy{font-size:29px}
 .roomy .panel{font-size:27px}
 .reveal .roomy .lead{font-size:31px}
