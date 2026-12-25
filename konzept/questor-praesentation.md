@@ -85,3 +85,44 @@ Ziel: Am Ende muss nichts rekonstruiert werden. Das meiste steht ohnehin im Boar
 5. **Eigener Aufwand:** Gibt es eine Angabe zu deiner Zeit (Anforderungen, Entscheidungen, Abnahmen)? Sonst zeigt die Präsentation nur Zeitstempel aus dem Board und sagt das ausdrücklich.
 6. **Übersetzung der Szenarien:** Die Gherkin-Szenarien sind deutsch. Einverstanden, dass Docs Auszüge selbst ins Englische übersetzt und als Übersetzung kennzeichnet?
 7. **Sammeln:** Ergänzung im Kurzbefehl "scan" der CLAUDE.md von Docs (Abschnitt 3, Punkt 2) oder lieber Auslösung über den Board-Keeper? Und: Folgeticket für die Folien wie in Punkt 5 vorgeschlagen?
+
+## 5. Vorschlag für Auswahl und Kürzung auf etwa 15 Minuten (2026-12-25)
+
+Vorschlag von Docs, wartet auf Freigabe durch Thore (Ticket 354). Noch keine Folien gebaut. 19 Folien werden 12 Hauptfolien und 8 Zusatzfolien hinter der Schlussfolie. Die Minuten sind geschätzte Sprechzeit, nicht geprobt. Belege und Zahlen: `questor-belege.md`.
+
+### Hauptteil
+
+| Neu | Folie | Kern | Aus Konzept | Bild | Min |
+|---:|---|---|---|---|---:|
+| 1 | Titel | Titel, Stichtag | 1 | – | 0:15 |
+| 2 | Setup | Fünf Instanzen, ein Board, Thore gibt frei | 2 | `Agents_at_work` (02:32), nur Fenster | 1:15 |
+| 3 | Das Feature | Passion, Rang, Devotion Points, drei Powers in eigenen Worten | 3 | Questor-Tab, neu aus Ticket 359 | 1:00 |
+| 4 | Das Experiment | Frage und Erwartung (Thore), Weg vom Regeltext bis Live | 4 | Ablauf als Grafik | 1:15 |
+| 5 | Regeltext wird Gherkin | 14 Entscheidungen vor der ersten Zeile Code, 37 Szenarien, ein Beispiel | 5, 6 | – | 1:30 |
+| 6 | Analysieren, dann entscheiden | Zwei Analysen, eine Abweichung, 13 offene Punkte, 2 davon gegen die Empfehlung entschieden | 8–11 | – | 1:30 |
+| 7 | Migration: erwartetes Ergebnis plus Stopp | Build: 0 statt 3 Zeilen, ohne Fehlermeldung. Live: eine geprüfte SQL-Datei, 3 Mad Passions | 13 | `DB_Migration`, nur das `UPDATE` | 1:30 |
+| 8 | Umsetzung | Zeitleiste: Beginn 23.12. 00:32, letzte Abnahme 24.12. 02:34 | 12, 14 | Zeitleiste; Board um 01:19, nur Questor-Karten | 1:00 |
+| 9 | Drei Arten von Nacharbeit | Übersehene Regel (Karma), Bedienung und Aussehen, geänderte eigene Entscheidung | 16 | Vorher `130138`, nachher aus Ticket 359 | 2:00 |
+| 10 | Zwei Sichten ergänzen sich | Testing rechnet nach (200 statt 9100 LP), Thore sieht die Bedienung | 15 | – | 1:15 |
+| 11 | Live, mit Zahlen | v2.6.0; 15 Tage von Anforderung bis Live, 9 Tickets, 17 Testergebnisse, 12 Endpunkte | 17, 18 | – | 1:15 |
+| 12 | Was der Fall zeigt | Befunde aus 5–10, dazu Thores Fazit als Zitat | 19 | – | 1:15 |
+| | **Summe** | | | | **15:00** |
+
+### Zusatzfolien
+
+| Zusatz | Inhalt | Aus Konzept | Warum nicht im Hauptteil |
+|---|---|---|---|
+| Z1 | Was ausdrücklich nicht gebaut wurde | 7 | Für das Verständnis nicht nötig |
+| Z2 | Die zwei Analysen im Detail, Regeln im Backend | 8–10 | Zu technisch für 15 Minuten, Kern steht auf Folie 6 |
+| Z3 | Die 13 Entscheidungen, Abgleich mit dem Mockup | 11 | Liste zum Nachschlagen |
+| Z4 | Zuordnung Szenario zu Ticket | 12 | Tabelle, nur bei Nachfrage |
+| Z5 | Testergebnisse je Ticket | 15 | Tabelle, nur bei Nachfrage |
+| Z6 | Weitere Vorfälle: hängender Testlauf in der Nacht, doppeltes Feld | 16 | Weniger typisch als die drei Arten auf Folie 9 |
+| Z7 | Worte oder Bilder: vier Nacharbeiten am Schalter; Sicht der SL ohne Änderungswunsch in der ersten Sichtung | neu | Die Deutung ist noch nicht von Thore bestätigt |
+| Z8 | GoLive-Ablauf mit Prüfung und Freigabe | 17 | Allgemeiner Ablauf, steht auch auf der Website |
+
+### Bilder
+
+- **Aus dem Ordner (4 von 10):** `2026-12-23_Agents_at_work.png` (Folie 2; Pfade unkenntlich, Desktop weg), `2026-12-23_DB_Migration.png` (Folie 7; nur das `UPDATE`, Tabellen- und Spaltenname unkenntlich), `2026-12-23_Tickets_in_Bearbeitung.png` (Folie 8; nur die Karten 345–351), `Screenshot 2026-12-23 130138.png` (Folie 9; unverändert).
+- **Aus Ticket 359 (kommen noch):** `player-questor-tab` (Folie 3), `player-questor-switch` (Folie 9, Nachher-Bild).
+- **Nicht verwendet:** `2026-12-23_Agents_at_work_2.png` (zeigt Pfad und Namen einer Datei mit Zugangsdaten), `2026-12-23_DB_Migration_2.png` (ohne eigene Aussage), `Screenshot 2026-12-23 130206.png` (Text aus dem Regelbuch in den Kacheln), `150934` (doppelt), `150939` und `150951` (Zwischenstände; 150951 wird durch 359 ersetzt). Kein Bild des Mockups.

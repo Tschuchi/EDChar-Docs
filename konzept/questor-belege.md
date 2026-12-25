@@ -2,25 +2,25 @@
 
 > Arbeitsdatei der Docs-Instanz, nur auf Branch `ticket-354`. Kommt nicht nach `develop`, solange Ticket 354 nicht auf "Release" steht. Wird bei jedem scan fortgeschrieben (CLAUDE.md, Kurzbefehl "scan"), solange Ticket 354 nicht abgeschlossen ist. Quelle ist das Ticket-Board (Coordination-Repo), sofern nicht anders angegeben. Kennzeichnung: [beobachtet] = im Board, Archiv oder Repo gesehen; [abgeleitet] = aus Code oder Dokumenten abgeleitet; [von Instanz gemeldet] = Angabe einer Instanz im Board, von Docs nicht selbst geprüft.
 
-**Zuletzt geprüft:** 2026-12-24, Board-Commit `e995cdc` (2026-12-24 13:07). Letzter Board-Commit, der ein Questor-Ticket betrifft: `f343345` (2026-12-24 02:34). Die Tickets 355 und 356 gehören seit 2026-12-23 zum Questor-Paket und stehen in der scan-Regel der CLAUDE.md. 357 und 358 gehören nicht dazu.
+**Zuletzt geprüft:** 2026-12-25, Board-Commit `87252ea` (2026-12-25 02:12). Endstand: v2.6.0 ist live, alle neun Questor-Tickets sind archiviert. Offen ist nur noch, was unter "Noch zu sichern" steht. 357 und 358 gehören nicht zum Paket.
 
-Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23, Quelle Thore und Chat-Instanz), nicht im Board vermerkt.
+Weitere Kennzeichnung: [Thore] = Angabe von Thore (Material vom 2026-12-23 und 2026-12-25, Quelle Thore und Chat-Instanz), nicht im Board vermerkt.
 
-## Stand der Tickets 345–351, 355 und 356 (2026-12-24, 13:07)
+## Stand der Tickets 345–351, 355 und 356 (2026-12-25, 02:12)
 
 | Ticket | Titel (kurz) | Status | Nächster | Blockiert bis |
 |---:|---|---|---|---|
-| 345 | Backend – Questor 1: Stammdaten, Textimport | Release | – | – |
-| 346 | Backend – Questor 2: Regeln und Spieler-Endpunkte | Release | – | – |
-| 347 | Backend – Questor 3: SL-Endpunkte und Quick-View | Release | – | – |
-| 348 | Frontend – Questor A: Grundlage und Schalter | Release | – | – |
-| 349 | Frontend – Questor B: Passion, Rang, Powers, LP | Release | – | – |
-| 350 | Frontend – Questor C: Devotion Points, Ungnade | Release | – | – |
-| 351 | Frontend – Questor D: Sicht der SL | Release | – | – |
-| 355 | Questor – Unverbindlich umsehen: Sperre erst ab Rang 1 (Beide) | Release | – | – |
-| 356 | Backend – Questor: DP-Historie für die SL lesbar | Release | – | – |
+| 345 | Backend – Questor 1: Stammdaten, Textimport | Archiviert (v2.6.0) | – | – |
+| 346 | Backend – Questor 2: Regeln und Spieler-Endpunkte | Archiviert (v2.6.0) | – | – |
+| 347 | Backend – Questor 3: SL-Endpunkte und Quick-View | Archiviert (v2.6.0) | – | – |
+| 348 | Frontend – Questor A: Grundlage und Schalter | Archiviert (v2.6.0) | – | – |
+| 349 | Frontend – Questor B: Passion, Rang, Powers, LP | Archiviert (v2.6.0) | – | – |
+| 350 | Frontend – Questor C: Devotion Points, Ungnade | Archiviert (v2.6.0) | – | – |
+| 351 | Frontend – Questor D: Sicht der SL | Archiviert (v2.6.0) | – | – |
+| 355 | Questor – Unverbindlich umsehen: Sperre erst ab Rang 1 (Beide) | Archiviert (v2.6.0) | – | – |
+| 356 | Backend – Questor: DP-Historie für die SL lesbar | Archiviert (v2.6.0) | – | – |
 
-Das Questor-Paket ist vollständig auf Release. GoLive v2.6.0 ist vorbereitet (Phase Prüfung, Nächster: Testing), noch nicht live.
+Das Questor-Paket ist mit v2.6.0 live (Backend `51b5e3b`, Frontend `af2ca80`; von Docs am 2026-12-25 per curl auf Live beobachtet). Die Tickets liegen jetzt unter `archiv/tickets/`.
 
 Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 komplett mit v2.6.0 live, nie einzeln (Vorgabe Thore, 2026-12-23) [beobachtet].
 
@@ -90,6 +90,28 @@ Quelle: `INDEX.md` [beobachtet]. Laut `RELEASE.md` gehen 345–351, 355 und 356 
 | 2026-12-24 02:34 | 351, 358 | 351 von Thore abgenommen, Release; damit stehen alle neun Questor-Tickets auf Release. Der Nebenbefund wird Ticket 358, nicht Teil des Pakets | Commit `f343345` | beobachtet |
 | 2026-12-24 13:05 | 345–351, 355, 356 | GoLive v2.6.0 vorbereitet: Release-Liste geprüft und vollständig, Freeze für 357 und 358, Phase Prüfung, Nächster Testing | Commit `94d6a60`; `RELEASE.md` | beobachtet |
 | 2026-12-24 13:07 | 345 | Migration und Textimport auf Live von Thore ausgeführt, zusammen über eine SQL-Datei, Backup liegt vor. Kontrolle: 12 Passionen, 3 Mad Passions, 36 Powers, 6 Infotexte, keine Questor-Daten bei Charakteren. Die 3 Mad Passions sind genau der Wert, der auf Build beim ersten Versuch 0 war | Commit `e995cdc`; `OFFEN_THORE.md` Punkte 15 und 17 | beobachtet (Thore); abgeleitet (Vergleich mit Build) |
+| 2026-12-24 | 345 | Zur SQL-Datei für Live: Die Chat-Instanz hat Migration und Texte in einer einzigen Datei zusammengefasst und sie vorher an einer nachgebauten Datenbank getestet. Auf Live lief sie nach Thores Angabe ohne Fehler | Material Thore (2026-12-25); Commit `e995cdc` | Thore (Erzeugung, Test, ohne Fehler); beobachtet (eine SQL-Datei, Kontrollzahlen im Board) |
+| 2026-12-24 13:22 | 345–351, 355, 356 | Prüfung vor dem GoLive v2.6.0 durch Testing ✅: 109, 20, 30, 112 und 112 Prüfungen zu 345–347, 355, 356, 348–350 mit 355 und 351, alle bestanden. Der erste Lauf zu 345–347 ergab 54 von 59: Der Test erwartete noch die alte Sperre bei Rang 0 und wurde an die geänderte Regel (355) angepasst. Phase → Freigegeben | Commit `ab6f940`; `archiv/verlauf/RELEASE-v2.6.0.md`; Testing-Repo `e78d892` | beobachtet |
+| 2026-12-24 13:51 | 345–351, 355, 356 | Backend live (`51b5e3b`, Merge 13:40), geprüft per curl. Die App blieb bis zum Frontend-GoLive auf v2.5.2 | Commit `74a69ca`; `archiv/verlauf/RELEASE-v2.6.0.md` | beobachtet; von Instanz gemeldet (curl) |
+| 2026-12-25 02:08 | 345–351, 355, 356 | Frontend live (`af2ca80`, Merge 02:01), damit ist der Questor für Spieler verfügbar. Der erste Versuch des Merges wurde von der Berechtigungsprüfung blockiert, danach gab Thore ihn ausdrücklich frei | Commit `f8fe4a1`; `archiv/verlauf/RELEASE-v2.6.0.md` | beobachtet; von Instanz gemeldet (blockierter Versuch) |
+| 2026-12-25 02:12 | 345–351, 355, 356 | GoLive v2.6.0 abgeschlossen, neun Tickets archiviert. Prüfung auf Live mit Anmeldung durch Thore in Ordnung (Charakter, Questor-Tab, Power, Schalter an und aus, Quick-View, DP-Karte, Export) | Commit `87252ea`; `RELEASE.md` | beobachtet (Thore) |
+
+## Zahlen für die Folien (Stichtag 2026-12-25, Board `87252ea`)
+
+| Zahl | Wert | Zählweise |
+|---|---|---|
+| Anforderung bis Live | 15 Tage | `5992ef7` (2026-12-10 00:15) bis `f8fe4a1` (2026-12-25 02:08) |
+| Beginn der Umsetzung bis letzte Abnahme | rund 26 Stunden, mit Pausen und Leerlauf | `09147e5` (2026-12-23 00:32) bis `f343345` (2026-12-24 02:34); keine Arbeitszeit |
+| Tickets | 9 zur Umsetzung, dazu 264 (Analyse) | 345–351, 355, 356 |
+| Szenarien | 37 am Anfang, 41 am Ende; 11 Funktionen | `anforderungen/QUESTOR.md`, `5992ef7` und `87252ea` |
+| Board-Commits | 65 | Commits, die 264, 345–351, 355, 356 oder `QUESTOR.md` ändern |
+| Testergebnisse | 17, keines mit ❌ | Überschriften "Testing-Ergebnis" in den neun Tickets; eine Testrunde über drei Tickets zählt dreimal. Zurückgegeben hat Thore trotzdem mehrmals, siehe Ereignisse |
+| Commits in den App-Repos | Frontend 16, Backend 14 | ohne Merges, v2.5.2 bis v2.6.0; alles, was mit v2.6.0 live ging, also auch CHANGELOG und Regeln |
+| Neue Endpunkte | 12 | Spec `0b40076` gegen `51b5e3b` |
+| Neue Tabellen | 5 | `docs/DB_SCHEMA.md` im Backend-Repo |
+| Codezeilen im Projekt | 73.441 → 80.170 | Faktenblatt v2.5.2 und v2.6.0, mit Tests und Werkzeugen, ohne generierte Dateien |
+
+Nicht gezählt und nicht geschätzt: Thores Zeitaufwand.
 
 ## Aussagen von Thore (wörtlich)
 
@@ -103,7 +125,7 @@ Für die Folien sinngemäß ins Englische übertragen und als Übertragung kennz
 | Eindruck nach der ersten Nacharbeit | "sieht alles besser aus." | 2026-12-23, zweite Sichtung auf Build | Material Thore (2026-12-23) |
 | Eindruck nach der zweiten Nacharbeit | "das sieht schon fast perfekt aus." | 2026-12-23 | Material Thore (2026-12-23) |
 | Erste Sichtung von 351 (Sicht der SL) | "von meiner Seite her sieht es gut aus." | 2026-12-23 | Material Thore (2026-12-23) |
-| Fazit | folgt nach dem GoLive | – | – |
+| Fazit | noch offen, angefragt am 2026-12-25 | – | – |
 
 ## Vorschläge für die Storyline (keine Aussagen von Thore)
 
@@ -134,12 +156,12 @@ Ordner außerhalb der Repos, Dateinamen Datum_Stichwort, nur lesen (Vorgabe Thor
 | `Screenshot 2026-12-23 150939.png` | Questor-Tab bei Rang 0 vor Ticket 355: "End questor path" schon bei Rang 0, Powers nicht sichtbar | "Drei Arten von Nacharbeit" (Vorher-Bild zu 349 und 355) | Nichts Auffälliges zu sehen |
 | `Screenshot 2026-12-23 150951.png` | Questor-Tab bei Rang 2 mit 200 DP: Rang, drei Powers mit Pulldown und Würfelbutton, DP-Historie | 3 oder 17 (Feature) | Notiz in der Historie ist Tastatureingabe ohne Sinn: abdecken oder neues Bild von Testing. Zeigt noch nicht den Endstand (Step neben dem Würfelbutton fehlt) |
 
-Stand 2026-12-24: Alle zehn Bilder im Ordner gesichtet (beobachtet). Die letzten fünf tragen den Standardnamen von Windows statt Datum_Stichwort. Passende Folie = Vorschlag Docs.
+Stand 2026-12-25: Keine neuen Bilder seit 2026-12-24. Auswahl für die Folien: `questor-praesentation.md`, Abschnitt 5. Alle zehn Bilder im Ordner gesichtet (beobachtet). Die letzten fünf tragen den Standardnamen von Windows statt Datum_Stichwort. Passende Folie = Vorschlag Docs.
 
 ## Noch zu sichern
 
-- Testing-Ergebnisse zu 345–351, 355 und 356 vor der Rotation beim GoLive (Fundstelle im Archiv nach der Rotation vermerken).
-- Doku- und Changelog-Notizen zu 345–351 in `NOTIZEN.md`.
-- Nach dem GoLive: Screenshots über den Board-Keeper bei Testing anfordern (Questor-Tab, Powers, SL-Quick-View).
-- Für Ticket 354 bei Thore: Fazit des Experiments (nach dem GoLive), eigener Zeitaufwand; dabei gezielt nach den Storyline-Vorschlägen fragen (Karma, Sichtung, drei Arten von Nacharbeit).
-- Prüfung von v2.6.0 durch Testing, GoLive und Live-Prüfung (`RELEASE.md`), vor der Rotation.
+- Bei Thore: Fazit des Experiments und eigener Zeitaufwand (angefragt in Ticket 354, 2026-12-25).
+- Lesende Live-Prüfung durch Testing (`RELEASE.md`, Nächster: Testing).
+- Bilder aus Ticket 359 (Testing): Questor-Tab und Schalter für die Folien 3 und 9.
+
+Gesichert nach der Rotation (beobachtet): Testing-Ergebnisse in `archiv/tickets/0345.md` bis `0351.md`, `0355.md`, `0356.md`; Verlauf des GoLive in `archiv/verlauf/RELEASE-v2.6.0.md`; Notizen in `archiv/verlauf/NOTIZEN-v2.6.0.md`; Migration und Import in `archiv/verlauf/OFFEN_THORE-v2.6.0.md`.
