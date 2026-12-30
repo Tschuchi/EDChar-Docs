@@ -21,7 +21,7 @@ In a second step (ticket 118), the split between raw text and preview was replac
 
 - No dependency on an editor library.
 - Inserting images by drag and drop or paste was dropped; images are inserted through the toolbar button.
-- Further work on the editor followed: live formatting in ticket 118, and an open follow-up ticket 121 for remaining issues, for example with bullet and numbered lists (reported 2026-11-04).
+- Further work on the editor followed: live formatting in ticket 118, and an open follow-up ticket 121 for remaining issues, for example with bullet and numbered lists (reported 2026-11-04). Since 2026-12-30 ticket 121 is an analysis of the whole editor, see [ADR 0017](0017-ux-reviewer-as-a-subagent.md).
 
 ## Sources
 

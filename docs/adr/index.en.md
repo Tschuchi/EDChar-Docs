@@ -15,6 +15,7 @@ Where the board does not record alternatives or reasons, the ADR says so instead
 | [0005](0005-observed-or-derived.md) | Label every finding as "observed" or "derived from the code" |
 | [0006](0006-golive.md) | GoLive: the instances merge themselves, backend first |
 | [0007](0007-one-version-per-golive.md) | One version number per GoLive, plus a build ID |
+| [0017](0017-ux-reviewer-as-a-subagent.md) | UX reviewer as a subagent instead of a sixth instance |
 
 ## Testing
 

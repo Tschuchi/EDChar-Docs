@@ -1,6 +1,6 @@
 # CLAUDE.md as a working contract
 
-Claude Code reads the file `CLAUDE.md` in the project folder at the start of every session. In EDChar each instance has its own CLAUDE.md. It works like a contract: it defines the role, what the instance may and may not do, how it works with the board, and which commands it understands. Thore Schuchardt says what changes, the instance writes it down.
+Claude Code reads the file `CLAUDE.md` in the project folder at the start of every session. In EDChar each instance has its own CLAUDE.md. It works like a contract: it defines the role, what the instance may and may not do, how it works with the board, and which commands it understands. The one subagent, `ux-reviewer`, has its own definition file instead; the frontend CLAUDE.md only defines when it may be started (see [The setup](setup.md#ux-reviewer)). Thore Schuchardt says what changes, the instance writes it down.
 
 ## Size and history
 

@@ -30,6 +30,16 @@ flowchart LR
 
 Dates: first CLAUDE.md commit of each instance (counted, see [Facts and figures](facts.md)).
 
+## A subagent for UX reviews { #ux-reviewer }
+
+Since 2026-12-30 the Frontend instance has a subagent, `ux-reviewer`. It is a reviewer for usability and visual design that also judges in the code whether an idea is technically feasible. It assesses one area of the app from screenshots, code and requirements and returns at most ten recommendations, each with evidence, benefit, effort and technical risk.
+
+- **May:** read files and recommend. Its tools are limited to reading and searching, so it changes nothing. It cannot operate the app or take screenshots itself.
+- **Started by:** Frontend, and only when a ticket or Thore Schuchardt explicitly asks for it, never on Frontend's own initiative and not as part of a `scan`.
+- **Not an instance:** it has no repository, no column on the board and no window of its own, and it starts with a fresh context every time. The setup stays at five instances.
+
+Its first assignment is the notes editor (ticket 121). There is no experience with it yet (status 2026-12-30). Why it is a subagent and not a sixth instance is described in [ADR 0017](../adr/0017-ux-reviewer-as-a-subagent.md).
+
 ## How they work together
 
 - **Only through the board.** Each instance updates only its own tickets: its line in the index and new entries in the ticket file. Everything else goes through the Board-Keeper. See [Ticket workflow](workflow.md).

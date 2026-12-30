@@ -87,6 +87,7 @@ plugins:
             CLAUDE.md as a working contract: CLAUDE.md als Arbeitsvertrag
             One ticket, end to end: Ein Ticket von Anfang bis Ende
             Environments and CI/CD: Umgebungen und CI/CD
+            0017 UX reviewer as a subagent: 0017 UX-Reviewer als Unteragent
             API overview: API-Überblick
             Data model: Datenmodell
             Authentication and ownership: Authentifizierung und Besitzprüfung
@@ -141,6 +142,7 @@ nav:
       - 0014 Own Markdown editor: adr/0014-own-markdown-editor.md
       - 0015 Securing the web root: adr/0015-securing-the-web-root.md
       - 0016 OpenAPI contract: adr/0016-openapi-contract.md
+      - 0017 UX reviewer as a subagent: adr/0017-ux-reviewer-as-a-subagent.md
   - Handbook:
       - handbuch/index.md
       - Players: handbuch/spieler.md
