@@ -26,8 +26,8 @@ The subagent has to label every finding as observed (on a screenshot), derived f
 
 - The subagent does not see the running app, only images and code. If a view, screen size or language is missing from the screenshots, it has to name the gap and can judge that part only from the code.
 - The number of instances stays at five (see [The setup](../showcase/setup.md#ux-reviewer)).
-- There is no experience with it yet (status 2026-12-30).
+- First experience: in ticket 121 it gave ten recommendations. Frontend deviated from or added to six of them, and nine are covered by follow-up tickets, fully or in part (status 2026-12-31). The result in the app is still open. See [Case study: UX reviewer](../showcase/ux-reviewer.md).
 
 ## Sources
 
-Instruction from Thore Schuchardt on 2026-12-30 (context, alternatives and reasons); definition file of the subagent and frontend CLAUDE.md, section on the subagent (2026-12-30); ticket 121.
+Instruction from Thore Schuchardt on 2026-12-30 (context, alternatives and reasons); definition file of the subagent and frontend CLAUDE.md, section on the subagent (2026-12-30); ticket 121 and its review report; follow-up tickets 361–366.

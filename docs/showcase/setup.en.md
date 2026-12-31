@@ -38,7 +38,7 @@ Since 2026-12-30 the Frontend instance has a subagent, `ux-reviewer`. It is a re
 - **Started by:** Frontend, and only when a ticket or Thore Schuchardt explicitly asks for it, never on Frontend's own initiative and not as part of a `scan`.
 - **Not an instance:** it has no repository, no column on the board and no window of its own, and it starts with a fresh context every time. The setup stays at five instances.
 
-Its first assignment is the notes editor (ticket 121). There is no experience with it yet (status 2026-12-30). Why it is a subagent and not a sixth instance is described in [ADR 0017](../adr/0017-ux-reviewer-as-a-subagent.md).
+Its first assignment was the notes editor (ticket 121), see [Case study: UX reviewer](ux-reviewer.md). Why it is a subagent and not a sixth instance is described in [ADR 0017](../adr/0017-ux-reviewer-as-a-subagent.md).
 
 ## How they work together
 

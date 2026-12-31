@@ -38,7 +38,7 @@ Seit 2026-12-30 hat die Frontend-Instanz einen Unteragenten, `ux-reviewer`. Er i
 - **Gestartet von:** Frontend, und nur, wenn ein Ticket oder Thore Schuchardt es ausdrücklich verlangt, nie von sich aus und nicht im Rahmen eines `scan`.
 - **Keine Instanz:** Er hat kein eigenes Repository, keine eigene Spalte auf dem Board und kein eigenes Fenster, und er startet jedes Mal mit frischem Kontext. Es bleibt bei fünf Instanzen.
 
-Sein erster Auftrag ist der Notizen-Editor (Ticket 121). Erfahrungen liegen noch nicht vor (Stand 2026-12-30). Warum er ein Unteragent ist und keine sechste Instanz, steht in [ADR 0017](../adr/0017-ux-reviewer-as-a-subagent.md).
+Sein erster Auftrag war der Notizen-Editor (Ticket 121), siehe [Fallstudie: UX-Reviewer](ux-reviewer.md). Warum er ein Unteragent ist und keine sechste Instanz, steht in [ADR 0017](../adr/0017-ux-reviewer-as-a-subagent.md).
 
 ## Wie sie zusammenarbeiten
 

@@ -26,8 +26,8 @@ Der Unteragent muss jeden Befund kennzeichnen: beobachtet (auf einem Screenshot)
 
 - Der Unteragent sieht die laufende App nicht selbst, sondern nur Bilder und Code. Fehlt auf den Screenshots eine Ansicht, Bildschirmgröße oder Sprache, muss er die Lücke benennen und kann diesen Teil nur aus dem Code beurteilen.
 - Es bleibt bei fünf Instanzen (siehe [Das Setup](../showcase/setup.md#ux-reviewer)).
-- Erfahrungen liegen noch nicht vor (Stand 2026-12-30).
+- Erste Erfahrung: In Ticket 121 gab er zehn Empfehlungen. Bei sechs davon wich Frontend ab oder ergänzte, neun stehen ganz oder teilweise in Folgetickets (Stand 2026-12-31). Das Ergebnis in der App ist noch offen. Siehe [Fallstudie: UX-Reviewer](../showcase/ux-reviewer.md).
 
 ## Quellen
 
-Vorgabe von Thore Schuchardt vom 2026-12-30 (Kontext, Alternativen und Gründe); Definitionsdatei des Unteragenten und CLAUDE.md von Frontend, Abschnitt zum Unteragenten (2026-12-30); Ticket 121.
+Vorgabe von Thore Schuchardt vom 2026-12-30 (Kontext, Alternativen und Gründe); Definitionsdatei des Unteragenten und CLAUDE.md von Frontend, Abschnitt zum Unteragenten (2026-12-30); Ticket 121 und der Review-Bericht dazu; Folgetickets 361–366.

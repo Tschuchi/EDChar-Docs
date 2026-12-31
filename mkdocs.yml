@@ -96,6 +96,7 @@ plugins:
             Incidents: Vorfälle
             "Case study: OpenAPI migration": "Fallstudie: Umstellung auf OpenAPI"
             "Case study: Questor (slides)": "Fallstudie: Questor (Folien)"
+            "Case study: UX reviewer": "Fallstudie: UX-Reviewer"
             Facts and figures: Zahlen und Fakten
             Limits and transferability to teams: Grenzen und Übertragbarkeit auf Teams
 
@@ -115,6 +116,7 @@ nav:
       - Incidents: showcase/incidents.md
       - "Case study: OpenAPI migration": showcase/spec-migration.md
       - "Case study: Questor (slides)": showcase/questor.md
+      - "Case study: UX reviewer": showcase/ux-reviewer.md
       - Limits and transferability to teams: showcase/limits.md
   - Architecture:
       - architektur/index.md

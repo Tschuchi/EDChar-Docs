@@ -23,5 +23,6 @@ EDChar was built by Thore Schuchardt working with several Claude Code instances.
 | [Incidents](incidents.md) | Incidents that led to a rule: what happened, ticket, resulting rule | ready |
 | [Case study: OpenAPI migration](spec-migration.md) | How the instances moved the whole API to an OpenAPI spec in eleven days: workflow per section, rules added on the way, what went wrong | ready |
 | [Case study: Questor (slides)](questor.md) | How one feature went from a rulebook text to a release, as slides with speaker notes and a PDF | ready |
+| [Case study: UX reviewer](ux-reviewer.md) | The first assignment of a reviewing subagent: recommendations, cross-check, limits | result open until the new editor is live |
 | Lessons learned | Personal conclusions | planned (written by Thore Schuchardt) |
 | [Limits and transferability to teams](limits.md) | What does not carry over from a one-person setup | structure only |
